@@ -1,0 +1,22 @@
+.macro debug_register
+   stmfd sp!, {sp}
+   stmfd sp!, {r0-r12, lr} // register data 저장
+
+   sub r0, pc, #0x10 //debug를 시작하는 위치의 pc 값 계산 후 저장
+   stmfd sp!, {r0}
+
+   mrs r0, cpsr // CPSR data 불러와서 저장
+   stmfd sp!, {r0}
+
+   stmfd sp!, {pc}
+   b print_macro
+
+   ldmfd sp!, {r0}
+   msr cpsr, r0 //cpsr에 기존 cpsr 값 저장
+
+   ldmfd sp!, {r0}
+
+   ldmfd sp!, {r0-r12, lr}
+   ldmfd sp!, {r0}
+
+.endm

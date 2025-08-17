@@ -1,0 +1,136 @@
+#include "uart_init.s"
+#include "uart_regs.h"
+#define uart_base 0xE0001000
+#define uart_TX_RX_FIFO0 uart_base + 0x00000030
+#define uart_Channel_sts_reg0 uart_base + 0x0000002C
+.data
+hex_table:
+ .short 0x0030, 0x0031, 0x0032, 0x0033, 0x0034, 0x0035, 0x0036, 0x0037
+ .short 0x0038, 0x0039, 0x0041, 0x0042, 0x0043, 0x0044, 0x0045, 0x0046
+.macro DEBUG_macro
+ push {r0-r12, lr} // 현재 레지스터 상태를 저장
+ UART_init // UART 초기화
+ mov r6, #0 // 레지스터 인덱스 초기화
+ mov r7, sp // 스택 포인터를 r7에 저장
+ send_loop_sp_to_rg
+ // 반복문을 사용하여 레지스터 값 전송
+ mov r0, #0 // 초기 레지스터 인덱스
+.endm
+.macro send_loop_sp_to_rg
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ ldr r1, [r7, r0] // 스택에서 레지스터 값 로드
+ send_register // UART를 통해 레지스터 값 전송
+ add r0, r0, #4 // 다음 레지스터 인덱스
+ pop {r0-r12, lr} // 레지스터 상태 복구
+ mov pc, lr
+.endm
+.macro send_register
+ // 레지스터 값을 UART로 전송
+ push {r1-r5, lr} // 레지스터 r1-r5와 lr을 저장
+ // r0: 전송할 레지스터 값
+ mov r1, r0 // 전송할 레지스터 값을 r1에 복사
+ convert_to_hex // 16진수 문자열로 변환
+ send_string // 변환된 문자열 UART 전송
+ pop {r1-r5, lr} // 레지스터 r1-r5와 lr 복구
+ mov pc, lr // 반환
+.endm
+.macro convert_to_hex
+ push {r4-r6, lr} // 레지스터 r4-r6, lr 저장
+ mov r4, r0 // 입력 값(r0)을 r4에 저장
+ ldr r5, =hex_table // 16진수 변환 테이블 주소를 r5에 로드
+ mov r6, #0 // 출력 문자열 인덱스 초기화
+ // convert_loop
+ and r0, r4, #0xF // 입력 값의 하위 4비트 추출
+ add r0, r5, r0, lsl #1 // 테이블 인덱스 계산
+ ldrh r0, [r0] // 테이블에서 해당 16진수 문자 로드
+ strb r0, [r1, r6] // 출력 문자열에 저장
+ lsr r4, r4, #4 // 입력 값을 4비트 오른쪽 이동
+ add r6, r6, #1 // 출력 문자열 인덱스 증가
+ and r0, r4, #0xF // 입력 값의 하위 4비트 추출
+ add r0, r5, r0, lsl #1 // 테이블 인덱스 계산
+ ldrh r0, [r0] // 테이블에서 해당 16진수 문자 로드
+ strb r0, [r1, r6] // 출력 문자열에 저장
+ lsr r4, r4, #4 // 입력 값을 4비트 오른쪽 이동
+ add r6, r6, #1 // 출력 문자열 인덱스 증가
+ and r0, r4, #0xF // 입력 값의 하위 4비트 추출
+ add r0, r5, r0, lsl #1 // 테이블 인덱스 계산
+ ldrh r0, [r0] // 테이블에서 해당 16진수 문자 로드
+ strb r0, [r1, r6] // 출력 문자열에 저장
+ lsr r4, r4, #4 // 입력 값을 4비트 오른쪽 이동
+ add r6, r6, #1 // 출력 문자열 인덱스 증가
+ and r0, r4, #0xF // 입력 값의 하위 4비트 추출
+ add r0, r5, r0, lsl #1 // 테이블 인덱스 계산
+ ldrh r0, [r0] // 테이블에서 해당 16진수 문자 로드
+ strb r0, [r1, r6] // 출력 문자열에 저장
+ lsr r4, r4, #4 // 입력 값을 4비트 오른쪽 이동
+ add r6, r6, #1 // 출력 문자열 인덱스 증가
+ and r0, r4, #0xF // 입력 값의 하위 4비트 추출
+ add r0, r5, r0, lsl #1 // 테이블 인덱스 계산
+ ldrh r0, [r0] // 테이블에서 해당 16진수 문자 로드
+ strb r0, [r1, r6] // 출력 문자열에 저장
+ lsr r4, r4, #4 // 입력 값을 4비트 오른쪽 이동
+ add r6, r6, #1 // 출력 문자열 인덱스 증가
+ and r0, r4, #0xF // 입력 값의 하위 4비트 추출
+ add r0, r5, r0, lsl #1 // 테이블 인덱스 계산
+ ldrh r0, [r0] // 테이블에서 해당 16진수 문자 로드
+ strb r0, [r1, r6] // 출력 문자열에 저장
+ lsr r4, r4, #4 // 입력 값을 4비트 오른쪽 이동
+ add r6, r6, #1 // 출력 문자열 인덱스 증가
+ and r0, r4, #0xF // 입력 값의 하위 4비트 추출
+ add r0, r5, r0, lsl #1 // 테이블 인덱스 계산
+ ldrh r0, [r0] // 테이블에서 해당 16진수 문자 로드
+ strb r0, [r1, r6] // 출력 문자열에 저장
+ lsr r4, r4, #4 // 입력 값을 4비트 오른쪽 이동
+ add r6, r6, #1 // 출력 문자열 인덱스 증가
+ and r0, r4, #0xF // 입력 값의 하위 4비트 추출
+ add r0, r5, r0, lsl #1 // 테이블 인덱스 계산
+ ldrh r0, [r0] // 테이블에서 해당 16진수 문자 로드
+ strb r0, [r1, r6] // 출력 문자열에 저장
+ lsr r4, r4, #4 // 입력 값을 4비트 오른쪽 이동
+ add r6, r6, #1 // 출력 문자열 인덱스 증가
+ mov r0, #0 // NULL 문자 추가
+ strb r0, [r1, r6] // string 마지막에 NULL추가
+ pop {r4-r6, pc} // 레지스터 복구 및 반환
+ bx lr // 원래 함수로 돌아감
+.endm
+.macro send_loop_str
+ ldrb r6, [r4, r5] // 문자열에서 현재 문자 로드
+ cmp r6, #0 // 문자가 NULL인지 확인

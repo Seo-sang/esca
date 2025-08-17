@@ -1,0 +1,313 @@
+// 컴퓨터시스템설계 과제 Mini-OS
+// 2020320099 컴퓨터학과 윤재훈
+
+#include "define_address.h"
+#include "uart_init.s"
+
+#define TIMER_INITIAL	9249999
+
+.extern task1_c
+.extern task2_c
+.extern task3_c
+
+.align 5
+
+csd_vector_table:
+	b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b csd_IRQ_ISR
+	b .
+
+.global main
+main:
+
+# ===============================================================
+# Stack Pointer setup
+# ===============================================================
+
+	# CPSR'I = 1
+	cpsID i
+
+	# setup 'SP' of 'IRQ mode'
+	cps #0x12
+	ldr	r13, =irq_stack_top
+
+	# setup 'SP' of 'supervisor mode'
+	cps #0x13
+	ldr	r13, =svc_stack_top
+
+	# setup 'SP' of 'FIQ mode'
+	cps #0x11
+	ldr	r13, =fiq_stack_top
+
+	# change mode to 'supervisor mode'
+	cps #0x13
+
+# ===============================================================
+# VBAR setup
+# ===============================================================
+
+	ldr r0, =csd_vector_table
+	mcr p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+# ===============================================================
+# UART setup
+# ===============================================================
+
+	# setup UART
+	UART_init
+
+# ===============================================================
+# GIC setup
+# ===============================================================
+
+	# set 'GIC Distributor' to 'Enable'
+	ldr r0, =GICD_CTLR
+	ldr r1, [r0]
+	mov r2, #1
+	orr r1, r1, r2
+	str r1, [r0]
+
+	# set 'ISENABLER corresponding to the Private Timer' to 'Enable'
+	# Private Timer's number: 29
+	# so, the corresponding bit is in GICD_ISENABLER0[29]
+	ldr r0, =GICD_ISENABLER0
+	ldr r1, [r0]
+	mov r2, #1 << 29
+	orr r1, r1, r2
+	str r1, [r0]
+
+	# set 'Priority corresponding to the Private Timer' to '0x00'
+	# Private Timer's number: 29
+	# so, the corresponding bits is in GICD_ISENABLER7[15:8]
+	ldr r0, =GICD_PRIOR7
+	ldr r1, [r0]
+	mov r2, #0x00 << 8
+	orr r1, r1, r2
+	str r1, [r0]
+
+	# set 'CPU Interface' to 'Enable'
+	ldr r0, =GICC_CTLR
+	ldr r1, [r0]
+	mov r2, #1
+	orr r1, r1, r2
+	str r1, [r0]
+
+	# set 'PMR' to '0xFF'
+	# so, Private Timer's Interrupt(priority = 0x00) can be sent to CPU
+	ldr r0, =GICC_PMR
+	ldr r1, [r0]
+	mov r2, #0xFF
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+# ===============================================================
+# Private Timer setup
+# ===============================================================
+
+	# setup 'Private Timer Load Register'
+	ldr r0, =PRIVATE_LOAD
+	ldr r1, =TIMER_INITIAL
+	str r1, [r0]
+
+	# setup 'Private Timer Control Register'
+	ldr r0, =PRIVATE_CONTROL
+ 	mov r1, #8 << 8		// Prescalar
+ 	orr r1, r1, #7		// IRQ Enable, Auto-Reload, Timer Enable
+ 	str r1, [r0]
+
+# ===============================================================
+# TCB setup
+# ===============================================================
+
+	# initialize LR
+	ldr lr, =forever
+
+	# initialize TCB of 'task1'
+	ldr	sp, =task1_tcb_pointer
+	stmdb sp, {r0-lr}^
+	ldr r0, =task1_stack_top
+	str r0, [sp, #-8]
+	str lr, [sp, #-4]
+
+	mrs r0, CPSR
+	ldr r1, =0xFFFFFFF0
+	and r0, r0, r1
+	str r0, [sp, #-64]
+
+	# initialize TCB of 'task2'
+	ldr	sp, =task2_tcb_pointer
+	stmdb sp, {r0-lr}^
+	ldr r0, =task2_stack_top
+	str r0, [sp, #-8]
+	str lr, [sp, #-4]
+
+	mrs r0, CPSR
+	ldr r1, =0xFFFFFFF0
+	and r0, r0, r1
+	str r0, [sp, #-64]
+
+	# initialize TCB of 'task3'
+	ldr	sp, =task3_tcb_pointer
+	stmdb sp, {r0-lr}^
+	ldr r0, =task3_stack_top
+	str r0, [sp, #-8]
+	str lr, [sp, #-4]
+
+	mrs r0, CPSR
+	ldr r1, =0xFFFFFFF0
+	and r0, r0, r1
+	str r0, [sp, #-64]
+
+	# setup 'which_task'
+	# 'which_task' stores current task #
+	ldr	r0, =which_task
+	mov r1, #1
+	str r1, [r0]
+
+	# initialize SP in 'IRQ mode'
+	cps #0x12
+	ldr sp, =task1_tcb_pointer
+
+	# CPSR'I = 0
+	cpsIE i
+
+# ===============================================================
+# run application programs
+# ===============================================================
+
+	# change mode to 'user mode'
+	cps #0x10
+
+forever:
+
+	# see which task needs to be executed
+	ldr r0, =which_task
+	ldr r1, [r0]
+
+	# execute the task
+	cmp r1, #1
+	bleq task1_c
+	cmp r1, #2
+	bleq task2_c
+	cmp r1, #3
+	bleq task3_c
+
+# ===============================================================
+# ISR (Interrupt Service Routine)
+# ===============================================================
+
+csd_IRQ_ISR:
+
+	# change mode to 'IRQ mode'
+	cps #0x12
+
+	# CPSR'I = 1
+	cpsID i
+
+	# save registers' values, CPSR
+	stmdb sp, {r0-lr}^
+	mrs r0, CPSR
+	ldr r1, =0xFFFFFFF0
+	and r0, r0, r1
+	str r0, [sp, #-64]
+
+	# save IAR into 'r3'
+	ldr r0, =GICC_IAR
+	ldr r3, [r0]
+
+	# find out which task is being executing so far
+	ldr r1, =which_task
+	ldr r10, [r1]
+
+	# change 'which_task value'
+	# and change 'SP'
+	cmp r10, #1
+	moveq r2, #2
+	ldreq sp, =task2_tcb_pointer
+
+	cmp r10, #2
+	moveq r2, #3
+	ldreq sp, =task3_tcb_pointer
+
+	cmp r10, #3
+	moveq r2, #1
+	ldreq sp, =task1_tcb_pointer
+
+	str r2, [r1]
+
+	# reset 'Private Timer Interrupt Status Register'
+	ldr r0, =PRIVATE_STATUS
+	mov r1, #1
+	str r1, [r0]
+
+	# finish interrupt
+	# load IAR's value into EOIR
+	ldr r0, =GICC_EOIR
+	str r3, [r0]
+
+	# CPSR'I = 0
+	cpsIE i
+
+	# change mode to 'user mode'
+	cps #0x10
+
+	# find out which information should be restored
+	ldr r1, =which_task
+	ldr r10, [r1]
+
+	cmp r10, #1
+	ldreq sp, =task1_tcb_pointer
+
+	cmp r10, #2
+	ldreq sp, =task2_tcb_pointer
+
+	cmp r10, #3
+	ldreq sp, =task3_tcb_pointer
+
+	# restore CPSR
+	ldr r0, [sp, #-64]
+	msr CPSR, r0
+
+	# restore registers' information
+	ldmdb sp, {r0-lr}
+
+	# return
+	sub pc, lr, #4
+
+.data
+.align 4
+
+which_task:		.space 4
+
+// Stacks to be used by each task
+task1_stack:	.space 1024
+task1_stack_top:
+task2_stack:	.space 1024
+task2_stack_top:
+task3_stack:	.space 1024
+task3_stack_top:
+
+// TCBs to save each task's information
+task1_tcb:		.space 128
+task1_tcb_pointer:
+task2_tcb:		.space 128
+task2_tcb_pointer:
+task3_tcb:		.space 128
+task3_tcb_pointer:
+
+irq_stack:		.space 1024
+irq_stack_top:
+fiq_stack:		.space 1024
+fiq_stack_top:
+svc_stack:		.space 1024
+svc_stack_top:
+
+time_value:		.word 0

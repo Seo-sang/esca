@@ -1,0 +1,33 @@
+.globl csd_MMUTable2
+.section .mmu_tbl_2, "a"
+
+/*
+csd_MMUTable2:
+	.set 	PAGE, 0x400000
+	.word	PAGE + 0x2
+	.set	PAGE, PAGE + 0x1000
+	.word	PAGE + 0x2
+	.set	PAGE, PAGE +  0x1000
+	.word	PAGE + 0x2
+*/
+
+csd_MMUTable2:
+ 	.set 	PAGE, 0x400000
+ 	.word	PAGE + 0x2
+ 	.set	PAGE, PAGE + 0x2000
+ 	.word 	PAGE + 0x2
+ 	.set	PAGE, PAGE - 0x2000
+ 	.word	PAGE + 0x2
+
+
+.globl csd_MMUTable1
+.section .mmu_tbl_1, "a"
+
+csd_MMUTable1:
+	.set 	SECT, 0
+	.word	SECT + 0x15de6
+	.set	SECT, SECT + 0x100000
+	.word	SECT + 0x15de6
+	.word	csd_MMUTable2 + 0x1e1
+
+	.end

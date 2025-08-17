@@ -1,0 +1,18 @@
+.macro DEBUG_macro
+
+	PUSH {r0-r12,r14}		// push r0-r12, r14 except r13, r15 (r13 is sp and r15 is pc)
+	sub	 r0, pc, #12		// debug 3 insts before
+	PUSH {r0}				// Push r15 (pc before debug)
+	mrs  r0, cpsr			// move cpsr register
+	PUSH {r0}				// push cpsr value
+
+	mov	 r12, sp			// r12 is stack base addr
+
+	PUSH {PC}				// save pc to return DEBUG_macro after debug_macro_start
+	b	 debug_macro_start	// branch to debug_macro_start
+
+	POP  {r0}				// pop cpsr value
+	msr  cpsr, r0			// restore cpsr
+	POP  {r0}				// pop pc before debug
+	POP  {r0-r12, r14}		// pop left registers
+.endm

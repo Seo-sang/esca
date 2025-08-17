@@ -1,0 +1,100 @@
+.global main
+
+main:
+    ldr 	r0, =-1024          			// Load initial value for r0
+    mov 	r1, #3072           			// Set loop counter for the total amount of numbers
+    mov 	r2, #0x400000       			// Set initial address for memory operations
+
+init_loop:
+    str 	r0, [r2], #4        			// Store r0 to memory and increment r2 by 4
+    add 	r0, r0, #1          			// Increment r0
+
+    cmp 	r0, #0              			// Compare r0 with 0
+    addeq 	r0, r0, #1        				// If r0 is 0, increment it to avoid zero
+
+    sub 	r1, r1, #1          			// Decrement loop counter
+    cmp 	r1, #0              			// Check if loop counter has reached zero
+    bne 	init_loop           			// If not, repeat the loop
+
+setup_mmu_fig2:
+	bl 		disable_mmu
+
+	bl		invalidate_caches_and_tlbs
+
+    ldr 	r0, =csd_MMUTable2     			// Load MMU table address
+    orr 	r0, r0, #0x5B               	// Set attributes: Outer-cacheable, WB
+    mcr 	15, 0, r0, c2, c0, 0        	// Set TTBR0
+
+	bl 		clear_pd0
+
+	bl		enable_mmu
+
+    bl 		sum                          	// Call sum function
+
+setup_mmu_fig3:
+	bl		disable_mmu
+
+	bl		invalidate_caches_and_tlbs
+
+    ldr 	r0, =csd_MMUTable3     			// Load MMU table address
+    orr 	r0, r0, #0x5B               	// Set attributes: Outer-cacheable, WB
+    mcr 	15, 0, r0, c2, c0, 0        	// Set TTBR0
+
+	bl 		clear_pd0
+
+	bl		enable_mmu
+
+    bl 		sum                          	// Call sum function
+
+
+forever:
+    nop                             		// Infinite loop
+    b 		forever
+
+disable_mmu:
+    mrc 	p15, 0, r0, c1, c0, 0       	// Read CP15 register 1
+    bic 	r0, r0, #0x1                	// Clear bit 0 to disable MMU
+    mcr 	p15, 0, r0, c1, c0, 0       	// Write value back
+
+    mov 	pc, lr                      	// Return from function
+
+invalidate_caches_and_tlbs:
+    mov 	r0, #0                      	// Set r0 to 0
+    mcr 	p15, 0, r0, c8, c7, 0       	// Invalidate TLBs
+    mcr 	p15, 0, r0, c7, c5, 0       	// Invalidate icache
+    mcr 	p15, 0, r0, c7, c5, 6       	// Invalidate branch predictor array
+
+    mov 	pc, lr                      	// Return from function
+
+clear_pd0:
+    mrc 	p15, 0, r2, c2, c0, 2       	// Read TTBCR
+    bic 	r2, r2, #(1<<4)             	// Clear PD0
+    mcr 	p15, 0, r2, c2, c0, 2       	// Write back TTBCR
+
+    mov 	pc, lr                      	// Return from function
+
+enable_mmu:
+    mrc 	p15, 0, r0, c1, c0, 0       	// Read SCTLR
+    bic 	r0, r0, #(1<<12)            	// Disable I-cache
+    bic 	r0, r0, #(1<<2)             	// Disable D-cache
+    orr 	r0, r0, #(1<<0)             	// Enable MMU
+    mcr 	p15, 0, r0, c1, c0, 0       	// Write back SCTLR
+    dsb                             		// Data Synchronization Barrier
+    isb                             		// Instruction Synchronization Barrier
+
+    mov 	pc, lr                      	// Return from function
+
+sum:
+    mov 	r0, #0x200000               	// Set starting address for summing
+    mov	 	r1, #3072                   	// Set loop counter
+    mov 	r2, #0                      	// Initialize sum
+
+sum_loop:
+    ldr 	r3, [r0], #4                	// Load value from memory and increment address
+    add 	r2, r2, r3                  	// Add value to sum
+    sub 	r1, r1, #1                  	// Decrement loop counter
+    cmp 	r1, #0                      	// Check if loop counter has reached zero
+    bne 	sum_loop                    	// If not, repeat the loop
+
+    mov 	pc, lr                      	// Return from function
+

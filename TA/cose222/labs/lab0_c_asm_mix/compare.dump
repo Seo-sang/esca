@@ -1,0 +1,183 @@
+
+compare.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <compare>:
+   0:	fd010113          	addi	sp,sp,-48
+   4:	02812623          	sw	s0,44(sp)
+   8:	03010413          	addi	s0,sp,48
+   c:	fca42e23          	sw	a0,-36(s0)
+  10:	fcb42c23          	sw	a1,-40(s0)
+  14:	fdc42703          	lw	a4,-36(s0)
+  18:	fd842783          	lw	a5,-40(s0)
+  1c:	00f75463          	bge	a4,a5,24 <.L2>
+  20:	00070793          	mv	a5,a4
+
+00000024 <.L2>:
+  24:	fef42623          	sw	a5,-20(s0)
+  28:	fec42783          	lw	a5,-20(s0)
+  2c:	00078513          	mv	a0,a5
+  30:	02c12403          	lw	s0,44(sp)
+  34:	03010113          	addi	sp,sp,48
+  38:	00008067          	ret
+
+Disassembly of section .comment:
+
+00000000 <.comment>:
+   0:	4700                	lw	s0,8(a4)
+   2:	203a4343          	fmadd.s	ft6,fs4,ft3,ft4,rmm
+   6:	4728                	lw	a0,72(a4)
+   8:	554e                	lw	a0,240(sp)
+   a:	2029                	jal	14 <compare+0x14>
+   c:	3031                	jal	fffff818 <.L2+0xfffff7f4>
+   e:	312e                	fld	ft2,232(sp)
+  10:	302e                	fld	ft0,232(sp)
+	...
+
+Disassembly of section .debug_line:
+
+00000000 <.debug_line>:
+   0:	008a                	slli	ra,ra,0x2
+   2:	0000                	unimp
+   4:	00200003          	lb	zero,2(zero) # 2 <.debug_line+0x2>
+   8:	0000                	unimp
+   a:	0101                	addi	sp,sp,0
+   c:	000d0efb          	0xd0efb
+  10:	0101                	addi	sp,sp,0
+  12:	0101                	addi	sp,sp,0
+  14:	0000                	unimp
+  16:	0100                	addi	s0,sp,128
+  18:	0000                	unimp
+  1a:	0001                	nop
+  1c:	706d6f63          	bltu	s10,t1,73a <.L2+0x716>
+  20:	7261                	lui	tp,0xffff8
+  22:	2e65                	jal	3da <.L2+0x3b6>
+  24:	00000073          	ecall
+  28:	0000                	unimp
+  2a:	0500                	addi	s0,sp,640
+  2c:	0002                	c.slli64	zero
+  2e:	0000                	unimp
+  30:	0300                	addi	s0,sp,384
+  32:	010a                	slli	sp,sp,0x2
+  34:	00090103          	lb	sp,0(s2)
+  38:	0100                	addi	s0,sp,128
+  3a:	00090103          	lb	sp,0(s2)
+  3e:	0100                	addi	s0,sp,128
+  40:	00090103          	lb	sp,0(s2)
+  44:	0100                	addi	s0,sp,128
+  46:	00090103          	lb	sp,0(s2)
+  4a:	0100                	addi	s0,sp,128
+  4c:	00090103          	lb	sp,0(s2)
+  50:	0100                	addi	s0,sp,128
+  52:	00090103          	lb	sp,0(s2)
+  56:	0100                	addi	s0,sp,128
+  58:	00090103          	lb	sp,0(s2)
+  5c:	0100                	addi	s0,sp,128
+  5e:	00090103          	lb	sp,0(s2)
+  62:	0100                	addi	s0,sp,128
+  64:	00090203          	lb	tp,0(s2)
+  68:	0100                	addi	s0,sp,128
+  6a:	00090103          	lb	sp,0(s2)
+  6e:	0100                	addi	s0,sp,128
+  70:	00090103          	lb	sp,0(s2)
+  74:	0100                	addi	s0,sp,128
+  76:	00090103          	lb	sp,0(s2)
+  7a:	0100                	addi	s0,sp,128
+  7c:	00090103          	lb	sp,0(s2)
+  80:	0100                	addi	s0,sp,128
+  82:	00090103          	lb	sp,0(s2)
+  86:	0100                	addi	s0,sp,128
+  88:	0009                	c.nop	2
+  8a:	0000                	unimp
+  8c:	0101                	addi	sp,sp,0
+
+Disassembly of section .debug_info:
+
+00000000 <.debug_info>:
+   0:	0022                	c.slli	zero,0x8
+   2:	0000                	unimp
+   4:	0002                	c.slli64	zero
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0104                	addi	s1,sp,128
+	...
+  24:	8001                	c.srli64	s0
+
+Disassembly of section .debug_abbrev:
+
+00000000 <.debug_abbrev>:
+   0:	1101                	addi	sp,sp,-32
+   2:	1000                	addi	s0,sp,32
+   4:	1106                	slli	sp,sp,0x21
+   6:	1201                	addi	tp,tp,-32
+   8:	0301                	addi	t1,t1,0
+   a:	1b0e                	slli	s6,s6,0x23
+   c:	250e                	fld	fa0,192(sp)
+   e:	130e                	slli	t1,t1,0x23
+  10:	0005                	c.nop	1
+	...
+
+Disassembly of section .debug_aranges:
+
+00000000 <.debug_aranges>:
+   0:	001c                	0x1c
+   2:	0000                	unimp
+   4:	0002                	c.slli64	zero
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0004                	0x4
+	...
+
+Disassembly of section .debug_str:
+
+00000000 <.debug_str>:
+   0:	706d6f63          	bltu	s10,t1,71e <.L2+0x6fa>
+   4:	7261                	lui	tp,0xffff8
+   6:	2e65                	jal	3be <.L2+0x39a>
+   8:	632f0073          	0x632f0073
+   c:	6779                	lui	a4,0x1e
+   e:	7264                	flw	fs1,100(a2)
+  10:	7669                	lui	a2,0xffffa
+  12:	2f65                	jal	7ca <.L2+0x7a6>
+  14:	61732f63          	0x61732f63
+  18:	676e                	flw	fa4,216(sp)
+  1a:	7968                	flw	fa0,116(a0)
+  1c:	6f65                	lui	t5,0x19
+  1e:	2f6e                	fld	ft10,216(sp)
+  20:	4154                	lw	a3,4(a0)
+  22:	736f632f          	0x736f632f
+  26:	3265                	jal	fffff9ce <.L2+0xfffff9aa>
+  28:	3232                	fld	ft4,296(sp)
+  2a:	62616c2f          	0x62616c2f
+  2e:	616c2f73          	csrrs	t5,0x616,s8
+  32:	3062                	fld	ft0,56(sp)
+  34:	635f 615f 6d73      	0x6d73615f635f
+  3a:	6d5f 7869 4700      	0x470078696d5f
+  40:	554e                	lw	a0,240(sp)
+  42:	4120                	lw	s0,64(a0)
+  44:	2e322053          	0x2e322053
+  48:	          	snez	s0,zero
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	2a41                	jal	190 <.L2+0x16c>
+   2:	0000                	unimp
+   4:	7200                	flw	fs0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <.riscv.attributes+0x14>
+   c:	0020                	addi	s0,sp,8
+   e:	0000                	unimp
+  10:	1004                	addi	s1,sp,32
+  12:	7205                	lui	tp,0xfffe1
+  14:	3376                	fld	ft6,376(sp)
+  16:	6932                	flw	fs2,12(sp)
+  18:	7032                	flw	ft0,44(sp)
+  1a:	5f30                	lw	a2,120(a4)
+  1c:	326d                	jal	fffff9c6 <.L2+0xfffff9a2>
+  1e:	3070                	fld	fa2,224(s0)
+  20:	615f 7032 5f30      	0x5f307032615f
+  26:	30703263          	0x30703263
+	...

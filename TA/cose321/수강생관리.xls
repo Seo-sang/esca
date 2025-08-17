@@ -1,0 +1,652 @@
+<html lang="ko">
+<head>
+<title>수강생 관리</title>
+</head>
+<body>
+	<table border="1">
+		<thead>
+			<tr>
+				<th>학번</th> 
+				<th>이름</th>
+				<th>소속</th>
+				<th>학과</th> 
+				<th>이메일</th> 
+				<th>휴대전화</th>
+				<th>학적상태</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr align="center">	
+					<td>2021170413</td>
+					<td>임장호</td>
+					<td>공과대학</td>
+					<td>건축사회환경공학부</td>
+					<td>imjh98@naver.com</td>
+					<td>01024596004</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022190230</td>
+					<td>지연우</td>
+					<td>사범대학</td>
+					<td>영어교육과</td>
+					<td>ways007@naver.com</td>
+					<td>010-2880-8232</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020140608</td>
+					<td>김지수</td>
+					<td>생명과학대학</td>
+					<td>식품자원경제학과</td>
+					<td>juliekjs@naver.com</td>
+					<td>010-8418-0309</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2018140572</td>
+					<td>정원석</td>
+					<td>생명과학대학</td>
+					<td>환경생태공학부</td>
+					<td>clark0703@naver.com</td>
+					<td>010-5918-5775</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2016140516</td>
+					<td>허준용</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>heo1569@korea.ac.kr</td>
+					<td>010-7297-1334</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2018320109</td>
+					<td>계원재</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>w990417@gmail.com</td>
+					<td>010-2810-8643</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2018320166</td>
+					<td>한재현</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>1547892user@naver.com</td>
+					<td>010-4023-2534</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2018320189</td>
+					<td>김정환</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>jhwk109@naver.com</td>
+					<td>010-3214-3165</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2018320209</td>
+					<td>한재연</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>jaeyeon48@gmail.com</td>
+					<td>010-9463-7917</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2018320227</td>
+					<td>방원선</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>wonsunny3@naver.com</td>
+					<td>010-8825-9338</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320029</td>
+					<td>윤진</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>jinjjij@hanmail.net</td>
+					<td>010-2246-4128</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320032</td>
+					<td>이준용</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>junyong11100@naver.com</td>
+					<td>010-6425-1960</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320053</td>
+					<td>이건우</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>oo0617@korea.ac.kr</td>
+					<td>010-7763-6322</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320065</td>
+					<td>이승직</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>lsjbh45@gmail.com</td>
+					<td>010-5347-7284</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320068</td>
+					<td>유승민</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>yooyou7@naver.com</td>
+					<td>010-6605-3855</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320077</td>
+					<td>고대웅</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>kubear@naver.com</td>
+					<td>010-4438-0191</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320097</td>
+					<td>조이강</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>dlrkd1122@korea.ac.kr</td>
+					<td>010-9829-9803</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320099</td>
+					<td>한원준</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>ailikehuman@gmail.com</td>
+					<td>010-4073-2938</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2019320104</td>
+					<td>조승민</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>sbr07050@gmail.com</td>
+					<td>010-4655-5578</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320006</td>
+					<td>황시현</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>simon5678@naver.com</td>
+					<td>010-2269-1944</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320017</td>
+					<td>현주헌</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>joohunhyun@gmail.com</td>
+					<td>010-2769-0812</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320026</td>
+					<td>권도혁</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>zeju00@korea.ac.kr</td>
+					<td>010-8299-9672</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320044</td>
+					<td>백민규</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>0713jake@naver.com</td>
+					<td>010-5923-1480</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320046</td>
+					<td>차준영</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>ckwnsdud001@korea.ac.kr</td>
+					<td>010-2327-4533</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320056</td>
+					<td>강승균</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>khan3617@naver.com</td>
+					<td>010-2711-3617</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320057</td>
+					<td>홍유찬</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>remnant0709@naver.com</td>
+					<td>010-5108-3555</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320077</td>
+					<td>허은진</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>2020320077@korea.ac.kr</td>
+					<td>010-7586-1735</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320085</td>
+					<td>조강우</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>jokw1228@naver.com</td>
+					<td>010-6582-3779</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320095</td>
+					<td>이인경</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>poano011023@gmail.com</td>
+					<td>010-7742-3278</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320099</td>
+					<td>윤재훈</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>sleepzzz214@naver.com</td>
+					<td>010-9980-1381</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320105</td>
+					<td>조영준</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>yjjo8136@korea.ac.kr</td>
+					<td>010-8820-3477</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320118</td>
+					<td>권지훈</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>jimmyxyz@naver.com</td>
+					<td>010-6766-6728</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320125</td>
+					<td>이준성</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>leejs1030@korea.ac.kr</td>
+					<td>010-2081-1341</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320132</td>
+					<td>조민규</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>zldalsrb@naver.com</td>
+					<td>010-5939-4785</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320133</td>
+					<td>허찬</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>heochan01@korea.ac.kr</td>
+					<td>010-5266-0448</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320148</td>
+					<td>우인서</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>inseow13@gmail.com</td>
+					<td>010-3260-5618</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2020320158</td>
+					<td>이지희</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>kubun0428@korea.ac.kr</td>
+					<td>01049375594</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2021320006</td>
+					<td>최민종</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>zenpia@naver.com</td>
+					<td>010-2898-3168</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2021320011</td>
+					<td>유지연</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>dbwldus8736@korea.ac.kr</td>
+					<td>010-4277-8736</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2021320017</td>
+					<td>김백규</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>centneuf@korea.ac.kr</td>
+					<td>010-5441-6780</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2021320065</td>
+					<td>심채영</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>simcy1024@naver.com</td>
+					<td>010-8728-9314</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2021320128</td>
+					<td>킴벌리 호프 잭슨</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>bibejackson@gmail.com</td>
+					<td>01084958606</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2021320141</td>
+					<td>강준혁</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>rinothehero@gmail.com</td>
+					<td>010-4938-4769</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022100017</td>
+					<td>김세희</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>sehee020512@korea.ac.kr</td>
+					<td>010-4531-9560</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022100089</td>
+					<td>송서진</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>ssj030430@gmail.com</td>
+					<td>010-4097-4482</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022100124</td>
+					<td>권서은</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>tjdms030920@naver.com</td>
+					<td>010-8355-2602</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320013</td>
+					<td>이르판 하키미</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>irrfanhakimi@gmail.com</td>
+					<td>010-2990-0922</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320024</td>
+					<td>하얀</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>yanha@korea.ac.kr</td>
+					<td>010-2255-8660</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320033</td>
+					<td>박종혁</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>spjh14512@naver.com</td>
+					<td>010-2464-9368</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320034</td>
+					<td>무하마드 레드자 파흐미</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>redzafahmi02@gmail.com</td>
+					<td>010-2937-0219</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320037</td>
+					<td>정성현</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>jjjj@korea.ac.kr</td>
+					<td>010-7341-7761</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320043</td>
+					<td>카이리나</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>kayrina2002@gmail.com</td>
+					<td>010-6591-0140</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320048</td>
+					<td>무함마드 파즈룰 아짐</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>fazrulazim37@gmail.com</td>
+					<td>010-3274-5266</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320054</td>
+					<td>김은서</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>kesc22@korea.ac.kr</td>
+					<td>010-2607-0074</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320055</td>
+					<td>정혜준</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>hercules031112@gmail.com</td>
+					<td>010-6713-9425</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320095</td>
+					<td>완 아미르 자리프</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>1amirzarif2@gmail.com</td>
+					<td>010-2181-8485</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320110</td>
+					<td>디니</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>dinie.mohdnasir@gmail.com</td>
+					<td></td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320113</td>
+					<td>무함마드 이즈미르 빈 수하이미</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>izzmirsuhaimi@gmail.com</td>
+					<td>010-2181-9692</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320141</td>
+					<td>무함마드 하직</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>haziq0295@gmail.com</td>
+					<td>010-3098-0607</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320146</td>
+					<td>김제현</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>charmyisl@icloud.com</td>
+					<td>010-4521-4878</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320150</td>
+					<td>아미르</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>amiraaaiden@gmail.com</td>
+					<td>01057922180</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320151</td>
+					<td>김가인</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>lina083017@gmail.com</td>
+					<td>010-8902-8715</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2022320169</td>
+					<td>ADINA</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>ameiremkhankyzy@gmail.com</td>
+					<td>01043788807</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2023100124</td>
+					<td>전현준</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>hyunjun.chun1@gmail.com</td>
+					<td>010-8765-5957</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2023320137</td>
+					<td>정재하</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>sk01064828569@gmail.com</td>
+					<td>010-6482-8569</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2023320148</td>
+					<td>여준</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>joyyoj1@naver.com</td>
+					<td>010-5134-1771</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2023320151</td>
+					<td>오창명</td>
+					<td>정보대학</td>
+					<td>컴퓨터학과</td>
+					<td>kemarine@korea.ac.kr</td>
+					<td>010-3614-2836</td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2023952505</td>
+					<td>YOUNG HAYDEN BLAYNE</td>
+					<td></td>
+					<td></td>
+					<td>hyoung14@murraystate.edu</td>
+					<td></td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2023952834</td>
+					<td>WINTER CONNOR JAMES</td>
+					<td></td>
+					<td></td>
+					<td>cw210033243@gmail.com</td>
+					<td></td>
+					<td>재학</td>
+				</tr>	
+			<tr align="center">	
+					<td>2024951620</td>
+					<td>LEONG SARAH JILL</td>
+					<td></td>
+					<td></td>
+					<td>sarahleong19@gmail.com</td>
+					<td></td>
+					<td>재학</td>
+				</tr>	
+			</tbody>
+	</table>
+</body>
+</html>

@@ -1,0 +1,19 @@
+.globl page_table1_L2
+.section .page_table1_L2,"a"
+
+.align 12						// 4KB-aligned address
+page_table1_L2:					// L2 page table
+.word 0x400002					// <- VA 0x200000
+.word 0x401002					// <- VA 0x201000
+.word 0x402002					// <- VA 0x202000
+
+.globl page_table1_L1
+.section .page_table1_L1,"a"
+
+.align 14						// 16KB-aligned address
+page_table1_L1:					// L1 page table
+.set SECT, 0					// VA 0x000000 -> PA 0x000000
+.word SECT + 0x15de6			// S=b1, TEX=b101, AP=b11, Domain=b1111, C=b0, B=b1
+.set SECT, SECT + 0x100000		// VA 0x100000 -> PA 0x100000
+.word SECT + 0x15de6
+.word page_table1_L2 + 0x1e1	// VA 0x200000 -> L2 page table

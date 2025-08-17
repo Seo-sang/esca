@@ -1,0 +1,291 @@
+.macro DEBUG
+
+/*** Mapping: local label -> description ***
+ * [Data]
+ * 0 : "=0x"
+ * 1 : CRLF
+ * 2 : "---..." + CRLF
+ * 3 : "CPSR="
+ * 4 : "current mode="
+ * 5 : "ARM mode"
+ * 6 : "Thumb mode"
+ * 7 : "USR"
+ * 8 : "FIQ"
+ * 9 : "IRQ"
+ * 10: "SVC"
+ * 11: "MON"
+ * 12: "ABT"
+ * 13: "HYP"
+ * 14: "UND"
+ * 15: "SYS"
+ * [Functions]
+ * 16: a function that waits until TX is empty
+ * 18: a function that prints data
+ * 20: a function that prints byte
+ * 21: a function that prints reg
+ * [Code]
+ * 25: code for debugging
+ */
+
+	push {r0-r12, LR}		// Push original regs to restore later
+	push {SP, LR, PC} 		// Push r13-r15 (SP += 14 * 4, PC -= 12 when printing)
+	push {r0-r12}			// Push r0-r12
+	mrs r0, CPSR
+	push {r0}				// Push CPSR
+
+/*** Init UART ***/
+	ldr r9, =0xE0001000		// Base addr of UART
+//	Set packet format
+	mov r1, #0x20			// Normal mode, 1 stop bit, no parity, 8-bit
+	str r1, [r9, #0x4]		// Write to UART mode reg
+//	Disable TX and RX
+	ldr r1, [r9]			// Read UART control reg
+	bic r1, r1, #0x3C		// Clear TXDIS, TXEN, RXDIS, RXEN
+	orr r1, r1, #0x28		// TXDIS=1, TXEN=0, RXDIS=1, RXEN=0
+	str r1, [r9]			// Write to UART control reg
+//	Set baud rate to 115,207.37 bps
+	mov r1, #62				// CD=62
+	str r1, [r9, #0x18]		// Write to baud rate generator reg
+	mov r1, #6				// BDIV=6
+	str r1, [r9, #0x34]		// Write to baud rate divider reg
+//	Enable TX and RX
+	ldr r1, =0x114			// STOPBRK=1, TXDIS=0, TXEN=1, RXDIS=0, RXEN=1
+	str r1, [r9]			// Write to UART control reg
+
+	b 25f					// Go for debugging
+
+# Data
+.data
+0:	.ascii "=0x"
+	.byte 0x0
+1:	.byte 0xA
+	.byte 0xD
+	.byte 0x0
+2:	.ascii "-----------------------------------------------------"
+	.byte 0xA
+	.byte 0xD
+	.byte 0x0
+3:	.ascii "CPSR="
+	.byte 0x0
+4:	.ascii "current mode="
+	.byte 0x0
+5:	.ascii "ARM mode"
+	.byte 0x0
+6:	.ascii "Thumb mode"
+	.byte 0x0
+7:	.ascii "USR"
+	.byte 0x0
+8:	.ascii "FIQ"
+	.byte 0x0
+9:	.ascii "IRQ"
+	.byte 0x0
+10:	.ascii "SVC"
+	.byte 0x0
+11:	.ascii "MON"
+	.byte 0x0
+12:	.ascii "ABT"
+	.byte 0x0
+13:	.ascii "HYP"
+	.byte 0x0
+14:	.ascii "UND"
+	.byte 0x0
+15:	.ascii "SYS"
+	.byte 0x0
+
+// r9 is base addr of UART globally
+.text
+
+# Functions
+// A function that waits until TX is empty
+16:	push {r0, LR}			// Push caller's regs
+17: ldr r0, [r9, #0x2C]		// Read channel status reg
+	ands r0, r0, #0x8		// Read TEMPTY
+	beq 17b					// Wait until TX is empty
+	pop {r0, PC}			// Return
+
+// A function that prints data
+// 1st arg (r0): label of data to print
+18:	push {r0-r1, LR}		// Push caller's regs
+19:	bl 16b					// Wait until TX is empty
+	ldrb r1, [r0], #1		// Read byte from data
+	cmp r1, #0
+	strneb r1, [r9, #0x30]	// Print if not null
+	bne 19b					// Loop if not null
+	pop {r0-r1, PC}			// Return if null
+
+// A function that prints byte
+// 1st arg (r0): byte to print
+20: push {r0, LR}			// Push caller's regs
+	bl 16b					// Wait until TX is empty
+	strb r0, [r9, #0x30]	// Print
+	pop {r0, PC}			// Return
+
+// A function that prints reg
+// 1st arg (r0): reg number n
+// 2nd arg (r1): reg
+21:	push {r0-r5, LR}		// Push caller's regs
+	mov r2, r0				// Copy n to r2
+	ror r1, r1, #28			// Rotate leftmost 4-bit to rightmost
+	mov r4, #8				// r4: #transmissions left
+	mov r5, #0xF			// r5: mask for rightmost 4-bit
+	cmp r2, #16
+	beq 22f					// If CPSR, print content only
+//	Print "rn"
+	mov r0, #0x72
+	bl 20b					// Print 'r'
+	cmp r2, #10				// Compare n with 10
+	movhs r0, #0x31
+	blhs 20b				// If n >= 10, print '1'
+	subhs r2, r2, #10		// If n >= 10, n -= 10
+	add r2, r2, #48			// Encode n to ASCII
+	mov r0, r2
+	bl 20b					// Print n
+	movlo r0, #0x20
+	bllo 20b				// If n < 10, print ' '
+//	Print "=0x"
+22:	ldr r0, =0b
+	bl 18b					// Print
+//	Print reg
+23:	and r3, r1, r5			// r3: rightmost 4-bit of r1
+	cmp r3, #10
+	addlo r3, r3, #48		// If r3 is 0-9, encode to '0'-'9'
+	addhs r3, r3, #87		// If r3 is 10-15, encode to 'a'-'f'
+	mov r0, r3
+	bl 20b					// Print r3
+	subs r4, r4, #1			// r4 (#transmissions left) -= 1
+	beq 24f					// If r4 = 0, return
+	ror r1, r1, #28			// Next 4-bit to print
+	b 23b					// Loop
+24:	pop {r0-r5, PC}			// Return
+.LTORG						// Localize literal pool
+
+# Code for debugging
+25:	pop {r7}				// r7: CPSR
+	mov r8, #0				// r8: number of reg to print
+//	Print GP regs
+26:	mov r0, r8				// 1st arg for the function that prints reg
+	pop {r1}				// 2nd arg
+	cmp r8, #13
+	addeq r1, r1, #56		// If SP, += 14 * 4
+	cmp r8, #15
+	subeq r1, r1, #12		// If PC, -= 12
+	bl 21b					// Print reg
+	ldr r0, =1b
+	bl 18b					// Print CRLF
+	add r8, r8, #1			// r8++
+	cmp r8, #16
+	bne 26b					// Loop until all GP regs are printed
+//	Print CPSR
+	ldr r0, =3b
+	bl 18b					// Print "CPSR="
+
+	mov r0, #0x4E			// 'N'
+	ldr r5, =0x80000000		// Mask for N
+	ands r6, r7, r5
+	addeq r0, r0, #32		// If N = 0, 'N' -> 'n'
+	bl 20b					// Print N
+
+	mov r0, #0x5A			// 'Z'
+	lsr r5, r5, #1			// Mask for Z
+	ands r6, r7, r5
+	addeq r0, r0, #32		// If Z = 0, 'Z' -> 'z'
+	bl 20b					// Print Z
+
+	mov r0, #0x43			// 'C'
+	lsr r5, r5, #1			// Mask for C
+	ands r6, r7, r5
+	addeq r0, r0, #32		// If C = 0, 'C' -> 'c'
+	bl 20b					// Print C
+
+	mov r0, #0x56			// 'V'
+	lsr r5, r5, #1			// Mask for V
+	ands r6, r7, r5
+	addeq r0, r0, #32		// If V = 0, 'V' -> 'v'
+	bl 20b					// Print V
+
+	mov r0, #0x2C
+	bl 20b					// Print ','
+
+	mov r0, #0x49			// 'I'
+	lsr r5, r5, #21			// Mask for I
+	ands r6, r7, r5
+	addeq r0, r0, #32		// If I = 0, 'I' -> 'i'
+	bl 20b					// Print I
+
+	mov r0, #0x46			// 'F'
+	lsr r5, r5, #1			// Mask for F
+	ands r6, r7, r5
+	addeq r0, r0, #32		// If F = 0, 'F' -> 'f'
+	bl 20b					// Print F
+
+	mov r0, #0x2C
+	bl 20b					// Print ','
+
+	ldr r0, =5b				// "ARM mode"
+	lsr r5, r5, #1			// Mask for T
+	ands r6, r7, r5
+	ldrne r0, =6b			// If T = 1, "ARM mode" -> "Thumb mode"
+	bl 18b					// Print
+
+	mov r0, #0x2C
+	bl 20b					// Print ','
+
+	ldr r0, =4b
+	bl 18b					// Print "current mode="
+
+	mov r5, #0xF			// Mask for MODE
+	and r6, r7, r5			// r6: MODE
+
+	cmp r6, #0xF
+	ldrhs r0, =15b			// 11111 -> SYS
+	bhs 27f
+
+	cmp r6, #0xB
+	ldrhs r0, =14b			// 11011 -> UND
+	bhs 27f
+
+	cmp r6, #0xA
+	ldrhs r0, =13b			// 11010 -> HYP
+	bhs 27f
+
+	cmp r6, #0x7
+	ldrhs r0, =12b			// 10111 -> ABT
+	bhs 27f
+
+	cmp r6, #0x6
+	ldrhs r0, =11b			// 10110 -> MON
+	bhs 27f
+
+	cmp r6, #0x3
+	ldrhs r0, =10b			// 10011 -> SVC
+	bhs 27f
+
+	cmp r6, #0x2
+	ldrhs r0, =9b			// 10010 -> IRQ
+	bhs 27f
+
+	cmp r6, #0x1
+	ldrhs r0, =8b			// 10001 -> FIQ
+	bhs 27f
+
+	ldr r0, =7b				// 10000 -> USR
+27:	bl 18b					// Print MODE
+
+	mov r0, #0x28
+	bl 20b					// Print '('
+
+	mov r0, r8
+	mov r1, r7
+	bl 21b					// Print CSPR in hex
+
+	mov r0, #0x29
+	bl 20b					// Print ')'
+
+	ldr r0, =1b
+	bl 18b					// Print CRLF
+	ldr r0, =2b
+	bl 18b					// Print "---..." + CRLF
+	msr CPSR, r7			// Restore CPSR
+	pop {r0-r12, LR}		// Restore original regs
+
+.endm

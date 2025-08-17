@@ -1,0 +1,17 @@
+#include "csd_zynq_peripherals.h"
+
+volatile unsigned char* led_value = (unsigned volatile char*) csd_LED_ADDR;	// load led address
+
+int csd_main(){
+
+	int led_num=1;							// initialize led value to turn on LD0
+
+	for (int i = 0; i < 8; i++){			// repeat from LD0 to LD7
+		for (int j = 0; j < 1000000; j++){	// count about 1s
+			*led_value = led_num;			// turn on the LED
+		}
+		led_num = led_num << 1;				// update LED value to turn on the next LED
+	}
+
+	return 0;								// branch to the caller
+}

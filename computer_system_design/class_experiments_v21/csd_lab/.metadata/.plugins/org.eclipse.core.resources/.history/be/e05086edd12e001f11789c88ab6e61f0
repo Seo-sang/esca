@@ -1,0 +1,10 @@
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+int toggle_led()
+{
+ int max_count = 0x1D6000;
+ for (int count=0; count < max_count; count++);
+ *gpio_led = 0b11111111;
+ for (int count=0; count < max_count; count++);
+ *gpio_led = 0b00000000;
+ return 0;
+}

@@ -1,0 +1,336 @@
+#include "uart_regs.h"
+#include "uart_init.s"
+#include "csd_zynq_peripherals.h"
+
+#define TIMER_INITIAL 333000
+
+.align 5
+
+csd_vector_table:
+	b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b csd_IRQ_ISR
+	b .
+
+.global main
+
+main:
+
+	// Disposable interrupt: CPSR'I = 1
+	cpsID i
+
+	cps		#0x12						// IRQ mode
+	ldr		r13, =irq_stack_top			// Stack pointer setup for IRQ mode
+
+	cps		#0x13						// SVC mode
+
+	// Set VBAR (Vector Base Address Register) to my vector table
+	ldr		r0, =csd_vector_table
+	mcr 	p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+	// Enable interrupt: CPSR'I = 0
+	cpsIE i
+
+GIC_setup:
+
+	// CPU Interface ID Register
+	ldr 	r0, =GICC_IIDR
+	ldr 	r3, [r0]
+
+	// CPU Controller Type Register
+	ldr 	r0, =GICD_TYPER
+	ldr 	r3, [r0]
+
+	// CPU Binary Pointer Register
+	ldr 	r0, =GICC_BPR
+	ldr 	r3, [r0]
+
+	// Ditributor Control Register
+	ldr 	r0, =GICD_CTLR
+	ldr 	r1, [r0]
+	mov 	r2, #1						// Enable
+	orr 	r1, r1, r2
+	str 	r1, [r0]
+	ldr 	r3, [r0]
+
+	// Interrupt Set-Enable Register 0
+	ldr 	r0, =GICD_ISENABLER0
+	ldr 	r1, [r0]
+	mov 	r2, #1 << 29				// Enable #29 (Private Timer)
+	orr 	r1, r1, r2
+	str 	r1, [r0]
+	ldr 	r3, [r0]
+
+	// According to specifications,
+	// Cortex-A9 supports 5-bit version of priority format [7:3] in secure world
+	// ( 0 -> 8 -> 16 -> 24...)
+
+	// Interrupt Priority Register #7
+	ldr 	r0, =GICD_PRIOR7
+	ldr 	r1, [r0]
+	mov 	r2, #0x10 << 8 				// Priority 16 for ID# 29 (Private Timer)
+	orr 	r1, r1, r2
+	str 	r1, [r0]
+	ldr 	r3, [r0]
+
+	// CPU Interface Control Register
+	ldr 	r0, =GICC_CTLR
+	ldr 	r1, [r0]
+	mov 	r2, #1						// Enable
+	orr 	r1, r1, r2
+	str 	r1, [r0]
+	ldr 	r3, [r0]
+
+	// CPU Interface Interrupt Priority Mask Register
+	ldr 	r0, =GICC_PMR
+	ldr 	r1, [r0]
+	mov 	r2, #0xFF					// Lowest
+	orr 	r1, r1, r2
+	str 	r1, [r0]
+	ldr 	r3, [r0]
+
+private_timer_setup:
+	// Private Timer Load Register
+	ldr 	r0, =PRIVATE_LOAD
+	ldr 	r1, =TIMER_INITIAL
+	str 	r1, [r0]
+
+	// Private Timer Control Register
+	ldr 	r0, =PRIVATE_CONTROL
+	mov 	r1, #10 << 8				//Prescalar
+	orr 	r1, r1, #7					// IRQ Enable, Auto-Reload, Timer Enable
+	str 	r1, [r0]
+
+uart_config:
+	UART_init
+	ldr 	r11, =uart_TX_RX_FIFO0
+	ldr 	r12, =uart_Channel_sts_reg0
+
+TX_loop:
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr 	r1, [r12]					// Read Channel Status Register
+	and 	r1, r1, #0x8				// Read Transmit Buffer Empty bit(bit[3])
+	cmp 	r1, #0x8					// Check if TxFIFO is empty and ready to receive new data
+	bne 	TX_loop
+	//------------------------------------------------------------------------------
+
+tcb_setup:
+	// Setup TCB for task 1
+	ldr 	r0, =tsk1_Pointer
+	add		r0, r0, #52
+	ldr		r1, =tsk1_stack_top
+	str		r1, [r0]
+
+	ldr		r2, =tsk1_TCB
+
+	mrs		r3, cpsr
+	mvn		r4, #0x1f
+	and		r5, r3, r4
+	orr 	r5, r5, #0x10				// Specify User Mode
+	str		r5, [r2]					// TCB spsr initialization with User Mode bit
+	add 	r2, r2, #4
+	ldr 	r3, =task1_c
+	str		r3, [r2]					// TCB lr setup
+
+	// Setup TCB for task 2
+	ldr		r0, =tsk2_Pointer
+	add 	r0, r0, #52
+	ldr 	r1, =tsk2_stack_top
+	str 	r1, [r0]
+
+	ldr 	r2, =tsk2_TCB
+	str		r5, [r2]					// TCB spsr initialization with User Mode bit
+	add		r2, r2, #4
+	ldr		r3, =task2_c
+	add		r3, r3, #4
+	str		r3, [r2]					// TCB lr setup
+
+	// Setup TCB for task 3
+	ldr		r0, =tsk3_Pointer
+	add		r0, r0, #52
+	ldr		r1, =tsk3_stack_top
+	str		r1, [r0]
+
+	ldr		r2, =tsk3_TCB
+	str		r5, [r2]					// TCB spsr initialization with User Mode bit
+	add		r2, r2, #4
+	ldr		r3, =task3_c
+	add		r3, r3, #4
+	str 	r3, [r2]					// TCB lr setup
+
+	cps		#0x10						// Switch to User Mode
+
+	b		task1_c
+
+csd_IRQ_ISR:
+	// IRQ handler
+	ldr		sp, =irq_stack_top
+	stmfd	sp!, {r0-lr}^				// Save context on IRQ stack
+	mrs 	r10, spsr					// Save CPSR of interrupted task
+	mov		r11, lr						// Save return address of interrupted task
+
+	ldr 	r1, =current_task			// Load current task ID
+	ldr		r2, [r1]
+
+	// Determine which task was interrupted and switch context
+	cmp 	r2, #0
+	beq		tsk1
+
+	cmp		r2, #1
+	beq		tsk2
+
+	cmp		r2, #2
+	beq		tsk3
+
+tsk1:
+	ldr 	r9, =tsk1_TCB
+	str 	r10, [r9]					// Store SPSR to TCB
+	add 	r9, r9, #4
+	str 	r11, [r9]					// Store return address to TCB
+
+	ldmfd 	sp!, {r0-r11}				// Restore context from IRQ stack
+	mov 	r12, sp
+	ldr 	sp, =tsk1_Pointer			// Switch stack pointer to task 1 TCB
+	stmea	sp, {r0-r11}				// Save context to task 1 TCB
+	mov		sp, r12
+	ldmfd	sp!, {r0-r2}				// Restore remaining context from IRQ stack
+	ldr		r10, =tsk1_Pointer
+	add 	r10, r10, #48
+	mov 	sp, r10
+	stmea	sp, {r0-r2}
+
+	ldr		r1, =current_task
+	mov 	r2, #1
+	str 	r2, [r1]					// Set next task to 2
+
+	bl		interrupt_and_clear
+
+	ldr 	r9, =tsk2_TCB
+	ldr 	r10, [r9]					// Load SPSR of task 2
+	msr		spsr, r10					// Restore SPSR for task 2
+	add 	r9, r9, #4
+	ldr 	lr, [r9]					// Restore return address for task 2
+
+	ldr		sp, =tsk2_Pointer			// Switch stack pointer to task 2
+	ldmfd	sp, {r0-lr}^				// Restore context for task 2
+	subs 	pc, lr, #4					// Return to task 2
+
+tsk2:
+	ldr 	r9, =tsk2_TCB
+	str 	r10, [r9]					// Store SPSR to task 2 TCB
+	add		r9, r9, #4
+	str 	r11, [r9]					// Store return address to task 2 TCB
+
+	ldmfd	sp!, {r0-r11}				// Restore context from IRQ stack
+	mov 	r12, sp
+	ldr		sp, =tsk2_Pointer			// Switch stack pointer to task 2 TCB
+	stmea	sp, {r0-r11}				// Save context to task 2 TCB
+	mov		sp, r12
+	ldmfd	sp!, {r0-r2}				// Restore remaining context from IRQ stack
+	ldr		r10, =tsk2_Pointer
+	add 	r10, r10, #48
+	mov		sp, r10
+	stmea	sp, {r0-r2}
+
+	ldr		r1, =current_task
+	mov 	r2, #2
+	str 	r2, [r1]					// Set next task to 3
+
+	bl interrupt_and_clear
+
+	ldr		r9, =tsk3_TCB
+	ldr 	r10, [r9]					// Load SPSR of task 3
+	msr		spsr, r10					// Restore SPSR for task 3
+	add		r9, r9, #4
+	ldr		lr, [r9]					// Restore return address for task 3
+
+	ldr		sp, =tsk3_Pointer			// Switch stack pointer to task 3
+	ldmfd 	sp, {r0-lr}^				// Restore context for task 3
+	subs	pc, lr, #4					// Return to task 3
+
+tsk3:
+	ldr 	r9, =tsk3_TCB
+	str 	r10, [r9]					// Store SPSR to task 3 TCB
+	add 	r9, r9, #4
+	str 	r11, [r9]					// Store return address to task 3 TCB
+
+	ldmfd 	sp!, {r0-r11}				// Restore context from IRQ stack
+	mov 	r12, sp
+	ldr 	sp, =tsk3_Pointer			// Switch stack pointer to task 3 TCB
+	stmea	sp, {r0-r11}				// Save context to task 3 TCB
+	mov		sp, r12
+	ldmfd 	sp!, {r0-r2}				// Restore remaining context from IRQ stack
+	ldr		r10, =tsk3_Pointer
+	add 	r10, r10, #48
+	mov 	sp, r10
+	stmea	sp, {r0-r2}
+
+	ldr 	r1, =current_task
+	mov 	r2, #0
+	str		r2, [r1]					// Set next task to 1
+
+	bl		interrupt_and_clear
+
+	ldr		r9, = tsk1_TCB
+	ldr 	r10, [r9]					// Load SPSR of task 1
+	msr		spsr, r10					// Restore SPSR for task 1
+	add 	r9, r9, #4
+	ldr 	lr, [r9]					// Restore return address for task 1
+
+	ldr		sp, =tsk1_Pointer			// Switch stack pointer to task 1
+	ldmfd	sp, {r0-lr}^				// Restore context for task 1
+	subs pc, lr, #4						// Return to task 1
+
+
+interrupt_and_clear:
+	// Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r3, [r0]
+
+	// Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+
+ 	// End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r3, [r0]
+
+	mov pc, lr
+
+
+
+.data
+.align 4
+
+irq_stack:		.space 1024
+irq_stack_top:
+
+tsk1_stack: 	.space 1024
+tsk1_stack_top:
+tsk2_stack: 	.space 1024
+tsk2_stack_top:
+tsk3_stack: 	.space 1024
+tsk3_stack_top:
+
+tsk1_TCB:
+    .word 0, 0
+tsk1_Pointer:
+    .word 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+tsk2_TCB:
+    .word 0, 0
+tsk2_Pointer:
+    .word 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+tsk3_TCB:
+    .word 0, 0
+tsk3_Pointer:
+    .word 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+
+current_task:
+    .word 0

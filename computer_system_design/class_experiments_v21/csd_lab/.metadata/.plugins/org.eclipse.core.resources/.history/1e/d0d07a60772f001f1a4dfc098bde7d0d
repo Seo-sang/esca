@@ -1,0 +1,341 @@
+
+
+// ------------------------------------------
+//  Author: Prof. Taeweon Suh
+//          Computer Science & Engineering
+//          College of Informatics, Korea Univ.
+//
+//  Date:   April 14, 2023
+//
+//  Description:
+//    1. Use IVT provided by Xilinx in this example
+//    2. Write an ISR function in C for Private Timer
+//    3. Register our own callback functions (ISR functions)
+//       to Xilinx-provided IVT
+// ------------------------------------------
+
+#include "csd_zynq_peripherals.h"
+
+.extern task1_c
+.extern task2_c
+.extern task3_c
+
+.align 5
+
+csd_vector_table:
+	b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b task_scheduler
+	b .
+
+.global main
+main:
+
+	// Disable interrupt: CPSR'I = 1
+	cpsID i
+
+	cps #0x12	   	       // IRQ mode
+	mov r5, #0 // task number
+	ldr	r13, =irq_stack_top // Stack pointer setup for IRQ mode
+	str r5, [sp]
+
+	cps #0x13		          // supervisor mode
+	ldr	r13,=svc_stack_top // Stack pointer setup for SVC mode
+
+	cps #0x11		          // FIQ mode
+	ldr	r13,=fiq_stack_top // Stack pointer setup for FIQ mode
+
+	cps #0x1F	             // SYS mode
+
+	// Set VBAR (Vector Base Address Register) to my vector table
+	ldr     r0, =csd_vector_table
+	mcr     p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+	// Enable interrupt: CPSR'I = 0
+	cpsIE i
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - Begin
+// ---------------------------
+
+	// Distributor Control Register
+	ldr r0, =GICD_CTLR
+	ldr r1, [r0]
+	mov r2, #1       // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+
+	 // Interrupt Set-Enable Register 0
+	ldr r0, =GICD_ISENABLER0
+	ldr r1, [r0]
+	mov r2, #1 << 29   // Enable #29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+
+	// According to specifications,
+	// Cortex-A9 supports 5-bit version of priority format [7:3] in secure world
+	// ( 0 -> 8 -> 16 -> 24...)
+
+	// Interrupt Priority Register #7
+	ldr r0, =GICD_PRIOR7
+	ldr r1, [r0]
+	mov r2, #0x10 << 8    // Priority 16 for ID# 29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+
+	// CPU Interface Control Register
+	ldr r0, =GICC_CTLR
+	ldr r1, [r0]
+	mov r2, #1        // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+
+ 	// CPU Interface Interrupt Priority Mask Register
+	ldr r0, =GICC_PMR
+	ldr r1, [r0]
+	mov r2, #0xFF     // Lowest
+	orr r1, r1, r2
+	str r1, [r0]
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - End
+// ---------------------------
+
+// ----------------------------
+// UART setup - Begin
+// ----------------------------
+# 	4-1. Configure UART packet format
+	ldr		r0, =uart_Mode_reg0
+	mov		r1, #0x00000020			// Normal mode, 1 stop bit, 8-bit, bit[5:3] = No Parity (1xx),
+	str		r1, [r0]
+
+# 	4-2. Configure the Baud Rate to 115,200bps and Enable UART
+	# a-b. Disable RX  and TX
+	ldr		r0, =uart_Control_reg0
+	ldr		r1, [r0]				// read uart.Control_reg0
+	bic		r1, r1, #0x0000003C		// clear TXDIS, TXEN, RXDIS, RXEN (bit[5][4][3][2])
+	orr		r1, r1, #0x00000028		// TXDIS = 1 TXEN = 0 RXDIS = 1 RXEN = 0 (bit[5][4][3][2])
+	str		r1, [r0]				// write
+
+	# c-d. Write the calculated CD value and BDIV for 115,200bps
+	# 115,740 bps =  50MHz / (27*(15+1))
+	ldr		r0, =uart_Baud_rate_gen_reg0
+	mov		r1, #0x0000001B			// CD = 27
+	str		r1, [r0]				// Write to uart.Baud_rate_gen_reg0
+	ldr		r0, =uart_Baud_rate_divider_reg0
+	mov		r1, #0x0000000F			// BDIV = 15
+	str		r1, [r0]				// Write to uart.Baud_rate_divider_reg0
+
+	# e. Reset TX and RX
+	ldr		r0, =uart_Control_reg0
+	ldr		r1, [r0]				// Read uart.Control_reg0
+	orr		r1, r1, #0x00000003		// set TXRST, RXRST (bit[1][0]:self-clearing) - this resets Tx and Rx
+	str		r1, [r0]				// Write
+
+	# f-g. Enable RX  and TX
+	ldr		r0, =uart_Control_reg0
+	ldr		r1, [r0]				// read uart.Control_reg0
+	bic		r1, r1, #0x0000003C		// clear TXDIS, TXEN, RXDIS, RXEN (bit[5][4][3][2])
+	orr		r1, r1, #0x00000014		// TXDIS = 0 TXEN = 1 RXDIS = 0 RXEN = 1 (bit[5][4][3][2])
+	str		r1, [r0]				// Write
+
+# 	4-5. Enable the Controller
+	ldr		r0, =uart_Control_reg0
+	ldr		r1, =0x00000117			// 0x00000117 to uart.Control_reg0
+	str		r1, [r0]				// Write
+
+// ----------------------------
+// UART setup - End
+// ----------------------------
+
+// ---------------------------
+// PCB setup - Begin
+// ---------------------------
+	mrs r0, cpsr
+	mov r1, #0xFFFFFFE0
+	and r0, r0, r1 // mode field 클리어
+	orr r0, r0, #0x10
+
+	ldr sp, =task1_pcb_top
+	stmfd sp, {r0-lr}^
+	ldr r1, =task1_stack_top
+	str r1, [sp, #-8]
+	sub sp, sp, #60
+	ldr r1, =task1_c
+	add r1, r1, #4
+	stmfd sp, {r0, r1}
+
+	ldr sp, =task2_pcb_top
+	stmfd sp, {r0-lr}^
+	ldr r1, =task2_stack_top
+	str r1, [sp, #-8]
+	sub sp, sp, #60
+	ldr r1, =task2_c
+	add r1, r1, #4
+	stmfd sp, {r0, r1}
+
+	ldr sp, =task3_pcb_top
+	stmfd sp, {r0-lr}^
+	ldr r1, =task3_stack_top
+	str r1, [sp, #-8]
+	sub sp, sp, #60
+	ldr r1, =task3_c
+	add r1, r1, #4
+	stmfd sp, {r0, r1}
+// ----------------------------
+// PCB setup - End
+// ----------------------------
+
+// ---------------------------
+// Private Timer setup - Begin
+// ---------------------------
+
+ 	// Private Timer Load Register
+	ldr r0, =PRIVATE_LOAD
+ 	mov r1, #3329
+ 	str r1, [r0]
+
+ 	// Private Timer Control Register
+  	ldr r0, =PRIVATE_CONTROL
+ 	mov r1, #99 << 8   // Prescalar
+ 	orr r1, r1, #7     // IRQ Enable, Auto-Reload, Timer Enable
+ 	str r1, [r0]
+
+// ----------------------------
+// Private Timer setup - End
+// ----------------------------
+
+
+forever:
+	b forever
+
+
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - Begin
+// ----------------------------
+
+task_scheduler:
+	ldr sp, =irq_stack_top
+	str r5, [sp, #4] // 현재 r5는 스택에 저장
+	ldr r5, [sp] // 이전에 irq에서 사용하던 r5 불러오기
+
+	cmp r5, #0
+	beq load_task0_pcb_top // 최초 실행 시, 현재 상태 미저장
+	cmp r5, #1
+	beq load_task1_pcb_top
+	cmp r5, #2
+	beq load_task2_pcb_top
+	cmp r5, #3
+	beq load_task3_pcb_top
+
+load_task0_pcb_top: // 제일 처음 실행. 특수.
+	mov r5, #2
+	str r5, [sp]
+
+	ldr sp, =task1_pcb_top // going to load task 1 pcb
+
+	b load_from_stack
+load_task1_pcb_top:
+	mov r5, #2
+	str r5, [sp]
+
+	// start to save current job. task 3
+	ldr r5, [sp, #4]
+	ldr sp, =task3_pcb_top
+	stmfd sp, {r0-lr}^
+	sub sp, sp, #60
+	mov r1, lr
+	mrs r0, spsr
+	stmfd sp, {r0, r1}
+
+	ldr sp, =task1_pcb_top // going to load task 1 pcb
+
+	b load_from_stack
+load_task2_pcb_top:
+	mov r5, #3
+	str r5, [sp]
+
+	// start to save current job. task 1
+	ldr r5, [sp, #4]
+	ldr sp, =task1_pcb_top
+	stmfd sp, {r0-lr}^
+	sub sp, sp, #60
+	mov r1, lr
+	mrs r0, spsr
+	stmfd sp, {r0, r1}
+
+	ldr sp, =task2_pcb_top // going to load task 2 pcb
+
+	b load_from_stack
+load_task3_pcb_top:
+	mov r5, #1
+	str r5, [sp]
+
+	// start to save current job. task 2
+	ldr r5, [sp, #4]
+	ldr sp, =task2_pcb_top
+	stmfd sp, {r0-lr}^
+	sub sp, sp, #60
+	mov r1, lr
+	mrs r0, spsr
+	stmfd sp, {r0, r1}
+
+	ldr sp, =task3_pcb_top // going to load task 3 pcb
+	b load_from_stack
+
+load_from_stack:
+ 	// Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+
+ 	// Interrupt Ack
+  	ldr r6, =GICC_IAR
+	ldr r7, [r6]
+ 	// End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r7, [r0]
+
+	sub sp, sp, #60
+	ldmea sp, {r0, r1}
+	mov lr, r1
+	msr spsr_all, r0
+	// add sp, sp, #60
+	ldmfd sp, {r0-lr}^
+
+
+	subs pc, lr, #4
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - End
+// ----------------------------
+
+
+.data
+.align 4
+
+irq_stack:     .space 1024
+irq_stack_top:
+fiq_stack:     .space 1024
+fiq_stack_top:
+svc_stack:     .space 1024
+svc_stack_top:
+task1_stack:   .space 1024
+task1_stack_top:
+task2_stack:   .space 1024
+task2_stack_top:
+task3_stack:   .space 1024
+task3_stack_top:
+task1_pcb: .space 68
+task1_pcb_top:
+task2_pcb: .space 68
+task2_pcb_top:
+task3_pcb: .space 68
+task3_pcb_top:

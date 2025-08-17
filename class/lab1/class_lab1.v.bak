@@ -1,0 +1,22 @@
+module class_lab1(
+	input CLOCK_50,
+	input [9:0] SW,
+	input [9:0] LEDG
+);
+
+wire reset;
+wire clk;
+reg [25:0] cs, ns;
+
+assign LEDG[0] = cs[25];
+assign reset SW[0];
+assign clk = CLOCK_50;
+
+assign ns = cs + 26'b1
+
+always @ (posedge clk)
+begin
+	cs[25:0] <= ns[25:0];
+end
+
+endmodule

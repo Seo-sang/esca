@@ -1,0 +1,11 @@
+module assign7 (
+						input [9:0]SW,
+						input CLOCK_50,
+						input [2:0] BUTTON,
+						output [6:0] HEX3_D, 
+						output [6:0] HEX2_D, 
+						output [6:0] HEX1_D
+);
+	
+
+endmodule

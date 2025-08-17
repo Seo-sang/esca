@@ -1,0 +1,83 @@
+20:48:26 **** Build of configuration Default for project lab0_c_asm_mix ****
+make all 
+/home/user/rv32imac/bin/riscv32-unknown-elf-as -g -march=rv32i lab0.s -o lab0.o
+/home/user/rv32imac/bin/riscv32-unknown-elf-objdump -D lab0.o > lab0.dump
+/home/user/rv32imac/bin/riscv32-unknown-elf-cpp         compare.c > compare.i
+/home/user/rv32imac/bin/riscv32-unknown-elf-gcc -Wall -S compare.i
+/home/user/rv32imac/bin/riscv32-unknown-elf-as -g -march=rv32i compare.s -o compare.o
+/home/user/rv32imac/bin/riscv32-unknown-elf-objdump -D compare.o > compare.dump
+#test.o: test.s
+/home/user/rv32imac/bin/riscv32-unknown-elf-as -g -march=rv32i ca.s -o ca.o
+ca.s: Assembler messages:
+ca.s:5: Error: bad expression
+ca.s:5: Warning: division by zero
+ca.s:5: Error: illegal operands `jal x4,0xc//0x10으로,r4=0x8'
+ca.s:6: Error: bad expression
+ca.s:6: Warning: division by zero
+ca.s:6: Error: illegal operands `jalr x4,x4,0//EOF로'
+ca.s:7: Error: bad expression
+ca.s:7: Warning: division by zero
+ca.s:7: Error: illegal operands `addi x0,x0,0//nop'
+ca.s:8: Error: illegal operands `lbu x5,0(x0)//0xff 읽기'
+ca.s:9: Error: illegal operands `lhu x6,4(x0)//0xff00 읽기'
+ca.s:10: Error: bad expression
+ca.s:10: Error: illegal operands `lb x5,(x0)//0xffffffff 읽기'
+ca.s:11: Error: illegal operands `lh x6,4(x0)//0xffffff00 읽기'
+ca.s:12: Error: bad expression
+ca.s:12: Error: illegal operands `lw x5,(x0)//0xff 읽기'
+ca.s:13: Error: bad expression
+ca.s:13: Warning: division by zero
+ca.s:13: Error: illegal operands `andi x7,x5,0xf0//r7=0xf0'
+ca.s:14: Error: bad expression
+ca.s:14: Warning: division by zero
+ca.s:14: Error: illegal operands `ori x8,x5,0xf1//r8=0xff'
+ca.s:15: Error: bad expression
+ca.s:15: Warning: division by zero
+ca.s:15: Error: illegal operands `xori x9,x5,0xf//r9=0xf0'
+ca.s:16: Error: bad expression
+ca.s:16: Warning: division by zero
+ca.s:16: Error: illegal operands `slli x10,x6,4//r10=0x0ffffff0'
+ca.s:17: Error: bad expression
+ca.s:17: Warning: division by zero
+ca.s:17: Error: illegal operands `srli x11,x6,4//r11=0xfffff000'
+ca.s:18: Error: bad expression
+ca.s:18: Warning: division by zero
+ca.s:18: Error: illegal operands `srai x12,x6,4//r12=0xfffffff0'
+ca.s:21: Error: illegal operands `slt x7,x5,x6//r7=1'
+ca.s:22: Error: bad expression
+ca.s:22: Warning: division by zero
+ca.s:22: Error: illegal operands `slti x7,x5,0xffffffff//r7=0'
+ca.s:23: Error: illegal operands `sltu x7,x5,x6//r7=0'
+ca.s:24: Error: bad expression
+ca.s:24: Warning: division by zero
+ca.s:24: Error: illegal operands `sltiu x7,x5,0xffffffff//r7=1'
+ca.s:25: Error: illegal operands `lw x5,0x8(x0)//r5=65'
+ca.s:26: Error: illegal operands `lw x6,0xc(x0)//r6=19'
+ca.s:27: Error: illegal operands `add x7,x5,x6//r7=84'
+ca.s:28: Error: illegal operands `sub x8,x6,x5//r8=-46'
+ca.s:29: Error: illegal operands `and x9,x5,x6//r9=0x1'
+ca.s:30: Error: illegal operands `or x10,x5,x6//r10=0x53'
+ca.s:31: Error: illegal operands `xor x11,x5,x6//r11=0x52'
+ca.s:32: Error: bad expression
+ca.s:32: Warning: division by zero
+ca.s:32: Error: illegal operands `lui x5,0xfffff//r5=0xfffff000'
+ca.s:35: Error: bad expression
+ca.s:35: Error: Instruction sll requires absolute expression
+ca.s:35: Error: illegal operands `sll x7,x5,x6//r7=0x00fffff0'
+ca.s:36: Error: bad expression
+ca.s:36: Error: Instruction srl requires absolute expression
+ca.s:36: Error: illegal operands `srl x7,x5,x6//r7=0xfff00000'
+ca.s:37: Error: bad expression
+ca.s:37: Error: Instruction sra requires absolute expression
+ca.s:37: Error: illegal operands `sra x7,x5,x6//r7=0xfffffff0'
+ca.s:39: Error: illegal operands `sb x5,0x10(x0)//0xff00ffff로 변경'
+ca.s:40: Error: illegal operands `lw x6,0x10(x0)//r6=0xff00ffff'
+ca.s:41: Error: illegal operands `sh x5,0x12(x0)//0x00ffff00로 변경'
+ca.s:42: Error: illegal operands `lw x6,0x10(x0)//r6=0x00ffff00'
+ca.s:43: Error: illegal operands `sw x5,0x10(x0)//0x000000ff로 변경'
+ca.s:44: Error: illegal operands `lw x6,0x10(x0)//r6=0x000000ff'
+make: *** [Makefile:48: compare.o] Error 1
+"make all" terminated with exit code 2. Build might be incomplete.
+
+20:48:26 Build Failed. 56 errors, 12 warnings. (took 224ms)
+

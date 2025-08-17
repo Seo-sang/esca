@@ -1,0 +1,63 @@
+.global csd_MMUTable_lv2
+.section .csd_mmu_tbl_lv2,"a"
+
+csd_MMUTable_lv2:
+.set PAGE, 0x400000
+.word PAGE +0x576			// 1st entry (PA : 0x40_0000~0x40_0FFF)
+.set PAGE, PAGE + 0x2000
+.word PAGE +0x576			// 2nd entry (PA : 0x40_2000~0x40_2FFF)
+.set PAGE, PAGE - 0x2000
+.word PAGE +0x576			// 3rd entry (PA : 0x40_0000~0x40_0FFF)
+
+.rept (0x100 - 3)
+.word SECT + 0x576			// fill remains
+.endr
+
+.global csd_MMUTable_lv1
+.section .csd_mmu_tbl_lv1,"a"
+
+csd_MMUTable_lv1:
+.set SECT, 0
+.word SECT + 0x15DE6			// 1st entry (PA : 0x00_0000~~0x0F_FFFF)
+.set SECT, SECT + 0x100000
+.word SECT + 0x15DE6			// 2nd entry (PA : 0x10_0000~~0x1F_FFFF)
+.set SECT, SECT + 0x100000
+.word csd_MMUTable_lv2 + 0x1E1	// 3rd entry, pointing first addr of level 2 table
+
+.rept (0x200 - 3)
+.word SECT + 0x15DE6			// fill remains
+.endr
+
+.end
+
+.global csd_MMUTable_lv2
+.section .csd_mmu_tbl_lv2,"a"
+
+csd_MMUTable_lv2:
+.set PAGE, 0x400000
+.word PAGE +0x576   		// 1st entry (PA : 0x40_0000~0x40_0FFF)
+.set PAGE, PAGE + 0x1000
+.word PAGE +0x576   		// 2nd entry (PA : 0x40_1000~0x40_1FFF)
+.set PAGE, PAGE + 0x1000
+.word PAGE +0x576   		// 3rd entry (PA : 0x40_2000~0x40_2FFF)
+
+.rept (0x100 - 3)
+.word PAGE + 0x576			// fill remains
+.endr
+
+.global csd_MMUTable_lv1
+.section .csd_mmu_tbl_lv1,"a"
+
+csd_MMUTable_lv1:
+.set SECT, 0
+.word SECT + 0x15DE6   			// 1st entry (PA : 0x00_0000~~0x0F_FFFF)
+.set SECT, SECT + 0x100000
+.word SECT + 0x15DE6   			// 2nd entry (PA : 0x10_0000~0x1F_FFFF)
+.set SECT, SECT + 0x100000
+.word csd_MMUTable_lv2 + 0x1E1  // 3rd entry, pointing first addr of level 2 table
+
+.rept (0x200 - 3)
+.word SECT + 0x15DE6			// fill remains
+.endr
+
+.end

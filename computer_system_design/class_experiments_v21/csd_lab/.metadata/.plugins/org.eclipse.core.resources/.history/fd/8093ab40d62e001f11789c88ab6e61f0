@@ -1,0 +1,14 @@
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+
+int csd_main()
+{
+ int count, num_led;
+
+ for(num_led = 1; num_led <= 128; num_led *= 2)		// Loop through LED positions from LD0 to LD7
+ {
+	 for (count = 0; count < 0x3B0000; count++);	// Create approximately a 1-second delay
+	 *gpio_led = num_led;							// Set the LED corresponding to num_led
+ }
+
+ return 0;
+}

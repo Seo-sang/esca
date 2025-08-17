@@ -1,0 +1,277 @@
+#include "uart_regs.h"
+
+
+.global macro_test
+
+macro_test:
+		ldr r8, =string
+
+		mov r6, #15
+loop0:
+		ldmfd r13!, {r0}
+		cmp r6, #0
+		subeq r0, r0, #0xC
+		mov r1, r8
+		stmfd r13!, {r14}
+		bl regsend
+		ldmfd r13!, {r14}
+		cmp r6, #0
+		beq cpsr
+		sub r6, r6, #1
+		b loop0
+
+
+cpsr:
+		ldr r1, =string2
+		ldr r2, =0xE000102C
+		ldr r3, =0xE0001030
+		stmfd r13!, {r14}
+		bl Send
+		ldmfd r13!, {r14}
+
+#flag
+		mov r0, r7, lsr #28
+		mov r1, #78
+		and r0, #0x8
+		cmp r0, #0x8
+		addne r1, r1, #32
+		ldr r2, =0xE0001030
+		strb r1, [r2]
+
+		mov r0, r7, lsr #28
+		mov r1, #90
+		and r0, #0x4
+		cmp r0, #0x4
+		addne r1, r1, #32
+		strb r1, [r2]
+
+		mov r0, r7, lsr #28
+		mov r1, #67
+		and r0, #0x2
+		cmp r0, #0x2
+		addne r1, r1, #32
+		strb r1, [r2]
+
+		mov r0, r7, lsr #28
+		mov r1, #86
+		and r0, #0x1
+		cmp r0, #0x1
+		addne r1, r1, #32
+		strb r1, [r2]
+
+
+		mov r1, #0x2C
+		strb r1, [r2]
+
+		mov r1, #0x20
+		strb r1, [r2]
+
+#AIF
+		mov r0, r7, lsr #6
+		mov r1, #65
+		and r0, #0x4
+		cmp r0, #0x4
+		streqb r1, [r2]
+
+		mov r0, r7, lsr #6
+		mov r1, #73
+		and r0, #0x2
+		cmp r0, #0x2
+		streqb r1, [r2]
+
+		mov r0, r7, lsr #6
+		mov r1, #70
+		and r0, #0x1
+		cmp r0, #0x1
+		streqb r1, [r2]
+
+		mov r1, #0x2C
+		strb r1, [r2]
+
+		mov r1, #0x20
+		strb r1, [r2]
+
+#arm, thumb
+		mov r0, r7, lsr #24
+		and r0, r0, #1
+		cmp r0, #1
+		ldreq r1, =thumbmode
+		ldrne r1, =armmode
+		ldr r2, =0xE000102C
+		ldr r3, =0xE0001030
+		stmfd r13!, {r14}
+		bl Send
+		ldmfd r13!, {r14}
+#mode
+		ldr r1, =MODE1
+		ldr r2, =0xE000102C
+		ldr r3, =0xE0001030
+		stmfd r13!, {r14}
+		bl Send
+		ldmfd r13!, {r14}
+
+		mov r0, r7
+		and r0, r0, #0xF
+		mov r0, r0, lsl #2
+
+		ldr r1, =MODE2
+		add r1, r1, r0
+		ldr r2, =0xE000102C
+		ldr r3, =0xE0001030
+		stmfd r13!, {r14}
+		bl Send
+		ldmfd r13!, {r14}
+		b 	gogo
+
+
+regsend:
+		ldr r2, =0xE000102C
+		ldr r3, =0xE0001030
+		stmfd r13!, {r14}
+		bl Send
+		ldmfd r13!, {r14}
+		mov r8, r1
+		mov r3, #28
+loop:
+		mov r1, r0,lsr r3
+		and r1, r1, #0xF
+		cmp r1, #10
+		addlo r1, r1, #48
+		addhs r1, r1, #87
+		ldr r2, =0xE0001030
+		str r1, [r2]
+		cmp r3, #0
+		moveq pc, lr
+		sub r3, r3, #4
+		b loop
+
+Send:
+
+TX_loop:
+		ldr r4,[r2]
+		and r4, r4, #0x8
+		cmp r4, #0x8
+		bne TX_loop
+
+		ldrb r5, [r1], #1
+		strb r5, [r3]
+		cmp r5, #0x00
+		bne TX_loop
+
+		mov pc, lr
+
+gogo:
+		mov pc, lr
+
+		.data
+string:
+		.ascii "r0= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r1= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r2= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r3= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r4= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r5= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r6= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r7= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r8= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r9= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r10= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r11= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r12= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r13= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r14= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+		.ascii "r15= 0x"
+		.byte  0x00
+		.byte  0xD
+		.byte  0xA
+
+string2:
+		.byte 0xD
+		.byte 0xA
+		.ascii "cpsr= "
+		.byte  0x00
+
+armmode:
+		.ascii "ARM mode, "
+		.byte 0x00
+
+thumbmode:
+		.ascii "Thumb mode, "
+		.byte 0x00
+
+MODE1:
+		.ascii "current mode= "
+		.byte 0x00
+
+MODE2:
+		.ascii "USR"
+		.byte 0x00
+		.ascii "FIQ"
+		.byte 0x00
+		.ascii "IRQ"
+		.byte 0x00
+		.ascii "SVC"
+		.byte 0x00
+		.space 8
+		.ascii "MON"
+		.byte 0x00
+		.ascii "ABT"
+		.byte 0x00
+		.space 8
+		.ascii "HYP"
+		.byte 0x00
+		.ascii "UND"
+		.byte 0x00
+		.space 12
+		.ascii "SYS"
+		.byte 0x00
+
+
+
+
+

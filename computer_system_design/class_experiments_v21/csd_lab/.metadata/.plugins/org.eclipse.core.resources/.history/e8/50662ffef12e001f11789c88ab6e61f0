@@ -1,0 +1,14 @@
+.globl csd_MMUTable_lv2
+.section .csd_mmu_tbl_lv2,"a"
+
+csd_MMUTable_lv2:
+.word 0x400000 + 0x2
+.word 0x400000 + 0x2
+.word 0x402000 + 0x2
+
+.rept (0x100 - 3)
+.word 0x2
+.endr
+
+
+.end

@@ -1,0 +1,135 @@
+
+.align 8
+// Interrupt vector table
+csd_vector_table:
+	b csd_reset
+	b .
+	b .
+	b csd_prefetch_abort
+	b csd_data_abort
+	b .
+	b .
+	b .
+.global main
+
+csd_reset:
+main:
+
+	// -------------------------------------
+	// Set VBAR (Vector Base Address Register) to
+	// the base location of our interrupt vector table
+	// -------------------------------------
+    ldr     r0, =csd_entry
+    mcr     p15, 0, r0, c12, c0, 0
+    dsb
+    isb
+
+	// read SCTLR (System Control Register) to r0
+	mrc	p15, 0, r0, c1, c0, 0
+
+	// read SCR (Secure Configuration Register) to r1
+	mrc p15, 0, r1, c1, c1, 0
+
+	// read TTBCR (Translation Table Base Control Register) to r2
+	mrc p15, 0, r2, c2, c0, 2
+
+	// read TTBR0 to r3
+	mrc p15, 0, r3, c2, c0, 0
+
+	// read DACR (Domain Access Control Register) to r4
+	mrc p15, 0, r4, c3, c0, 0
+
+	/* Disable MMU, if enabled */
+	mrc	p15, 0, r0, c1, c0, 0		/* read CP15 register 1 */
+	bic	r0, r0, #0x1			/* clear bit 0 */
+	mcr	p15, 0, r0, c1, c0, 0		/* write value back */
+
+    /* Begin */
+
+    // Store some words to the start of each 1MB section
+    mov r3, #0x400000   // Base address for initialization
+    mov r4, r3          // Copy base address to r4
+    add r4, r4, #0x3000 // r4 is now the end address of the region
+
+    mov r5, #0          // Initialize r5 to store the value to write
+    sub r5, r5, #0x200  // Start with a large negative value for storing
+
+loop:
+    str r5, [r3], #4    // Store r5 at address pointed by r3, increment r3 by 4
+    add r5, r5, #1      // Increment the value in r5
+    cmp r3, r4          // Compare current address r3 with end address r4
+    blt	loop // If r3 is less than r4, continue the loop
+    /* End */
+
+	// Load MMU table #1
+	ldr	r0,=csd_MMUTable	   /* Load MMU translation table base */
+	orr	r0, r0, #0x5B			/* Outer-cacheable, WB */
+	mcr	15, 0, r0, c2, c0, 0		/* TTBR0 */
+
+	/* Enable mmu, icahce and dcache */
+	// read SCTLR (System Control Register) to r0
+	mrc	p15, 0, r0, c1, c0, 0
+	bic r0, r0, #(1<<12)  // I-bit = I$ disable
+	bic r0, r0, #(1<<2)   // C-bit = $ disable
+	orr r0, r0, #(1<<0)   // M-bit = MMU enable
+	mcr	p15, 0, r0, c1, c0, 0	/* Enable cache and MMU */
+	dsb					        /* dsb	allow the MMU to start up */
+	isb					        /* isb	flush prefetch buffer */
+
+	// read SCTLR (System Control Register) to r0
+	mrc	p15, 0, r0, c1, c0, 0
+
+	mov r0, #0x100000
+	mov r1, #0x200000
+	ldr r6, [r0]   /* read from 0x10_0000 to see if it reads from 0x20_0000 */
+	ldr r7, [r1]   /* read from 0x20_0000 to see if it reads from 0x40_0000 */
+
+	/* Disable MMU, if enabled */
+	mrc	p15, 0, r0, c1, c0, 0		/* read CP15 register 1 */
+	bic	r0, r0, #0x1			/* clear bit 0 */
+	mcr	p15, 0, r0, c1, c0, 0		/* write value back */
+
+
+	// Load MMU table #2
+	ldr	r0,=csd_MMUTable2	   /* Load MMU translation table base */
+	orr	r0, r0, #0x5B			/* Outer-cacheable, WB */
+	mcr	15, 0, r0, c2, c0, 0		/* TTBR0 */
+
+	/* Enable mmu, icahce and dcache */
+	// read SCTLR (System Control Register) to r0
+	mrc	p15, 0, r0, c1, c0, 0
+	bic r0, r0, #(1<<12)  // I-bit = I$ disable
+	bic r0, r0, #(1<<2)   // C-bit = $ disable
+	orr r0, r0, #(1<<0)   // M-bit = MMU enable
+	mcr	p15, 0, r0, c1, c0, 0	/* Enable cache and MMU */
+	dsb					        /* dsb	allow the MMU to start up */
+	isb					        /* isb	flush prefetch buffer */
+
+	// read SCTLR (System Control Register) to r0
+	mrc	p15, 0, r0, c1, c0, 0
+
+	mov r0, #0x100000
+	mov r1, #0x200000
+	ldr r6, [r0]   /* read from 0x10_0000 to see if it reads from 0x20_0000 */
+	ldr r7, [r1]   /* read from 0x20_0000 to see if it reads from 0x40_0000 */
+
+
+	/* Disable MMU, if enabled */
+	mrc	p15, 0, r0, c1, c0, 0		/* read CP15 register 1 */
+	bic	r0, r0, #0x1			/* clear bit 0 */
+	mcr	p15, 0, r0, c1, c0, 0		/* write value back */
+
+
+forever:
+	nop
+	b forever
+
+csd_prefetch_abort:
+	mrc p15, 0, r10, c6, c0, 2  // read IFAR to r10
+	mrc p15, 0, r11, c5, c0, 1  // read IFSR to r11
+	b .
+
+csd_data_abort:
+	mrc p15, 0, r10, c6, c0, 0  // read DFAR to r10
+	mrc p15, 0, r11, c5, c0, 0  // read DFSR to r11
+	b .

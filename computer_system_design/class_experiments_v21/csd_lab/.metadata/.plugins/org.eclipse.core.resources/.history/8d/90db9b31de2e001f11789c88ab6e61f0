@@ -1,0 +1,19 @@
+#include "uart_regs.h"
+
+.macro UART_macro
+
+		stmfd r13!, {r13-r15}
+		stmfd r13!, {r0-r12}
+
+		stmfd r13!, {r13-r15}
+		stmfd r13!, {r0-r12}
+		mrs r7, CPSR_all
+
+		bl macro_test
+
+		ldmfd r13!, {r0-r12}
+		add sp, sp, #4
+		ldmfd r13!, {r14}
+		add sp, sp, #4
+
+.endm

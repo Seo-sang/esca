@@ -1,0 +1,773 @@
+.macro print_register
+
+init:
+   b end
+
+print_macro:
+
+   ldr r0, =uart_TX_RX_FIFO0
+   ldr r1, =uart_Channel_sts_reg0
+
+   bl print_line //print '----'
+
+   ldr r3, =0xD
+   strb r3, [r0]
+   ldr r3, =0xA
+   strb r3, [r0]
+
+
+   // r0
+   mov r2, #0
+   bl print_rx
+   add r7, sp, #0x0c
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r1
+   mov r2, #1
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+
+// r2
+   mov r2, #2
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r3
+   mov r2, #3
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #13
+   strb	r3, [r0]
+   mov 	r3, #10
+   strb	r3, [r0]	//print enter
+
+// r4
+   mov r2, #4
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r5
+   mov r2, #5
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r6
+   mov r2, #6
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r7
+   mov r2, #7
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #13
+   strb	r3, [r0]
+   mov 	r3, #10
+   strb	r3, [r0]	//print enter
+
+// r8
+   mov r2, #8
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r9
+   mov r2, #9
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r10
+   mov r2, #10
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r11
+   mov r2, #11
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #13
+   strb	r3, [r0]
+   mov 	r3, #10
+   strb	r3, [r0]	//print enter
+
+// r12
+   mov r2, #12
+   bl print_rx
+   add r7, r7, #0x4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r13
+   mov r2, #13
+   bl print_rx
+   add r7, r7, #8
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r14
+   mov r2, #14
+   bl print_rx
+   add r7, r7, #-4
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+// r15
+   mov r2, #15
+   bl print_rx
+   add r7, sp, #0x8
+   mov r8, r7
+   bl print_value
+
+   mov 	r3, #13
+   strb	r3, [r0]
+   mov 	r3, #10
+   strb	r3, [r0]	//print enter
+
+
+//CPSR (print char)
+   mov 	r3, #99
+   strb	r3, [r0]
+   mov 	r3, #112
+   strb	r3, [r0]
+   mov 	r3, #115
+   strb	r3, [r0]
+   mov 	r3, #114
+   strb	r3, [r0]
+   mov 	r3, #61
+   strb	r3, [r0]
+   mov 	r3, #32
+   strb	r3, [r0]
+
+//cpsr (print nzcv)
+   bl print_nzcv
+   mov 	r3, #44
+   strb	r3, [r0]	//print ','
+   mov 	r3, #32
+   strb	r3, [r0]	//print space
+
+   bl print_if
+
+   mov r3, #44
+   str r3, [r0]		//print ','
+   mov r3, #32
+   str r3, [r0]		//print space
+
+   bl print_jt
+
+   //print " mode, "
+   mov 	r3, #32
+   str	r3, [r0]
+   mov 	r3, #109
+   str	r3, [r0]
+   mov 	r3, #111
+   str	r3, [r0]
+   mov 	r3, #100
+   str	r3, [r0]
+   mov 	r3, #101
+   str	r3, [r0]
+   mov 	r3, #44
+   str	r3, [r0]
+   mov 	r3, #32
+   str	r3, [r0]
+
+   bl print_mode
+
+   //print "( =0x" for CPSR register
+   mov 	r3, #32
+   str	r3, [r0]	//print space
+   mov 	r3, #40
+   str	r3, [r0]	//print '('
+   mov 	r3, #32
+   str	r3, [r0]	//print space
+   mov 	r3, #61
+   str	r3, [r0]	//print '='
+   mov 	r3, #48
+   str	r3, [r0]	//print '0'
+   mov 	r3, #120
+   str	r3, [r0]	//print 'x'
+
+   add r7, sp, #0x04
+   mov r8, r7
+   bl print_value		//print cpsr
+
+	//print ')'
+	mov	r3, #41
+	str	r3, [r0]
+	mov	r3, #13
+	str	r3, [r0]
+	mov	r3, #10
+	str	r3, [r0]	//print enter
+
+   bl print_line
+
+   ldmfd sp!, {pc}
+
+print_rx:
+
+   ldr r3, =0x72
+   str r3, [r0] //'r'
+
+   cmp r2, #0
+   ldreq r3, =0x30 //'0'
+   streq r3, [r0]
+
+   cmp r2, #1
+   ldreq r3, =0x31 //'1'
+   streq r3, [r0]
+
+   cmp r2, #2
+   ldreq r3, =0x32 //'2'
+   streq r3, [r0]
+
+   cmp r2, #3
+   ldreq r3, =0x33 //'3'
+   streq r3, [r0]
+
+   cmp r2, #4
+   ldreq r3, =0x34 //'4'
+   streq r3, [r0]
+
+   cmp r2, #5
+   ldreq r3, =0x35 //'5'
+   streq r3, [r0]
+
+   cmp r2, #6
+   ldreq r3, =0x36 //'6'
+   streq r3, [r0]
+
+   cmp r2, #7
+   ldreq r3, =0x37 //'7'
+   streq r3, [r0]
+
+   cmp r2, #8
+   ldreq r3, =0x38 //'8'
+   streq r3, [r0]
+
+   cmp r2, #9
+   ldreq r3, =0x39 //'9'
+   streq r3, [r0]
+
+   cmp r2, #10
+   ldreq r3, =0x31 //'1'
+   streq r3, [r0]
+   ldreq r3, =0x30 //'0'
+   streq r3, [r0]
+
+   cmp r2, #11
+   ldreq r3, =0x31 //'1'
+   streq r3, [r0]
+   ldreq r3, =0x31 //'1'
+   streq r3, [r0]
+
+   cmp r2, #12
+   ldreq r3, =0x31 //'1'
+   streq r3, [r0]
+   ldreq r3, =0x32 //'2'
+   streq r3, [r0]
+
+   cmp r2, #13
+   ldreq r3, =0x31 //'1'
+   streq r3, [r0]
+   ldreq r3, =0x33 //'3'
+   streq r3, [r0]
+
+   cmp r2, #14
+   ldreq r3, =0x31 //'1'
+   streq r3, [r0]
+   ldreq r3, =0x34 //'4'
+   streq r3, [r0]
+
+   cmp r2, #15
+   ldreq r3, =0x31 //'1'
+   streq r3, [r0]
+   ldreq r3, =0x35 //'5'
+   streq r3, [r0]
+
+   // " =0x"
+
+   ldr r3, =0x20 //' '
+   str r3, [r0]
+
+   ldr r3, =0x3d //'='
+   str r3, [r0]
+
+   ldr r3, =0x30 //'0'
+   str r3, [r0]
+
+   ldr r3, =0x78 //'x'
+   str r3, [r0]
+
+	mov pc, lr
+
+
+
+print_value:
+
+   mov r4, #0x0
+   ldr r10, [r8]
+
+print_value_loop:
+   ldr r9, [r1]
+   and r9, r9, #0x8
+   cmp r9, #0x8
+   bne print_value_loop
+
+   and r3, r10, #0xf0000000
+   lsr r5, r3, #28
+
+   cmp r5, #0x00 // print '0'
+   ldreq r3, =0x30
+   streq r3, [r0]
+
+   cmp r5, #0x01 // print '1'
+   ldreq r3, =0x31
+   streq r3, [r0]
+
+   cmp r5, #0x02 // print '2'
+   ldreq r3, =0x32
+   streq r3, [r0]
+
+   cmp r5, #0x03 // print '3'
+   ldreq r3, =0x33
+   streq r3, [r0]
+
+   cmp r5, #0x04 // print '4'
+   ldreq r3, =0x34
+   streq r3, [r0]
+
+   cmp r5, #0x05 // print '5'
+   ldreq r3, =0x35
+   streq r3, [r0]
+
+   cmp r5, #0x06 // print '6'
+   ldreq r3, =0x36
+   streq r3, [r0]
+
+   cmp r5, #0x07 // print '7'
+   ldreq r3, =0x37
+   streq r3, [r0]
+
+   cmp r5, #0x08 // print '8'
+   ldreq r3, =0x38
+   streq r3, [r0]
+
+   cmp r5, #0x09 // print '9'
+   ldreq r3, =0x39
+   streq r3, [r0]
+
+   cmp r5, #0x0a // print 'a'
+   ldreq r3, =0x61
+   streq r3, [r0]
+
+   cmp r5, #0x0b // print 'b'
+   ldreq r3, =0x62
+   streq r3, [r0]
+
+   cmp r5, #0x0c // print 'c'
+   ldreq r3, =0x63
+   streq r3, [r0]
+
+   cmp r5, #0x0d // print 'd'
+   ldreq r3, =0x64
+   streq r3, [r0]
+
+   cmp r5, #0x0e // print 'e'
+   ldreq r3, =0x65
+   streq r3, [r0]
+
+   cmp r5, #0x0f // print 'f'
+   ldreq r3, =0x66
+   streq r3, [r0]
+
+   lsl r10, r10, #4
+   add r4, r4, #4
+
+   cmp r4, #16
+   moveq r3, #95
+   streq r3, [r0]
+
+   cmp r4, #32
+   moveq pc, lr
+
+   b print_value_loop
+
+
+print_line:
+	ldr r3, =0x2d
+	mov r4, #30
+
+print_line_loop:
+	ldr r9, [r1]
+	and r9, r9, #0x8
+	cmp r9, #0x8
+	bne print_line_loop
+
+
+	str r3, [r0]
+	subs r4, r4, #1
+	bne print_line_loop
+
+	mov pc, lr
+
+print_nzcv:
+	add r7, sp, #0x4;
+	ldr r8, [r7]
+	mov r8, r8, LSR#28
+
+	// n part
+	and r3, r8, #0b1000
+	cmp r3, #0b1000
+	moveq r3, #78
+	movne r3, #110
+	str r3, [r0]
+
+	// z part
+	and r3, r8, #0b100
+	cmp r3, #0b100
+	moveq r3, #90
+	movne r3, #122
+	str r3, [r0]
+
+	// c part
+	and r3, r8, #0b10
+	cmp r3, #0b10
+	moveq r3, #67
+	movne r3, #99
+	str r3, [r0]
+
+	// v part
+	and r3, r8, #0b1
+	cmp r3, #0b1
+	moveq r3, #86
+	movne r3, #118
+	str r3, [r0]
+
+	mov pc, lr
+
+print_if:
+	add r7, sp, #0x4;
+	ldr r8, [r7]
+	mov r8, r8, LSR#6 // check mask bit
+
+	and r3, r8, #0b10	//check I or i
+	moveq r3, #73
+	movne r3, #105
+	str r3, [r0]
+
+	and r3, r8, #0b1  // check F or f
+	moveq r3, #70
+	movne r3, #102
+	str r3, [r0]
+
+	mov pc, lr
+
+print_jt:
+	add r7, sp, #0x4;
+	ldr r8, [r7]
+
+	mov r5, r8, lsr#24	//j bit
+	and r5, r5, #1
+	lsl r5, r5, #1
+	mov r6, r8, lsr #5	// t bit
+	and r6, r6, #1	// r6 = 'j'+'t'
+	orr r6, r6, r5
+
+	cmp r6, #0b11 //ThumbEE
+	beq ThumbEE
+
+	cmp r6, #0b10 //Jazelle
+	beq Jazelle
+
+	cmp r6, #0b01 //Thumb
+	beq Thumb
+
+	cmp r6, #0b00 //ARM
+	beq ARM
+
+ThumbEE:
+	mov	r3, #84
+	str	r3, [r0]
+	mov	r3, #104
+	str	r3, [r0]
+	mov	r3, #117
+	str	r3, [r0]
+	mov	r3, #109
+	str	r3, [r0]
+	mov	r3, #98
+	str	r3, [r0]
+	mov	r3, #69
+	str	r3, [r0]
+	mov	r3, #69
+	str	r3, [r0]
+	mov	pc, lr
+
+Jazelle:
+	mov	r3, #74
+	str	r3, [r0]
+	mov	r3, #97
+	str	r3, [r0]
+	mov	r3, #122
+	str	r3, [r0]
+	mov	r3, #101
+	str	r3, [r0]
+	mov	r3, #108
+	str	r3, [r0]
+	mov	r3, #108
+	str	r3, [r0]
+	mov	r3, #101
+	str	r3, [r0]
+	mov	pc, lr
+
+Thumb:
+	mov r3, #84
+	str r3, [r0]
+	mov	r3, #104
+	str r3, [r0]
+	mov r3, #117
+	str	r3, [r0]
+	mov	r3, #109
+	str	r3, [r0]
+	mov	r3, #98
+	str	r3, [r0]
+	mov	pc, lr
+
+ARM:
+	mov r3, #65
+	str	r3, [r0]
+	mov	r3, #82
+	str	r3, [r0]
+	mov	r3, #77
+	str	r3, [r0]
+	mov	pc, lr
+
+print_mode:	//default content "current mode = "
+	mov	r3, #99
+	str	r3, [r0]
+	mov	r3, #117
+	str	r3, [r0]
+	mov	r3, #114
+	str	r3, [r0]
+	mov	r3, #114
+	str	r3, [r0]
+	mov	r3, #101
+	str	r3, [r0]
+	mov	r3, #110
+	str	r3, [r0]
+	mov	r3, #116
+	str	r3, [r0]
+	mov	r3, #32
+	str	r3, [r0]
+	mov	r3, #109
+	str	r3, [r0]
+	mov	r3, #111
+	str	r3, [r0]
+	mov	r3, #100
+	str	r3, [r0]
+	mov	r3, #101
+	str	r3, [r0]
+	mov	r3, #32
+	str	r3, [r0]
+	mov	r3, #61
+	str	r3, [r0]
+
+	add r7, sp, #0x4;
+	ldr r8, [r7]
+	and r4, r8, #0b1111
+
+	cmp r4, #0b0000
+	beq User
+
+	cmp r4, #0b0001
+	beq FIQ
+
+	cmp r4, #0b0010
+	beq IRQ
+
+	cmp r4, #0b0011
+	beq Supervisor
+
+	cmp r4, #0b0110
+	beq Monitor
+
+	cmp r4, #0b0111
+	beq Abort
+
+	cmp r4, #0b1010
+	beq Hyp
+
+	cmp r4, #0b1011
+	beq Undefined
+
+	cmp r4, #0b1111
+	beq System
+
+User:
+	mov r3, #117 //'u'
+	str	r3, [r0]
+	mov r3, #115 //'s'
+	str	r3, [r0]
+	mov r3, #114 //'r'
+	str	r3, [r0]
+	mov pc, lr
+
+FIQ:
+	mov r3, #102 //'f'
+	str	r3, [r0]
+	mov r3, #105 //'i'
+	str	r3, [r0]
+	mov r3, #113 //'q'
+	str	r3, [r0]
+	mov pc, lr
+
+IRQ:
+	mov r3, #105 //'i'
+	str	r3, [r0]
+	mov r3, #114 //'r'
+	str	r3, [r0]
+	mov r3, #113 //'q'
+	str	r3, [r0]
+	mov pc, lr
+
+Supervisor:
+	mov r3, #115 //'s'
+	str	r3, [r0]
+	mov r3, #118 //'v'
+	str	r3, [r0]
+	mov r3, #99 //'c'
+	str	r3, [r0]
+	mov pc, lr
+
+Monitor:
+	mov r3, #109 //'m'
+	str	r3, [r0]
+	mov r3, #111 //'o'
+	str	r3, [r0]
+	mov r3, #110 //'n'
+	str	r3, [r0]
+	mov pc, lr
+
+Abort:
+	mov r3, #97 //'a'
+	str	r3, [r0]
+	mov r3, #98 //'b'
+	str	r3, [r0]
+	mov r3, #116 //'t'
+	str	r3, [r0]
+	mov pc, lr
+
+Hyp:
+	mov r3, #104 //'h'
+	str	r3, [r0]
+	mov r3, #121 //'y'
+	str	r3, [r0]
+	mov r3, #112 //'p'
+	str	r3, [r0]
+	mov pc, lr
+
+Undefined:
+	mov r3, #117 //'u'
+	str	r3, [r0]
+	mov r3, #110 //'n'
+	str	r3, [r0]
+	mov r3, #100 //'d'
+	str	r3, [r0]
+	mov pc, lr
+
+System:
+	mov r3, #115 //'s'
+	str	r3, [r0]
+	mov r3, #121 //'y'
+	str	r3, [r0]
+	mov r3, #115 //'s'
+	str	r3, [r0]
+	mov pc, lr
+
+end:
+
+.endm

@@ -1,0 +1,100 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\esca\Desktop\assignment
+vassign3
+Z1 !s100 mXchjDYB:>UDWQg[D8?F=3
+Z2 I]IKO@[jS?hS<`i4edSY1N3
+Z3 Vd>@g^zcMm7D[oKcKbjgK91
+Z4 dC:\Users\esca\Desktop\assignment
+Z5 w1677035755
+Z6 8C:/Users/esca/Desktop/assignment/assign3.v
+Z7 FC:/Users/esca/Desktop/assignment/assign3.v
+L0 1
+Z8 OV;L;10.1d;51
+r1
+31
+Z9 !s108 1677036188.788000
+Z10 !s107 C:/Users/esca/Desktop/assignment/assign3.v|
+Z11 !s90 -reportprogress|300|-work|work|C:/Users/esca/Desktop/assignment/assign3.v|
+Z12 o-work work -O0
+!i10b 1
+!s85 0
+!s101 -O0
+vassign3_tb
+!i10b 1
+!s100 _03OUnkUijMzVPTdD>KQV1
+Idz4Y3Lbo9kiRAF[5`7ZH;1
+Z13 V?BVflNG@kcalWz9f<C2X>1
+R4
+w1677036180
+Z14 8C:/Users/esca/Desktop/assignment/assign3_tb.v
+Z15 FC:/Users/esca/Desktop/assignment/assign3_tb.v
+L0 3
+R8
+r1
+!s85 0
+31
+!s108 1677036188.929000
+!s107 C:/Users/esca/Desktop/assignment/assign3_tb.v|
+Z16 !s90 -reportprogress|300|-work|work|C:/Users/esca/Desktop/assignment/assign3_tb.v|
+!s101 -O0
+R12
+vcounter
+Z17 !s100 mMD8[L`mZ2JD;zlS@[CWj0
+Z18 I[ndDh?<R>NJ`gSV5Z^Ho11
+Z19 VidNaRMd3QalMKE8YRh<S40
+R4
+R5
+R6
+R7
+L0 75
+R8
+r1
+31
+R9
+R10
+R11
+R12
+!i10b 1
+!s85 0
+!s101 -O0
+vdisplay_logic
+Z20 !s100 a7id<ndzNN^WlLbC_9^V^2
+Z21 IPi=Gf38ComaTFUi4mV[ca0
+Z22 V52^3z1`J`Q2eb^B8F<_UL3
+R4
+R5
+R6
+R7
+Z23 L0 107
+R8
+r1
+31
+R9
+R10
+R11
+R12
+!i10b 1
+!s85 0
+!s101 -O0
+vone_pulse_generator
+Z24 !s100 `X2WWlcc>9mmA70[zOA<V0
+Z25 I2afRI=U]<2O:Fb2>LN?=63
+Z26 Voij0k9K=9<PBJ6LU>ZAi^2
+R4
+R5
+R6
+R7
+L0 22
+R8
+r1
+31
+R9
+R10
+R11
+R12
+!i10b 1
+!s85 0
+!s101 -O0

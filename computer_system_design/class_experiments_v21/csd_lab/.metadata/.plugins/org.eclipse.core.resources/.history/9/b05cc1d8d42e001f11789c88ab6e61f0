@@ -1,0 +1,26 @@
+/*
+ * csd_main.c
+ *
+ * Created on: 2024. 5. 29
+ * Author: Wan Amir Zarif
+ */
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+#define csd_SWITCH_ADDR 0x41210000
+extern void disable();
+extern void enable();
+int led = 0xC3;
+int csd_main()
+{
+ while (1) {
+ unsigned int *SW = (unsigned int*)csd_SWITCH_ADDR; //base address of switches
+ int sw = *SW;
+ sw = sw & 1;
+ int count;
+ if (sw) enable();
+ else disable();
+ *gpio_led = led;
+ led = led ^ 0xFF;
+ for (count=0; count < 0x400000; count++) ;
+ }
+ return 0;
+}

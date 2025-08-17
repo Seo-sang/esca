@@ -1,0 +1,148 @@
+
+lab0.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <L1-0x2c>:
+   0:	00000013          	nop
+   4:	00000013          	nop
+   8:	00000013          	nop
+   c:	00101463          	bne	zero,ra,14 <L1-0x18>
+  10:	0000006f          	j	10 <L1-0x1c>
+  14:	00000117          	auipc	sp,0x0
+  18:	00010113          	mv	sp,sp
+  1c:	fe5ff06f          	j	0 <L1-0x2c>
+  20:	00000013          	nop
+  24:	00000013          	nop
+  28:	00000013          	nop
+
+0000002c <L1>:
+  2c:	0000006f          	j	2c <L1>
+
+Disassembly of section .data:
+
+00000000 <stack>:
+	...
+
+Disassembly of section .debug_line:
+
+00000000 <.debug_line>:
+   0:	00000043          	fmadd.s	ft0,ft0,ft0,ft0,rne
+   4:	001d0003          	lb	zero,1(s10)
+   8:	0000                	unimp
+   a:	0101                	addi	sp,sp,0
+   c:	000d0efb          	0xd0efb
+  10:	0101                	addi	sp,sp,0
+  12:	0101                	addi	sp,sp,0
+  14:	0000                	unimp
+  16:	0100                	addi	s0,sp,128
+  18:	0000                	unimp
+  1a:	0001                	nop
+  1c:	616c                	flw	fa1,68(a0)
+  1e:	3062                	fld	ft0,56(sp)
+  20:	732e                	flw	ft6,232(sp)
+  22:	0000                	unimp
+  24:	0000                	unimp
+  26:	0000                	unimp
+  28:	0205                	addi	tp,tp,1
+  2a:	0000                	unimp
+  2c:	0000                	unimp
+  2e:	0315                	addi	t1,t1,5
+  30:	0901                	addi	s2,s2,0
+  32:	0000                	unimp
+  34:	0301                	addi	t1,t1,0
+  36:	0901                	addi	s2,s2,0
+  38:	0000                	unimp
+  3a:	0301                	addi	t1,t1,0
+  3c:	0904                	addi	s1,sp,144
+  3e:	0000                	unimp
+  40:	0901                	addi	s2,s2,0
+  42:	0000                	unimp
+  44:	0100                	addi	s0,sp,128
+  46:	01              	Address 0x0000000000000046 is out of bounds.
+
+
+Disassembly of section .debug_info:
+
+00000000 <.debug_info>:
+   0:	0022                	c.slli	zero,0x8
+   2:	0000                	unimp
+   4:	0002                	c.slli64	zero
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0104                	addi	s1,sp,128
+	...
+  24:	8001                	c.srli64	s0
+
+Disassembly of section .debug_abbrev:
+
+00000000 <.debug_abbrev>:
+   0:	1101                	addi	sp,sp,-32
+   2:	1000                	addi	s0,sp,32
+   4:	1106                	slli	sp,sp,0x21
+   6:	1201                	addi	tp,tp,-32
+   8:	0301                	addi	t1,t1,0
+   a:	1b0e                	slli	s6,s6,0x23
+   c:	250e                	fld	fa0,192(sp)
+   e:	130e                	slli	t1,t1,0x23
+  10:	0005                	c.nop	1
+	...
+
+Disassembly of section .debug_aranges:
+
+00000000 <.debug_aranges>:
+   0:	001c                	0x1c
+   2:	0000                	unimp
+   4:	0002                	c.slli64	zero
+   6:	0000                	unimp
+   8:	0000                	unimp
+   a:	0004                	0x4
+	...
+
+Disassembly of section .debug_str:
+
+00000000 <.debug_str>:
+   0:	616c                	flw	fa1,68(a0)
+   2:	3062                	fld	ft0,56(sp)
+   4:	732e                	flw	ft6,232(sp)
+   6:	2f00                	fld	fs0,24(a4)
+   8:	64677963          	bgeu	a4,t1,65a <L1+0x62e>
+   c:	6972                	flw	fs2,28(sp)
+   e:	6576                	flw	fa0,92(sp)
+  10:	732f632f          	0x732f632f
+  14:	6e61                	lui	t3,0x18
+  16:	65796867          	0x65796867
+  1a:	542f6e6f          	jal	t3,f655c <L1+0xf6530>
+  1e:	2f41                	jal	7ae <L1+0x782>
+  20:	65736f63          	bltu	t1,s7,67e <L1+0x652>
+  24:	3232                	fld	ft4,296(sp)
+  26:	2f32                	fld	ft10,264(sp)
+  28:	616c                	flw	fa1,68(a0)
+  2a:	7362                	flw	ft6,56(sp)
+  2c:	62616c2f          	0x62616c2f
+  30:	5f30                	lw	a2,120(a4)
+  32:	73615f63          	bge	sp,s6,770 <L1+0x744>
+  36:	5f6d                	li	t5,-5
+  38:	696d                	lui	s2,0x1b
+  3a:	0078                	addi	a4,sp,12
+  3c:	20554e47          	fmsub.s	ft8,fa0,ft5,ft4,rmm
+  40:	5341                	li	t1,-16
+  42:	3220                	fld	fs0,96(a2)
+  44:	332e                	fld	ft6,232(sp)
+  46:	0034                	addi	a3,sp,8
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	1941                	addi	s2,s2,-16
+   2:	0000                	unimp
+   4:	7200                	flw	fs0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <.riscv.attributes+0x14>
+   c:	0000000f          	fence	unknown,unknown
+  10:	7205                	lui	tp,0xfffe1
+  12:	3376                	fld	ft6,376(sp)
+  14:	6932                	flw	fs2,12(sp)
+  16:	7032                	flw	ft0,44(sp)
+  18:	0030                	addi	a2,sp,8

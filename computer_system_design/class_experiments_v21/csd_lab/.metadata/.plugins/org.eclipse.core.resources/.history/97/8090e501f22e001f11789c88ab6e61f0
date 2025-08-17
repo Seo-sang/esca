@@ -1,0 +1,14 @@
+.globl  csd_MMUTable
+.section .csd_mmu_tbl,"a"
+
+csd_MMUTable:
+.set SECT, 0
+.word	SECT + 0x15de6
+.set	SECT, SECT + 0x100000
+.word	SECT + 0x15de6
+.word	csd_MMUTable_lv2 + 0x1e1
+.rept (0x200 - 3)
+.word	0x15de6
+.endr
+
+.end

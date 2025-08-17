@@ -1,0 +1,13 @@
+16:05:38 **** Build of configuration Default for project final-project_m5 ****
+make all 
+/home/user/rv32imac/bin/riscv32-unknown-elf-as -g -march=rv32i m5.s -o m5.o
+/home/user/rv32imac/bin/riscv32-unknown-elf-gcc -c -g -march=rv32i SevenSeg.c
+/home/user/rv32imac/bin/riscv32-unknown-elf-ld -N -X -Tlabcode.lds  m5.o SevenSeg.o -o labcode
+/home/user/rv32imac/bin/riscv32-unknown-elf-objdump -xS  labcode > labcode.dump
+/home/user/rv32imac/bin/riscv32-unknown-elf-objcopy -O  binary labcode labcode.bin
+./bin2hex.perl > labcode.hex
+./hex2mif.perl
+521
+
+16:05:38 Build Finished. 0 errors, 0 warnings. (took 176ms)
+

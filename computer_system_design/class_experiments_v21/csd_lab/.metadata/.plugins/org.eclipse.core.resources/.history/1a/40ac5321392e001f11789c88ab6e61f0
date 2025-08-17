@@ -1,0 +1,146 @@
+#include "uart_regs.h"
+.macro DEBUG_macro
+
+    // Save current registers to stack
+    push {r0-r12, lr}
+
+    // Initialize UART base address
+    ldr r0, =uart_TX_RX_FIFO0
+
+    // Print register values
+    // Loop through registers R0-R15
+    mov r1, #0
+    mov r2, #16
+print_registers_loop:
+    // Load register value
+    ldr r3, [sp, r1, LSL #2]
+
+    // Print register index
+    mov r4, r1
+    bl print_register_index
+
+    // Print register value
+    bl print_register_value
+
+    // Increment register index
+    add r1, r1, #1
+
+    // Decrement loop counter
+    subs r2, r2, #1
+    bne print_registers_loop
+
+    // Print CPSR
+    mrs r3, cpsr
+    bl print_cpsr_value
+
+    // Restore registers from stack
+    pop {r0-r12, lr}
+
+    // Return
+    bx lr
+
+print_register_index:
+    // UART write register index
+    str r4, [r0]
+    // UART write "= "
+    mov r5, #0x3D // ASCII code for "="
+    str r5, [r0]
+    mov r5, #0x20 // ASCII code for " "
+    str r5, [r0]
+    bx lr
+
+print_register_value:
+    // Convert register value to ASCII
+    // and write to UART
+    mov r4, #0
+print_register_value_loop:
+    // Extract lowest 4 bits
+    and r5, r3, #0xF
+    // Convert to ASCII
+    add r5, r5, #0x30
+    cmp r5, #0x3A // Check if ASCII code is greater than "9"
+    movgt r5, r5, LSR #1 // If greater, subtract 7 to convert to 'A'-'F'
+    // UART write
+    str r5, [r0]
+    // Shift right 4 bits
+    mov r3, r3, LSR #4
+    // Increment loop counter
+    add r4, r4, #1
+    cmp r4, #8 // Check if all 32 bits have been printed
+    bne print_register_value_loop
+    // UART write ", "
+    mov r5, #0x2C // ASCII code for ","
+    str r5, [r0]
+    mov r5, #0x20 // ASCII code for " "
+    str r5, [r0]
+    bx lr
+
+print_cpsr_value:
+    // Convert CPSR value to ASCII
+    // and write to UART
+    // Extract flags
+    tst r3, #0x80000000 // Negative flag (N)
+    movne r4, #0x6E // 'n'
+    moveq r4, #0x4E // 'N'
+    str r4, [r0]
+
+    tst r3, #0x40000000 // Zero flag (Z)
+    movne r4, #0x7A // 'z'
+    moveq r4, #0x5A // 'Z'
+    str r4, [r0]
+
+    tst r3, #0x20000000 // Carry flag (C)
+    movne r4, #0x63 // 'c'
+    moveq r4, #0x43 // 'C'
+    str r4, [r0]
+
+    tst r3, #0x10000000 // Overflow flag (V)
+    movne r4, #0x76 // 'v'
+    moveq r4, #0x56 // 'V'
+    str r4, [r0]
+
+    tst r3, #0x00000020 // IRQ flag (I)
+    moveq r4, #0x49 // 'I'
+    str r4, [r0]
+
+    tst r3, #0x00000040 // FIQ flag (F)
+    moveq r4, #0x46 // 'F'
+    str r4, [r0]
+
+    tst r3, #0x0000001F // Mode bits (M)
+    ldr r4, =mode_strings
+    add r4, r4, r3, LSL #2 // Get mode string address
+    ldr r4, [r4] // Load mode string
+    str r4, [r0] // Write mode string
+
+    // UART write newline
+    mov r4, #0x0D // ASCII code for '\r'
+    str r4, [r0]
+    mov r4, #0x0A // ASCII code for '\n'
+    str r4, [r0]
+
+    bx lr
+
+mode_strings:
+    .word mode_und
+    .word mode_svc
+    .word mode_abt
+    .word mode_irq
+    .word mode_fiq
+    .word mode_usr
+
+mode_und:
+    .asciz "UND"
+mode_svc:
+    .asciz "SVS"
+mode_abt:
+    .asciz "ABT"
+mode_irq:
+    .asciz "IRQ"
+mode_fiq:
+    .asciz "FIQ"
+mode_usr:
+    .asciz "USR"
+
+.endm
+

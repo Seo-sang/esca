@@ -1,0 +1,13 @@
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+int csd_main()
+{
+int LD;
+int timer;
+for(int i= 0; i <= 8; i++) // Loop over each of the 8 LEDs (LD0 to LD7)
+ {
+ LD = 1 << i; // Calculate the value corresponding to the LED (bitwise left shift)
+ for (timer=0; timer < 0X3C0000; timer++); // Makes 1 second time interval
+ *gpio_led = LD; // Turns on the LED
+ }
+return 0;
+}

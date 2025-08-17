@@ -1,0 +1,34 @@
+#include "uart_regs.h"
+
+unsigned int* UART_status_addr = uart_Channel_sts_reg0;
+unsigned int* UART_FIFO_addr = uart_TX_RX_FIFO0;
+
+void wait_txfifo(){
+	while((*UART_status_addr&0b1000)==0); //wait until TEMPTY==1
+}
+
+void print_time(int time){
+	int hour = (time/60/60)%24;
+	int minute = (time/60)%60;
+	int second = time%60;
+
+	char string[10] = "00: 00: 00";
+
+	string[0] = '0'+(hour/10);
+	string[1] = '0'+(hour%10);
+	string[4] = '0'+(minute/10);
+	string[5] = '0'+(minute%10);
+	string[8] = '0'+(second/10);
+	string[9] = '0'+(second%10);
+
+	for(int i=0;i<10;i++){
+		wait_txfifo();
+		*UART_FIFO_addr = 0x08;	//ASCII code of Backspace
+	}
+
+	for(int i=0;i<10;i++){
+		wait_txfifo();
+		*UART_FIFO_addr = string[i];
+	}
+}
+

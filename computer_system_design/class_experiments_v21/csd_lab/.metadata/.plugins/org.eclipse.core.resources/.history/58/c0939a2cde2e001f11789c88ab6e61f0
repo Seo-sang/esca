@@ -1,0 +1,615 @@
+.macro debugging_init
+
+debug_initiation:
+	b	end
+
+macro_start:
+
+	ldr 	r10, =uart_TX_RX_FIFO0		// Load address of UART TX/RX FIFO
+	ldr 	r11, =uart_Channel_sts_reg0		// Load address of UART Channel status register
+
+	bl 	print_newline
+
+	// Print r0
+	mov		r1, #0
+	bl 		reg_label_print_r0_r9
+
+	add		r2, r12, #0x8		// Calculate address of r0
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r1
+
+	bl 	print_comma
+
+	// Print r1
+	mov 	r1, #1
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r1
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r1
+
+	bl 	print_comma
+
+	// Print r2
+	mov 	r1, #2
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r2
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r2
+
+	bl 		print_comma
+
+	// Print r3
+	mov 	r1, #3
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r3
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r3
+
+	bl 		print_newline
+
+	// Print r4
+	mov 	r1, #4
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r4
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r4
+
+	bl 		print_comma
+
+	// Print r5
+	mov 	r1, #5
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r5
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r5
+
+	bl 		print_comma
+
+	// Print r6
+	mov 	r1, #6
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r6
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r6
+
+	bl 		print_comma
+
+	// Print r7
+	mov 	r1, #7
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r7
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r7
+
+	bl 		print_newline
+
+	// Print r8
+	mov 	r1, #8
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r8
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r8
+
+	bl 		print_comma
+
+	// Print r9
+	mov 	r1, #9
+	bl		reg_label_print_r0_r9
+
+	add		r2, r2, #0x4		// Calculate address of r9
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r9
+
+	bl 		print_comma
+
+		// Print r10
+	mov 	r1, #0
+	bl		reg_label_print_r10_r15
+
+	add		r2, r2, #0x4		// Calculate address of r10
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r10
+
+	bl 		print_comma
+
+	// Print r11
+	mov 	r1, #1
+	bl		reg_label_print_r10_r15
+
+	add		r2, r2, #0x4		// Calculate address of r11
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r11
+
+	bl 		print_newline
+
+	// Print r12
+	mov 	r1, #2
+	bl		reg_label_print_r10_r15
+
+	add		r2, r2, #0x4		// Calculate address of r12
+	mov		r1, r2
+	bl		print_reg		//print value of register in Hex with r12
+
+	bl 		print_comma
+
+	// Print r13
+	mov 	r1, #3
+	bl		reg_label_print_r10_r15
+
+	add		r3, r12, #0x40		// Calculate address of r13
+	PUSH 	{r3}			//To use memory address, push & pop
+	mov		r1, sp			// print_reg implemented using memory address
+	bl		print_reg		//print value of register in Hex with r13
+	POP		{r3}
+
+	bl 		print_comma
+
+	// Print r14
+	mov 	r1, #4
+	bl		reg_label_print_r10_r15
+
+	add		r2, r2, #0x4		// Calculate address of r14
+	mov		r1, r2
+	bl		print_reg		// Print value of register in Hex with r14
+
+	bl 		print_comma
+
+	// Print r15
+	mov 	r1, #5
+	bl		reg_label_print_r10_r15
+
+	add		r1, r12, #0x4			// Calculate address of r15
+	bl		print_reg		// Print value of register in Hex with r15
+
+	bl 		print_newline
+
+	// Print CPSR
+	mov 	r3, #'c'
+	strb 	r3, [r10]	//print 'c'
+	mov 	r3, #'p'
+	strb 	r3, [r10]	//print 'p'
+	mov 	r3, #'s'
+	strb 	r3, [r10]	//print 's'
+	mov 	r3, #'r'
+	strb 	r3, [r10]	//print 'r'
+	mov 	r3, #61
+	strb 	r3, [r10]	//print '='
+	mov 	r3, #32
+	strb 	r3, [r10]	//print space
+
+	bl		print_NZCV		//print NZCV of cpsr
+
+	bl 		print_comma
+
+	bl		print_IF		//print IF of cpsr
+
+	bl 		print_comma
+
+	bl		print_JT		//print JT of cpsr
+
+	mov 	r3, #32
+	strb 	r3, [r10]	//print space
+	mov  	r3, #'m'
+	strb 	r3, [r10]	//print 'm'
+	mov 	r3, #'o'
+	strb 	r3, [r10]	//print 'o'
+	mov 	r3, #'d'
+	strb 	r3, [r10]	//print 'd'
+	mov 	r3, #'e'
+	strb 	r3, [r10]	//print 'e'
+	mov 	r3, #44
+	strb 	r3, [r10]	//print ','
+	mov 	r3, #32
+	strb 	r3, [r10]	//print space
+
+	bl		print_mode		//print mode of cpsr
+
+	mov 	r3, #32
+	strb 	r3, [r10]	//print space
+	mov 	r3, #40
+	strb 	r3, [r10]	//print '('
+	mov 	r3, #32
+	strb	r3, [r10]	//print space
+	mov 	r3, #61
+	strb	r3, [r10]	//print '='
+	mov 	r3, #48
+	strb	r3, [r10]	//print '0'
+	mov 	r3, #'x'
+	strb	r3, [r10]	//print 'x'
+
+	mov		r1, r12
+	bl		print_reg		//print cpsr in Hex
+
+	mov 	r3, #41
+	strb	r3, [r10]	//print ')'
+	mov 	r3, #13
+	strb	r3, [r10]
+	mov 	r3, #10
+	strb	r3, [r10]	//print enter
+
+	bl 		print_newline
+
+	POP	{pc}			//Go back to debugging_macro
+
+print_newline:
+	mov 	r3, #13
+	strb 	r3, [r10]
+	mov 	r3, #10
+	strb 	r3, [r10]	//print enter
+
+	mov		pc, lr		// return to the caller
+
+print_comma:
+	mov 	r3, #44
+	strb 	r3, [r10]	//print ','
+	mov 	r3, #32
+	strb 	r3, [r10]	//print space
+
+	mov		pc, lr		// return to the caller
+
+reg_label_print_r0_r9:
+	mov 	r3, #'r'
+	strb 	r3, [r10]	//print 'r'
+	add		r3, r1, #48
+	strb 	r3, [r10]	//print the number of register
+	mov 	r3, #32
+	strb 	r3, [r10]	//print space
+	mov 	r3, #61
+	strb 	r3, [r10]	//print '='
+	mov 	r3, #48
+	strb 	r3, [r10]	//print '0'
+	mov 	r3, #'x'
+	strb 	r3, [r10]	//print 'x'
+
+	mov		pc, lr		// return to the caller
+
+reg_label_print_r10_r15:
+	mov 	r3, #'r'
+	strb 	r3, [r10]	//print 'r'
+	mov 	r3, #49
+	strb 	r3, [r10]	//print '1'
+	add		r3, r1, #48
+	strb 	r3, [r10]	//print 2nd digit of register number
+	mov 	r3, #32
+	strb 	r3, [r10]	//print space
+	mov 	r3, #61
+	strb 	r3, [r10]	//print '='
+	mov 	r3, #48
+	strb 	r3, [r10]	//print '0'
+	mov 	r3, #'r'
+	strb 	r3, [r10]	//print 'x'
+
+	mov		pc, lr		// return to the caller
+
+print_reg:
+	mov		r5, #28
+	mov		r6, #4
+	ldr		r3, [r1]
+print_reg_loop1:			//print first 4 digits in Hex
+	mov		r4, r3, LSR r5
+	sub		r5, r5, #4		//sub r5 to check next digit in Hex
+	and		r4, r4, #0xF
+	cmp		r4, #10
+	addlt	r4, r4, #48		//num(0-9)
+	addge	r4, r4, #87		//apb(a-f)
+	strb	r4, [r10]
+	subs	r6, #1
+	bne		print_reg_loop1
+
+	mov 	r4, #95
+	strb	r4, [r10]		//print '_'
+
+//Check to see if the TX_FIFO is empty
+print_reg_TX_loop:
+	ldr 	r9, [r11]				// read Channel Status Register
+	and		r9, r9, #0x8			// read Transmit Buffer Empty bit(bit[3])
+	cmp		r9, #0x8				// check if TxFIFO is empty and ready to receive new data
+	bne		print_reg_TX_loop	// if TXFIFO is NOT empty, keep checking until it is empty
+
+	mov		r6, #4
+	ldr		r3, [r1]
+
+print_reg_loop2:			//Print last 4 digits in Hex
+	mov		r4, r3, LSR r5	//Set r4 as 4nd digit in Hex
+	sub		r5, r5, #4		//Sub r5 to check next digit in Hex
+	and		r4, r4, #0xF
+	cmp		r4, #10
+	addlt	r4, r4, #48		//num(0-9)
+	addge	r4, r4, #87		//apb(a-f)
+	strb	r4, [r10]
+	subs	r6, #1
+	bne		print_reg_loop1
+
+	mov		pc, lr			// return to the caller
+
+// Print NZCV information
+print_NZCV:
+	mov		r1, r0, LSR#28		//set r1 as NZCV of cpsr
+
+	// Extract negative flag N
+	and		r3, r1, #1<<3
+	cmp		r0, #0b1000			//check N of cpsr
+	moveq 	r3, #'N'
+	movne 	r3, #'n'
+	strb 	r3, [r10]
+
+	// Extract zero flag Z
+	and		r3, r1, #1<<2
+	cmp 	r3, #0b0100
+	moveq	 r3, #'Z'
+	movne	 r3, #'z'
+	strb 	r3, [r10]
+
+	// Extract carry flag C
+	and		r3, r1, #1<<1
+	cmp 	r3, #0b0010
+	moveq	 r3, #'C'
+	movne 	r3, #'c'
+	strb	 r3, [r10]
+
+	// Extract overflow flag V
+	and		r3, r1, #1
+	cmp 	r3, #0b0001
+	moveq 	r3, #'V'
+	movne 	r3, #'v'
+	strb 	r3, [r10]
+
+	mov 	pc, r14 //return to caller
+
+// Print IF information
+print_IF:
+	mov		r1, r0, LSR#6
+
+	// Extract I bit
+	and 	r3, r1, #1<<1
+	cmp 	r3, #0b0010
+	moveq 	r3, #'I'
+	movne	 r3, #'i'
+	strb 	r3, [r10]
+
+	// Extract F bit
+	and 	r3, r1, #1
+	cmp 	r3, #0b0001
+	moveq 	r3, #'F'
+	movne 	r3, #'f'
+	strb 	r3, [r10]
+
+	mov 	pc, r14 //return to caller
+
+// Print JT information
+print_JT:
+
+	mov		r1, r0, LSR#24		//set r1 as ~J of cpsr
+	mov		r2, r0, LSR#5		//set r2 as ~T of cpsr
+	and		r1, r1, #1
+	and		r2, r2, #1
+	cmp 	r1, #0b1			//check J of cpsr
+	beq		print_JT10				//if J=1, branch to print_JT10
+
+	cmp 	r2, #0b1			//if J=0, check T of cpsr
+	beq		print_JT01				//if J=0, T=1, branch to print_JT01
+
+	//if J=0, T=0, print 'ARM'
+	mov 	r3, #'A'
+	strb	r3, [r10]	//print 'A'
+	mov 	r3, #'R'
+	strb	r3, [r10]	//print 'R'
+	mov 	r3, #'M'
+	strb	r3, [r10]	//print 'M'
+
+	mov		pc, lr		// return to the caller
+
+print_JT10:	//if J=0, T=0, print 'Jazelle'
+	cmp 	r2, #0b1
+	beq		print_JT11	//if J=1, T=1, branch to print_JT11
+
+	mov 	r3, #'J'
+	strb	r3, [r10]	//print 'J'
+	mov 	r3, #'a'
+	strb	r3, [r10]	//print 'a'
+	mov 	r3, #'z'
+	strb	r3, [r10]	//print 'z'
+	mov 	r3, #'e'
+	strb	r3, [r10]	//print 'e'
+	mov 	r3, #'l'
+	strb	r3, [r10]	//print 'l'
+	mov 	r3, #'l'
+	strb	r3, [r10]	//print 'l'
+	mov 	r3, #'e'
+	strb	r3, [r10]	//print 'e'
+
+	mov		pc, lr		// return to the caller
+
+print_JT11:			//if J=1, T=1, print 'ThumbEE'
+	mov 	r3, #'T'
+	strb	r3, [r10]	//print 'T'
+	mov 	r3, #'h'
+	strb	r3, [r10]	//print 'h'
+	mov 	r3, #'u'
+	strb	r3, [r10]	//print 'u'
+	mov 	r3, #'m'
+	strb	r3, [r10]	//print 'm'
+	mov 	r3, #'b'
+	strb	r3, [r10]	//print 'b'
+	mov 	r3, #'E'
+	strb	r3, [r10]	//print 'E'
+	mov 	r3, #'E'
+	strb	r3, [r10]	//print 'E'
+
+	mov		pc, lr		// return to the caller
+
+print_JT01:			//if J=0, T=1, print 'Thumb'
+	mov 	r3, #'T'
+	strb	r3, [r10]	//print 'T'
+	mov 	r3, #'h'
+	strb	r3, [r10]	//print 'h'
+	mov 	r3, #'u'
+	strb	r3, [r10]	//print 'u'
+	mov 	r3, #'m'
+	strb	r3, [r10]	//print 'm'
+	mov 	r3, #'b'
+	strb	r3, [r10]	//print 'b'
+
+	mov		pc, lr		// return to the caller
+
+print_mode:
+	mov 	r3, #'c'
+	strb	r3, [r10]	//print 'c'
+	mov 	r3, #'u'
+	strb	r3, [r10]	//print 'u'
+	mov 	r3, #'r'
+	strb	r3, [r10]	//print 'r'
+	mov 	r3, #'r'
+	strb	r3, [r10]	//print 'r'
+	mov 	r3, #'e'
+	strb	r3, [r10]	//print 'e'
+	mov 	r3, #'n'
+	strb	r3, [r10]	//print 'n'
+	mov 	r3, #'t'
+	strb	r3, [r10]	//print 't'
+	mov 	r3, #32
+	strb	r3, [r10]	//print space
+	mov 	r3, #'m'
+	strb	r3, [r10]	//print 'm'
+	mov 	r3, #'o'
+	strb	r3, [r10]	//print 'o'
+	mov 	r3, #'d'
+	strb	r3, [r10]	//print 'd'
+	mov 	r3, #'e'
+	strb	r3, [r10]	//print 'e'
+	mov 	r3, #32
+	strb	r3, [r10]	//print space
+	mov 	r3, #61
+	strb	r3, [r10]	//print '='
+
+	and		r3, r0, #1<<3
+	and		r4, r0, #1<<2
+	and		r5, r0, #1<<1
+	and		r6, r0, #1
+
+	cmp		r3, #0b1000			//check bit#3 of cpsr
+	beq		bit_1010			//if bit#3=1, branch to bit_1010
+
+	cmp 	r4, #0b0100			//check bit#2 of cpsr
+	beq		bit_0110			//if bit#2=1, branch to bit_0110
+
+	cmp 	r5, #0b0010			//check bit#1 of cpsr
+	beq		bit_0010			//if bit#1=1, branch to bit_0010
+
+	cmp 	r6, #0b0001			//check bit#0 of cpsr
+	beq		bit_0001			//if bit#0=1, branch to bit_0001
+
+	//USR
+	mov 	r3, #'U'
+	strb	r3, [r10]	//print 'U'
+	mov 	r3, #'S'
+	strb	r3, [r10]	//print 'S'
+	mov 	r3, #'R'
+	strb	r3, [r10]	//print 'R'
+
+	mov		pc, lr		// return to the caller
+
+bit_0001: //FIQ
+	mov 	r3, #'F'
+	strb	r3, [r10]	//print 'F'
+	mov 	r3, #'I'
+	strb	r3, [r10]	//print 'I'
+	mov 	r3, #'Q'
+	strb	r3, [r10]	//print 'Q'
+
+	mov		pc, lr		// return to the caller
+
+bit_0010: //IRQ
+	cmp 	r6, #0b0001			//check bit#0 of cpsr
+	beq		bit_0011			//if bit#0=1, branch to bit_0010
+
+	mov 	r3, #'I'
+	strb	r3, [r10]	//print 'I'
+	mov 	r3, #'R'
+	strb	r3, [r10]	//print 'R'
+	mov 	r3, #'Q'
+	strb	r3, [r10]	//print 'Q'
+
+	mov		pc, lr		// return to the caller
+
+bit_0011: //SVC
+
+	mov 	r3, #'S'
+	strb	r3, [r10]	//print 'S'
+	mov 	r3, #'V'
+	strb	r3, [r10]	//print 'V'
+	mov 	r3, #'C'
+	strb	r3, [r10]	//print 'C'
+
+	mov		pc, lr		// return to the caller
+
+bit_0110: //MON
+	cmp 	r6, #0b0001			//check bit#0 of cpsr
+	beq		bit_0111			//if bit#0=1, branch to bit_0111
+
+	mov 	r3, #'M'
+	strb	r3, [r10]	//print 'M'
+	mov 	r3, #'O'
+	strb	r3, [r10]	//print 'O'
+	mov 	r3, #'N'
+	strb	r3, [r10]	//print 'N'
+
+	mov		pc, lr		// return to the caller
+
+bit_0111: //ABT
+	mov 	r3, #'A'
+	strb	r3, [r10]	//print 'A'
+	mov 	r3, #'B'
+	strb	r3, [r10]	//print 'B'
+	mov 	r3, #'T'
+	strb	r3, [r10]	//print 'T'
+
+	mov		pc, lr		// return to the caller
+
+bit_1010: //HYP
+	cmp 	r4, #0b0100			//check bit#2 of cpsr
+	beq		bit_1111			//if bit#2=1, branch to bit_1111
+
+	cmp 	r6, #0b0001			//check bit#0 of cpsr
+	beq		bit_1011			//if bit#0=1, branch to bit_1011
+
+	mov 	r3, #'H'
+	strb	r3, [r10]	//print 'H'
+	mov 	r3, #'Y'
+	strb	r3, [r10]	//print 'Y'
+	mov 	r3, #'P'
+	strb	r3, [r10]	//print 'P'
+
+	mov		pc, lr		// return to the caller
+
+bit_1011: //UND
+	mov 	r3, #'U'
+	strb	r3, [r10]	//print 'U'
+	mov 	r3, #'N'
+	strb	r3, [r10]	//print 'N'
+	mov 	r3, #'D'
+	strb	r3, [r10]	//print 'D'
+
+	mov		pc, lr		// return to the caller
+
+bit_1111: //SYS
+	mov 	r3, #'S'
+	strb	r3, [r10]	//print 'S'
+	mov 	r3, #'Y'
+	strb	r3, [r10]	//print 'Y'
+	mov 	r3, #'S'
+	strb	r3, [r10]	//print 'S'
+
+	mov		pc, lr		// return to the caller
+
+end:
+
+.endm

@@ -1,0 +1,481 @@
+#include "uart_init.s"
+
+.align 4
+
+.macro debug_macro
+	stmfd sp!, {r13 - r14}
+	stmfd sp!, {r0 - r12}
+	add sp, sp, #68
+	mrs r0, cpsr
+	stmfd sp!, {r0}
+	sub r0, pc, #28
+	stmfd sp!, {r0}
+	sub sp, sp, #60
+
+	UART_init	// initiate UART (115200 HZ)
+
+	// print start line
+	ldr r1, =line
+	bl send_string
+
+	// print register values
+	ldr r1, =reg_prefix_0
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_1
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_2
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_3
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_4
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_5
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_6
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_7
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_8
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_9
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_10
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_11
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_12
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_13
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_14
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =reg_prefix_15
+	bl send_string
+	ldr r1, [sp], #4
+	bl send_reg_value
+
+	ldr r1, =cpsr_prefix
+	bl send_string
+	ldr r1, [sp]
+
+	// send "n" value
+	ldr r6, =#0x80000000
+	ldr r1, [sp]
+	and r1, r1, r6
+	cmp r1, #0
+	ldreq r1, =str_n
+	ldrne r1, =str_N
+	bl send_string
+
+	// send "z" value
+	ldr r6, =#0x40000000
+	ldr r1, [sp]
+	and r1, r1, r6
+	cmp r1, #0
+	ldreq r1, =str_z
+	ldrne r1, =str_Z
+	bl send_string
+
+	// send "c" value
+	ldr r6, =#0x20000000
+	ldr r1, [sp]
+	and r1, r1, r6
+	cmp r1, #0
+	ldreq r1, =str_c
+	ldrne r1, =str_C
+	bl send_string
+
+	// send "v" value
+	ldr r6, =#0x10000000
+	ldr r1, [sp]
+	and r1, r1, r6
+	cmp r1, #0
+	ldreq r1, =str_v
+	ldrne r1, =str_V
+	bl send_string
+
+	// print ", "
+	ldr r1, =str_comma
+	bl send_string
+
+	// print interruput bits
+	// print I
+	ldr r6, =#0x80
+	ldr r1, [sp]
+	and r1, r1, r6
+	cmp r1, #0x80
+	ldreq r1, =str_I
+	bleq send_string
+
+	// print F
+	ldr r6, =#0x40
+	ldr r1, [sp]
+	and r1, r1, r6
+	cmp r1, #0x40
+	ldreq r1, =str_F
+	bleq send_string
+
+	// send mode
+	ldr r6, =#0x1000020
+	ldr r7, =#0x1000000
+	ldr r1, [sp]
+	and r1, r1, r6
+	cmp r1, #0
+	ldreq r1, =str_ARM
+	cmp r1, r6
+	ldreq r1, =str_ThumbEE
+	cmp r1, r7
+	ldreq r1, =str_Jazelle
+	cmp r1, #20
+	ldreq r1, =str_Thumb
+	bl send_string
+
+
+	// print processor mode
+	ldr r1, =mode_prefix
+	bl send_string
+
+	ldr r6, [sp]
+	and r6, r6, #0x1F
+
+	cmp r6, #0b10000
+	ldreq r1, =str_USR
+
+	cmp r6, #0b10001
+	ldreq r1, =str_FIQ
+
+	cmp r6, #0b10010
+	ldreq r1, =str_IRQ
+
+	cmp r6, #0b10011
+	ldreq r1, =str_SVC
+
+	cmp r6, #0b10110
+	ldreq r1, =str_MON
+
+	cmp r6, #0b10111
+	ldreq r1, =str_ABT
+
+	cmp r6, #0b11010
+	ldreq r1, =str_HYP
+
+	cmp r6, #0b11011
+	ldreq r1, =str_UND
+
+	cmp r6, #0b11111
+	ldreq r1, =str_SYS
+
+	bl send_string
+
+
+	// send cpsr value
+	ldr r1, =bracket_start
+	bl send_string
+	ldr r1, [sp]
+	bl send_reg_value
+	ldr r1, =bracket_end
+	bl send_string
+
+	// print end line
+	ldr r1, =line
+	bl send_string
+
+	// recover register values
+	ldr r1, [sp]
+	msr cpsr, r1
+	sub sp, sp, #64
+	ldmfd sp!, {r0 - r12}
+	add sp, sp, #4
+	ldmfd sp!, {r14}
+
+
+.endm
+
+	send_reg_value:
+		ldr	r0, =uart_Channel_sts_reg0
+
+		mov r10, r1
+		mov r5, #28
+
+		TX_loop:
+			// ---------  Check to see if the Tx FIFO is empty ------------------------------
+			ldr r2, [r0]		// read Channel Status Register
+			and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+			cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+			bne	TX_loop			// if TxFIFO is NOT empty, keep checking until it is empty
+			//------------------------------------------------------------------------------
+
+			mov r1, r10
+			lsr r1, r1, r5
+			and r1, r1, #0xF
+
+			cmp r1, #10
+			addlo r1, r1, #48
+			addhs r1, r1, #87
+
+			ldr  r4, =uart_TX_RX_FIFO0
+			strb r1, [r4]	// fill the TxFIFO with 0x48
+
+			sub r5, r5, #4
+			cmp  r5, #-4
+			bne  TX_loop
+
+			mov  pc, lr		// return to the caller
+
+	send_string:
+		ldr	r0, =uart_Channel_sts_reg0
+
+		TX_loop2:
+			// ---------  Check to see if the Tx FIFO is empty ------------------------------
+			ldr r2, [r0]		// read Channel Status Register
+			and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+			cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+			bne	TX_loop2			// if TxFIFO is NOT empty, keep checking until it is empty
+			//------------------------------------------------------------------------------
+
+			ldrb r3, [r1], #1
+			ldr  r4, =uart_TX_RX_FIFO0
+			strb r3, [r4]	// fill the TxFIFO with 0x48
+			cmp  r3, #0x00
+			bne  TX_loop2
+
+			mov  pc, lr		// return to the caller
+
+
+		.data
+	reg_prefix_0:
+		.ascii "r0 =0x"
+		.byte 0x00
+
+	reg_prefix_1:
+		.ascii ", r1 =0x"
+		.byte 0x00
+
+	reg_prefix_2:
+		.ascii ", r2 =0x"
+		.byte 0x00
+
+	reg_prefix_3:
+		.ascii ", r3 =0x"
+		.byte 0x00
+
+	reg_prefix_4:
+		.byte 0x0D
+		.byte 0x0A
+		.ascii "r4 =0x"
+		.byte 0x00
+
+	reg_prefix_5:
+		.ascii ", r5 =0x"
+		.byte 0x00
+
+	reg_prefix_6:
+		.ascii ", r6 =0x"
+		.byte 0x00
+
+	reg_prefix_7:
+		.ascii ", r7 =0x"
+		.byte 0x00
+
+	reg_prefix_8:
+		.byte 0x0D
+		.byte 0x0A
+		.ascii "r8 =0x"
+		.byte 0x00
+
+	reg_prefix_9:
+		.ascii ", r9 =0x"
+		.byte 0x00
+
+	reg_prefix_10:
+		.ascii ", r10 =0x"
+		.byte 0x00
+
+	reg_prefix_11:
+		.ascii ", r11 =0x"
+		.byte 0x00
+
+	reg_prefix_12:
+		.byte 0x0D
+		.byte 0x0A
+		.ascii "r12 =0x"
+		.byte 0x00
+
+	reg_prefix_13:
+		.ascii ", r13 =0x"
+		.byte 0x00
+
+	reg_prefix_14:
+		.ascii ", r14 =0x"
+		.byte 0x00
+
+	reg_prefix_15:
+		.ascii ", r15 =0x"
+		.byte 0x00
+
+	cpsr_prefix:
+		.byte 0x0D
+		.byte 0x0A
+		.ascii "cpsr ="
+		.byte 0x00
+
+	bracket_start:
+		.ascii "(=0x"
+		.byte 0x00
+
+	bracket_end:
+		.ascii ")"
+		.byte 0x0D
+		.byte 0x0A
+		.byte 0x00
+
+	str_n:
+		.ascii "n"
+		.byte 0x00
+
+	str_N:
+		.ascii "N"
+		.byte 0x00
+
+	str_z:
+		.ascii "z"
+		.byte 0x00
+
+	str_Z:
+		.ascii "Z"
+		.byte 0x00
+
+	str_c:
+		.ascii "c"
+		.byte 0x00
+
+	str_C:
+		.ascii "C"
+		.byte 0x00
+
+	str_v:
+		.ascii "v"
+		.byte 0x00
+
+	str_V:
+		.ascii "V"
+		.byte 0x00
+
+	str_ARM:
+		.ascii ", ARM mode"
+		.byte 0x00
+
+	str_Thumb:
+		.ascii ", Thumb mode"
+		.byte 0x00
+
+	str_Jazelle:
+		.ascii ", Jazelle mode"
+		.byte 0x00
+
+	str_ThumbEE:
+		.ascii ", ThumbEE mode"
+		.byte 0x00
+
+	str_comma:
+		.ascii ", "
+		.byte 0x00
+
+	str_I:
+		.ascii "I"
+		.byte 0x00
+
+	str_F:
+		.ascii "F"
+		.byte 0x00
+
+	mode_prefix:
+		.ascii ", current mode ="
+		.byte 0x00
+
+	str_USR:
+		.ascii "USR"
+		.byte 0x00
+
+	str_FIQ:
+		.ascii "FIQ"
+		.byte 0x00
+
+	str_IRQ:
+		.ascii "IRQ"
+		.byte 0x00
+
+	str_SVC:
+		.ascii "SVC"
+		.byte 0x00
+
+	str_MON:
+		.ascii "MON"
+		.byte 0x00
+
+	str_ABT:
+		.ascii "ABT"
+		.byte 0x00
+
+	str_HYP:
+		.ascii "HYP"
+		.byte 0x00
+
+	str_UND:
+		.ascii "UND"
+		.byte 0x00
+
+	str_SYS:
+		.ascii "SYS"
+		.byte 0x00
+
+	line:
+		.ascii "----------------------------------------------------------------"
+		.byte 0x0D
+		.byte 0x0A
+		.byte 0x00

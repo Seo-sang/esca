@@ -1,0 +1,501 @@
+#include "uart_regs.h"
+#include "uart_init.s"
+
+
+.macro Debug
+
+   // We should store r0-r12 twice
+   // sp = r13
+   stmfd    sp!, {r0-r12} // for recovery after macro
+   stmfd    sp!, {r0-r15} // for printing registers
+   mrs    r0, cpsr // fetch cpsr into r0
+   stmfd    sp!, {r0} // store cpsr to stack // address where r15 is stored
+
+   UART_init // initialize UART (uart_init.s)
+
+.pool //Error: invalid literal constant: pool needs to be closer -> defense
+   ldr    r0, =uart_TX_RX_FIFO0 // FIFO
+   ldr    r1, =uart_Channel_sts_reg0 // sts_reg
+
+// print dash line
+
+   mov    r2, #45 // 45 :"-"
+   mov    r3, #72 // print it 72 times
+
+   // To implement a loop to know if FIFO is empty without module name, we use r12, r11 to move pc to the registers and return.
+   mov    r12, pc
+   // One nop is required to execute the first instruction.
+   nop
+
+   ldr    r4, [r1] //check sts_reg if TX FIFO is empty
+   and    r4, r4, #0x8
+   cmp    r4, #0x8
+   movne    pc, r12
+
+   strb    r2, [r0]
+   subs    r3, r3, #1
+   movne    pc, r12
+
+   mov    r2, #13 // carriage return (go to the front)
+   strb    r2, [r0]
+   mov    r2, #10 // line feed '\n'
+   strb    r2, [r0]
+
+// 2. print registers
+
+   ldmfd    sp!, {r10} // r10 (pop result) : cpsr
+
+   mov    r2, #0 // count for registers
+
+   mov    r12, pc
+   nop
+
+   mov    r3, #114 // 114 : 'r'
+   strb    r3, [r0]
+
+   //register number write  ex) r1
+   cmp    r2, #10
+   addlo    r3, r2, #48 // register number
+   strlob    r3, [r0]
+   movhs    r3, #49 // print '1' first if register number is same or larger than 10
+   strhsb    r3, [r0]
+   addhs    r3, r2, #38 // if register number is 10, we want to print '0'
+   strhsb    r3, [r0]
+
+   //print one more space if register number < 10
+   cmp    r2, #10
+   movlo    r3, #32 // 32 : ' '
+   strlob    r3, [r0]
+
+   mov    r3, #32 // 32: ' '
+   strb    r3, [r0]
+   mov    r3, #61 // 61 : '='
+   strb    r3, [r0]
+   mov    r3, #32 // 32 : ' '
+   strb    r3, [r0]
+   mov    r3, #48 // 48 : '0'
+   strb    r3, [r0]
+   mov    r3, #120 // 120 : 'x'
+   strb    r3, [r0]
+
+   //check sts_reg if empty or not
+   mov    r11, pc
+   nop
+
+   ldr    r3, [r1] // load sts_reg to r3
+   and    r3, r3, #0x8
+   cmp    r3, #0x8
+   movne    pc, r11
+
+   ldmfd    sp!, {r3} // get one register value from stack
+
+   /*
+   If we are printing sp, at line 5-6 as we make space for 29 words
+   the sp is stored as the address value decremented by 4*29 = 116.
+   To correct this we increment the stored value by 116.
+   */
+   cmp    r2, #13
+   addeq    r3, r3, #116
+
+   /*
+   If we are printing pc, the real writeback happens at line 8.
+   This is 3 instructions after the macro insert point.
+   We decrement 4*3 = 12 from stored value to correct this.
+   */
+   cmp    r2, #15
+   subeq    r3, r3, #12
+
+   // change 4 bytes into hex -> 8 hex 'char'
+
+   mov      r4, r3 // get register value
+   mov      r5, #0x0000000f // mask for fetching only 4bit value
+   mov      r6, #28 // shift operand to print 4bit per iteration
+
+   mov      r11, pc // loop
+   nop
+
+   mov      r4, r3
+   lsr      r4, r4, r6 // shift right; print msb 4bits first
+   and      r4, r4, r5 // leave only 4bits
+
+   cmp      r4, #10
+   addlo   r4, r4, #48 // '0' - '9'
+   addhs   r4, r4, #87 // 'a' - 'f'
+   strb   r4, [r0]
+
+   sub      r6, r6, #4
+   cmp      r6, #-4
+   movne   pc, r11
+
+   // check until FIFO is empty
+
+   mov    r11, pc
+   nop
+
+   ldr    r3, [r1]
+   and    r3, r3, #0x8
+   cmp    r3, #0x8
+   movne    pc, r11
+
+   // if register number is 3, 7, 11, 15, change line
+   bic    r3, r2, #0b1100
+   cmp    r3, #0b11
+   moveq    r3, #13 // carriage return
+   streqb    r3, [r0]
+   moveq    r3, #10 // line feed
+   streqb    r3, [r0]
+   // else print ', '
+   movne    r3, #44 // ','
+   strneb    r3, [r0]
+   movne    r3, #32 // ' '
+   strneb    r3, [r0]
+
+   cmp    r2, #15
+   add    r2, r2, #1
+   movne    pc, r12
+
+// 3. print cpsr
+
+   mov    r2, r10 // fetch cpsr
+
+   mov    r3, #99 // 'c'
+   strb    r3, [r0]
+   mov    r3, #112 // 'p'
+   strb    r3, [r0]
+   mov    r3, #115 // 's'
+   strb    r3, [r0]
+   mov    r3, #114 // 'r'
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+   mov    r3, #61 // '='
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+
+// 3_1. nzcv
+
+   mov    r3, r2, lsr#31 // n bit
+   ands    r3, r3, #1
+   moveq    r3, #110 // if 0, 'n'
+   movne    r3, #78 // if 1, 'N'
+   strb    r3, [r0]
+
+   mov    r3, r2, lsr#30 // z bit
+   ands    r3, r3, #1
+   moveq    r3, #122 // if 0, 'z'
+   movne    r3, #90 // if 1, 'Z'
+   strb    r3, [r0]
+
+   mov    r3, r2, lsr#29 // c bit
+   ands    r3, r3, #1
+   moveq    r3, #99 // if 0, 'c'
+   movne    r3, #67 // if 1, 'C'
+   strb    r3, [r0]
+
+   mov    r3, r2, lsr#28 // v bit
+   ands    r3, r3, #1
+   moveq    r3, #118 // if 0, 'v'
+   movne    r3, #86 // if 1, 'V'
+   strb    r3, [r0]
+
+   mov    r3, #44 // ','
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+
+// 3_2. IF
+
+   mov    r3, r2, lsr#7 // I bit
+   ands    r3, r3, #1
+   moveq    r3, #105 // if 0, 'i'
+   movne    r3, #73 // if 1, 'I'
+   strb    r3, [r0]
+
+   mov    r3, r2, lsr#6 // F bit
+   ands    r3, r3, #1
+   moveq    r3, #102 // if 0, 'f'
+   movne    r3, #70 // if 1, 'F'
+   strb    r3, [r0]
+
+   mov    r3, #44 // ','
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+
+
+// 3_3. Instruction set state (JT bit)(mode checking)
+
+   mov    r3, r2, lsr#24 // J bit
+   and    r3, r3, #1
+   mov    r4, r2, lsr#5 // T bit
+   and    r4, r4, #1
+   add    r3, r4, r3, lsl#1
+
+   cmp    r3, #0 // if ARM
+   moveq    r3, #65 // 'A'
+   streqb    r3, [r0]
+   moveq    r3, #82 // 'R'
+   streqb    r3, [r0]
+   moveq    r3, #77 // 'M'
+   streqb    r3, [r0]
+
+   cmp    r3, #1 // if Thumb
+   moveq    r3, #84 // 'T'
+   streqb    r3, [r0]
+   moveq    r3, #104 // 'h'
+   streqb    r3, [r0]
+   moveq    r3, #117 // 'u'
+   streqb    r3, [r0]
+   moveq    r3, #109 // 'm'
+   streqb    r3, [r0]
+   moveq    r3, #98 // 'b'
+   streqb    r3, [r0]
+
+   cmp    r3, #2 // if Jazelle
+   moveq    r3, #74 // 'J'
+   streqb    r3, [r0]
+   moveq    r3, #97 // 'a'
+   streqb    r3, [r0]
+   moveq    r3, #122 // 'z'
+   streqb    r3, [r0]
+   moveq    r3, #101 // 'e'
+   streqb    r3, [r0]
+   moveq    r3, #108 // 'l'
+   streqb    r3, [r0]
+   streqb    r3, [r0]
+   moveq    r3, #101 // 'e'
+   streqb    r3, [r0]
+
+   // else ThumbEE
+   cmp    r3, #3
+   moveq    r3, #84 // 'T'
+   streqb    r3, [r0]
+   moveq    r3, #104 // 'h'
+   streqb    r3, [r0]
+   moveq    r3, #117 // 'u'
+   streqb    r3, [r0]
+   moveq    r3, #109 // 'm'
+   streqb    r3, [r0]
+   moveq    r3, #98 // 'b'
+   streqb    r3, [r0]
+   moveq    r3, #69 // 'E'
+   streqb    r3, [r0]
+   streqb    r3, [r0]
+
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+   mov    r3, #109 // 'm'
+   strb    r3, [r0]
+   mov    r3, #111 // 'o'
+   strb    r3, [r0]
+   mov    r3, #100 // 'd'
+   strb    r3, [r0]
+   mov    r3, #101 // 'e'
+   strb    r3, [r0]
+   mov    r3, #44 // ','
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+
+   mov    r12, pc
+   nop
+
+   ldr    r3, [r1]
+   and    r3, r3, #0x8
+   cmp    r3, #0x8
+   movne    pc, r12
+
+// 3_4. Processor mode (using mode bit)
+
+   mov    r3, #99 // 'c'
+   strb    r3, [r0]
+   mov    r3, #117 // 'u'
+   strb    r3, [r0]
+   mov    r3, #114 // 'r'
+   strb    r3, [r0]
+   strb    r3, [r0]
+   mov    r3, #101 // 'e'
+   strb    r3, [r0]
+   mov    r3, #110 // 'n'
+   strb    r3, [r0]
+   mov    r3, #116 // 't'
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+   mov    r3, #109 // 'm'
+   strb    r3, [r0]
+   mov    r3, #111 // 'o'
+   strb    r3, [r0]
+   mov    r3, #100 // 'd'
+   strb    r3, [r0]
+   mov    r3, #101 // 'e'
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+   mov    r3, #61 // '='
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+
+   and    r3, r2, #0b11111 // get M[4:0] bits from cpsr
+
+   cmp    r3, #0b10000 // if usr (User)
+   moveq    r3, #85 // 'U'
+   streqb    r3, [r0]
+   moveq    r3, #83 // 'S'
+   streqb    r3, [r0]
+   moveq    r3, #82 // 'R'
+   streqb    r3, [r0]
+
+   cmp    r3, #0b10001 // if fiq (FIQ)
+   moveq    r3, #70 // 'F'
+   streqb    r3, [r0]
+   moveq    r3, #73 // 'I'
+   streqb    r3, [r0]
+   moveq    r3, #81 // 'Q'
+   streqb    r3, [r0]
+
+   cmp    r3, #0b10010 // if irq (IRQ)
+   moveq    r3, #73 // 'I'
+   streqb    r3, [r0]
+   moveq    r3, #82 // 'R'
+   streqb    r3, [r0]
+   moveq    r3, #81 // 'Q'
+   streqb    r3, [r0]
+
+   cmp    r3, #0b10011 // if svc (Supervisor)
+   moveq    r3, #83 // 'S'
+   streqb    r3, [r0]
+   moveq    r3, #86 // 'V'
+   streqb    r3, [r0]
+   moveq    r3, #67 // 'C'
+   streqb    r3, [r0]
+
+   cmp    r3, #0b10110 // if mon (Monitor)
+   moveq    r3, #77 // 'M'
+   streqb    r3, [r0]
+   moveq    r3, #79 // 'O'
+   streqb    r3, [r0]
+   moveq    r3, #78 // 'N'
+   streqb    r3, [r0]
+
+   cmp    r3, #0b10111 // if abt (Abort)
+   moveq    r3, #65 // 'A'
+   streqb    r3, [r0]
+   moveq    r3, #66 // 'B'
+   streqb    r3, [r0]
+   moveq    r3, #84 // 'T'
+   streqb    r3, [r0]
+
+   cmp    r3, #0b11010 // if hyp (Hypervisor)
+   moveq    r3, #72 // 'H'
+   streqb    r3, [r0]
+   moveq    r3, #89 // 'Y'
+   streqb    r3, [r0]
+   moveq    r3, #80 // 'P'
+   streqb    r3, [r0]
+
+   cmp    r3, #0b11011 // if und (Undefined)
+   moveq    r3, #85 // 'U'
+   streqb    r3, [r0]
+   moveq    r3, #78 // 'N'
+   streqb    r3, [r0]
+   moveq    r3, #68 // 'D'
+   streqb    r3, [r0]
+
+   // else sys (System)
+   cmp    r3, #0b11111
+   moveq    r3, #83 // 'S'
+   streqb    r3, [r0]
+   moveq    r3, #89 // 'Y'
+   streqb    r3, [r0]
+   moveq    r3, #83 // 'S'
+   streqb    r3, [r0]
+
+// 3_5. Print CPSR 32 bits in hex
+
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+   mov    r3, #40 // '('
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+   mov      r3, #61 // '='
+   strb   r3, [r0]
+   mov      r3, #32 // ' '
+   strb   r3, [r0]
+   mov    r3, #48 // '0'
+   strb    r3, [r0]
+   mov    r3, #120 // 'x'
+   strb    r3, [r0]
+
+   mov    r3, r2 // move cpsr to r3
+
+   // Same as printing registers in hex at 2.
+
+   mov      r4, r3 //  r4 : cpsr
+   mov      r5, #0x0000000f
+   mov      r6, #28
+
+   mov      r11, pc
+   nop
+
+   mov      r4, r3
+   lsr      r4, r4, r6
+   and      r4, r4, r5
+
+   cmp      r4, #10
+   addlo   r4, r4, #48
+   addhs   r4, r4, #87
+   strb   r4, [r0]
+
+   sub      r6, r6, #4
+
+   // print '_' after fourth hex
+   cmp      r6, #12
+   moveq    r4, #95
+   streqb    r4, [r0]
+
+   cmp      r6, #-4
+   movne   pc, r11
+
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+   mov    r3, #41 // ')'
+   strb    r3, [r0]
+   mov    r3, #32 // ' '
+   strb    r3, [r0]
+
+   mov    r2, #13 // carriage return
+   strb    r2, [r0]
+   mov    r2, #10 // line feed
+   strb    r2, [r0]
+
+// 4. print dash line
+
+   mov    r2, #45 // ascii code for "-"
+   mov    r3, #72 // print it 72 times
+
+   mov    r12, pc
+   nop
+
+   ldr    r4, [r1]
+   and    r4, r4, #0x8
+   cmp    r4, #0x8
+   movne    pc, r12
+
+   strb    r2, [r0]
+   subs    r3, r3, #1
+   movne    pc, r12
+
+   mov    r2, #13 // carriage return
+   strb    r2, [r0]
+   mov    r2, #10 // line feed
+   strb    r2, [r0]
+
+   msr      cpsr, r10 // recover cpsr
+   ldmfd    sp!, {r0-r12} // return from macro. recovering the stack pointer
+
+.endm
+

@@ -1,0 +1,5 @@
+int csd_main() {
+ for (int i = 0; i<3370000; i++) {
+ }
+ return 0;
+}

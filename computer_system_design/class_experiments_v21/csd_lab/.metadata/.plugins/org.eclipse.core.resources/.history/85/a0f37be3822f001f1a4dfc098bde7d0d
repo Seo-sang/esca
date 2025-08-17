@@ -1,0 +1,32 @@
+#include <stdint.h>
+#include "csd_zynq_peripherals.h"
+
+static uint32_t iar = 0;
+#define	TIMER_INITIAL	0x80000
+
+static uint32_t *private_status = PRIVATE_STATUS;
+static uint32_t *private_load = PRIVATE_LOAD;
+static uint32_t *private_control = PRIVATE_CONTROL;
+static uint32_t *gicc_iar = GICC_IAR;
+static uint32_t *gicc_eoir = GICC_EOIR;
+
+void interrupt_ack() {
+ 	// Interrupt Ack
+  	iar = *gicc_iar;
+}
+
+void interrupt_end() {
+ 	// End-of-Interrupt
+    *gicc_eoir = iar;
+}
+
+void interrupt_reset_timer() {
+ 	// Clear Interrupt Status bit
+    *private_status = 1;
+
+    // Set new load value
+    *private_load = TIMER_INITIAL;
+
+    // Enable timer
+    *private_control |= 5;
+}

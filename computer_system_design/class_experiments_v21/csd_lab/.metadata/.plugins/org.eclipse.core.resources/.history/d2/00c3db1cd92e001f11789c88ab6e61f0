@@ -1,0 +1,20 @@
+// ASSIGNMENT 6
+// 1 = 1 LD0 | SW0
+// 10 = 2 LD1 | SW1
+// 100 = 4 LD2 | SW2
+// 1000 = 8 LD3 | SW3
+// 10000 = 16 LD4 | SW4
+// 100000 = 32 LD5 | SW5
+// 1000000 = 64 LD6 | SW6
+// 10000000 = 128 LD7 | SW7
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+int csd_main(){
+ int delay_counter;
+ int led_counter;
+ for (led_counter = 1; led_counter <= 128; led_counter *= 2){ // iterate through the leds
+ for (delay_counter = 0; delay_counter < 0x400000; delay_counter++); // delaying
+ *gpio_led =
+led_counter; // turn on the led
+ }
+ return 0;
+}

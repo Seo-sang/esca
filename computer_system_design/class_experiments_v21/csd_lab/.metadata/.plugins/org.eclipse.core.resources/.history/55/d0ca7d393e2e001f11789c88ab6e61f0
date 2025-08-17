@@ -1,0 +1,726 @@
+#include "uart_regs.h"
+
+
+.macro UART_debug
+
+
+stmdb r13!, {r0-r12, lr}	// UART_debug 후 원상복구를 위한 데이터
+stmdb r13!, {r0-r15}	// register 정보 출력을 위한 데이터 스택에 저장
+
+1:
+.pool
+	mrs r4, cpsr
+	ldr r0, =uart_TX_RX_FIFO0
+
+// dash line 출력
+	bl 2f
+	mov r2, #0
+	bl 3f
+	bl 2f
+
+// regs 출력
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x30	// r0
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x31	// r1
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x32	// r2
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x33	// r3
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 2f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x34	// r4
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x35	// r5
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x36	// r6
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x37	// r7
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 2f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x38	// r8
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x39	// r9
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x31
+	str r1, [r0]
+	mov r1, #0x30	// r10
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x31
+	str r1, [r0]
+	mov r1, #0x31	// r11
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 2f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x31
+	str r1, [r0]
+	mov r1, #0x32	// r12
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x31
+	str r1, [r0]
+	mov r1, #0x33	// r13
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x31
+	str r1, [r0]
+	mov r1, #0x34	// r14
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 4f
+
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x31
+	str r1, [r0]
+	mov r1, #0x35	// r15
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	bl 5f
+	bl 2f
+
+// NZCV 출력
+	mov r1, #0x63
+	str r1, [r0]
+	mov r1, #0x70
+	str r1, [r0]
+	mov r1, #0x73
+	str r1, [r0]
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	bl 7f
+	bl 4f
+
+// IF 출력
+	bl 8f
+	bl 4f
+
+// ARM mode / THUMB mode / JAZELLE mode / THUMBEE mode
+	mov r5, r4, lsr #5	// t bit를 LSB
+	and r5, r5, #0x1
+	cmp r5, #0x1
+	bleq 9f // THUMB mode 출력
+	blne 10f // ARM mode 출력
+
+	bl 4f
+
+// current mode= 출력
+	mov r1, #0x63
+	str r1, [r0]
+	mov r1, #0x75
+	str r1, [r0]
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x72
+	str r1, [r0]
+	mov r1, #0x65
+	str r1, [r0]
+	mov r1, #0x6E
+	str r1, [r0]
+	mov r1, #0x74
+	str r1, [r0]
+	mov r1, #0x20
+	str r1, [r0]
+	mov r1, #0x6D
+	str r1, [r0]
+	mov r1, #0x6F
+	str r1, [r0]
+	mov r1, #0x64
+	str r1, [r0]
+	mov r1, #0x65
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+
+// current mode 출력
+	bl 11f
+
+	sub r13, r13, #4
+	str r4, [r13] // stack에 넣기
+	bl 5f
+
+	mov r1, #0x29
+	str r1, [r0]
+
+// dash line 한번 더 출력하고 마무리
+	bl 2f
+	mov r2, #0
+	bl 3f
+	bl 2f
+
+	b 0f
+
+// ---------------- Labels ----------------------- //
+// 2: Carriage Return & Line Feed 출력
+2:
+	mov r1, #0x0D
+	str r1, [r0]
+	mov r1, #0x0A
+	str r1, [r0]
+	mov pc, lr
+
+// 3: dash line(-----------...) 출력
+3:
+	mov r1, #0x2D
+	str r1, [r0]
+	add r2, r2, #1
+	cmp r2, #50
+	bne 3b
+	moveq pc, lr
+
+// 4: ', '(comma & space bar) 출력
+4:
+	mov r1, #0x2C
+	str r1, [r0]
+	mov r1, #0x20
+	str r1, [r0]
+	mov pc, lr
+
+// 5: register(32비트) 출력
+5:
+	mov r12, r14
+	ldr r2, [r13], #4 // stack에서 하나 꺼내오기
+
+	mov r3, r2, lsr #28 // 32-29번 bit
+	bl 6f
+	str r3, [r0]
+
+	mov r3, r2, lsr #24 // 28-25번
+	bl 6f
+	str r3, [r0]
+
+	mov r3, r2, lsr #20 // 24-21번
+	bl 6f
+	str r3, [r0]
+
+	mov r3, r2, lsr #16 // 20-17번
+	bl 6f
+	str r3, [r0]
+
+	mov r3, #0x5F	// _ 출력
+	str r3, [r0]
+
+	mov r3, r2, lsr #12 // 16-13번
+	bl 6f
+	str r3, [r0]
+
+	mov r3, r2, lsr #8 // 12-9번
+	bl 6f
+	str r3, [r0]
+
+	mov r3, r2, lsr #4 // 8-5번
+	bl 6f
+	str r3, [r0]
+
+	mov r3, r2 // 4-1번
+	bl 6f
+	str r3, [r0]
+
+	mov r14, r12
+	mov pc, lr
+
+// 6: 4bit 정수(hex) -> 아스키코드로 변환
+6:
+	and r3, r3, #0xF
+
+	cmp r3, #0x0
+	moveq r3, #0x30
+
+	cmp r3, #0x1
+	moveq r3, #0x31
+
+	cmp r3, #0x2
+	moveq r3, #0x32
+
+	cmp r3, #0x3
+	moveq r3, #0x33
+
+	cmp r3, #0x4
+	moveq r3, #0x34
+
+	cmp r3, #0x5
+	moveq r3, #0x35
+
+	cmp r3, #0x6
+	moveq r3, #0x36
+
+	cmp r3, #0x7
+	moveq r3, #0x37
+
+	cmp r3, #0x8
+	moveq r3, #0x38
+
+	cmp r3, #0x9
+	moveq r3, #0x39
+
+	cmp r3, #0xA
+	moveq r3, #0x61
+
+	cmp r3, #0xB
+	moveq r3, #0x62
+
+	cmp r3, #0xC
+	moveq r3, #0x63
+
+	cmp r3, #0xD
+	moveq r3, #0x64
+
+	cmp r3, #0xE
+	moveq r3, #0x65
+
+	cmp r3, #0xF
+	moveq r3, #0x66
+
+	mov pc, lr
+
+// 7: NZCV 출력
+7:
+	mov r5, r4, lsr #31
+	cmp r5, #0x1
+	moveq r5, #0x4E
+	movne r5, #0x6E
+	str r5, [r0]
+
+	mov r5, r4, lsr #30
+	and r5, r5, #0x1
+	cmp r5, #0x1
+	moveq r5, #0x5A
+	movne r5, #0x7A
+	str r5, [r0]
+
+	mov r5, r4, lsr #29
+	and r5, r5, #0x1
+	cmp r5, #0x1
+	moveq r5, #0x43
+	movne r5, #0x63
+	str r5, [r0]
+
+	mov r5, r4, lsr #28
+	and r5, r5, #0x1
+	cmp r5, #0x1
+	moveq r5, #0x56
+	movne r5, #0x76
+	str r5, [r0]
+
+	mov pc, lr
+
+// 8: IF 출력
+8:
+	mov r5, r4
+	and r5, r5, #0x80
+	cmp r5, #0x80
+	moveq r5, #0x49
+	movne r5, #0x69
+	str r5, [r0]
+
+	mov r5, r4
+	and r5, r5, #0x40
+	cmp r5, #0x40
+	moveq r5, #0x46
+	movne r5, #0x66
+	str r5, [r0]
+
+	mov pc, lr
+
+// 9: THUMB mode 출력
+9:
+	mov r1, #0x54
+	str r1, [r0]
+	mov r1, #0x48
+	str r1, [r0]
+	mov r1, #0x55
+	str r1, [r0]
+	mov r1, #0x4D
+	str r1, [r0]
+ 	mov r1, #0x42
+	str r1, [r0]
+	mov r1, #0x20
+	str r1, [r0]
+	mov r1, #0x6D
+	str r1, [r0]
+	mov r1, #0x6F
+	str r1, [r0]
+	mov r1, #0x64
+	str r1, [r0]
+	mov r1, #0x65
+	str r1, [r0]
+	mov pc, lr
+
+// 10: ARM mode 출력
+10:
+	mov r1, #0x41
+	str r1, [r0]
+	mov r1, #0x52
+	str r1, [r0]
+	mov r1, #0x4D
+	str r1, [r0]
+	mov r1, #0x20
+	str r1, [r0]
+	mov r1, #0x6D
+	str r1, [r0]
+	mov r1, #0x6F
+	str r1, [r0]
+	mov r1, #0x64
+	str r1, [r0]
+	mov r1, #0x65
+	str r1, [r0]
+	mov pc, lr
+
+// 11: current mode 출력
+11:
+	mov r12, r14
+	mov r5, r4
+	and r5, r5, #0b11111
+
+	cmp r5, #0b10000
+	bleq 12f
+	cmp r5, #0b10001
+	bleq 13f
+	cmp r5, #0b10010
+	bleq 14f
+	cmp r5, #0b10011
+	bleq 15f
+	cmp r5, #0b10110
+	bleq 16f
+	cmp r5, #0b10111
+	bleq 17f
+	cmp r5, #0b11010
+	bleq 18f
+	cmp r5, #0b11011
+	bleq 19f
+	cmp r5, #0b11111
+	bleq 20f
+	mov r14, r12
+	mov pc, lr
+
+// 12: USR mode일 때
+12:
+	mov r1, #0x55
+	str r1, [r0]
+	mov r1, #0x53
+	str r1, [r0]
+	mov r1, #0x52
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+//13: FIQ mode
+13:
+	mov r1, #0x46
+	str r1, [r0]
+	mov r1, #0x49
+	str r1, [r0]
+	mov r1, #0x51
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+// 14: IRQ mode
+14:
+	mov r1, #0x49
+	str r1, [r0]
+	mov r1, #0x52
+	str r1, [r0]
+	mov r1, #0x51
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+// 15: SVC mode
+15:
+	mov r1, #0x53
+	str r1, [r0]
+	mov r1, #0x56
+	str r1, [r0]
+	mov r1, #0x43
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+// 16: MON mode
+16:
+	mov r1, #0x4D
+	str r1, [r0]
+	mov r1, #0x4F
+	str r1, [r0]
+	mov r1, #0x4E
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+// 17: ABT mode
+17:
+	mov r1, #0x41
+	str r1, [r0]
+	mov r1, #0x42
+	str r1, [r0]
+	mov r1, #0x54
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+// 18: HYP mode
+18:
+	mov r1, #0x48
+	str r1, [r0]
+	mov r1, #0x59
+	str r1, [r0]
+	mov r1, #0x50
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+// 19: UND mode
+19:
+	mov r1, #0x55
+	str r1, [r0]
+	mov r1, #0x4E
+	str r1, [r0]
+	mov r1, #0x44
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+// 20: SYS mode
+20:
+	mov r1, #0x53
+	str r1, [r0]
+	mov r1, #0x59
+	str r1, [r0]
+	mov r1, #0x53
+	str r1, [r0]
+	mov r1, #0x28
+	str r1, [r0]
+	mov r1, #0x3D
+	str r1, [r0]
+	mov r1, #0x30
+	str r1, [r0]
+	mov r1, #0x78
+	str r1, [r0]
+	mov pc, lr
+
+// macro 마치기 전, 레지스터와 cpsr 원상복구
+0:
+	msr cpsr_all, r4;
+	ldmia r13!, {r0-r12, lr}
+
+.endm
+

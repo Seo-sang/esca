@@ -1,0 +1,55 @@
+/**int csd_main()
+{
+ return 0;
+}**/
+/**
+ unsigned *SW = (unsigned*) 0x41210000;
+ int temp = *SW;
+ if(temp > 127){
+ for(int i=0; i<8300000; i++); //delay for 100ms
+ }else if(temp > 63){
+ for(int i=0; i<16600000; i++); //delay for 200ms
+ }else if(temp > 31){
+ for(int i=0; i<24900000; i++); //delay for 300ms
+ }else if(temp > 15){
+ for(int i=0; i<33200000; i++); //delay for 400ms
+ }else if(temp > 7){
+ for(int i=0; i<41500000; i++); //delay for 500ms
+ }else if(temp > 3){
+ for(int i=0; i<49800000; i++); //delay for 600ms
+ }else if(temp > 1){
+ for(int i=0; i<55000000; i++); //delay for 700ms
+ }else if(temp > 0){
+ for(int i=0; i<66400000; i++); //delay for 800ms
+ }else{
+ for(int i=0; i<83000000; i++); //delay for 1s
+ }**/
+/* for NeonSimd
+ * csd_main.c
+ *
+ * Created on: 2018. 4. 09.
+ * Author: Taeweon
+#include <arm_neon.h>
+int16x4_t csd_vector()
+{
+ int16x4_t s1, s2, dest;
+ dest = s1 + s2;
+ return dest;
+}
+ */
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+int csd_check()
+{
+unsigned *SW = (unsigned*) 0x41210000;
+int temp = *SW;
+return temp;
+}
+int csd_main()
+{
+int count;
+ for (count=0; count < 0x394500; count++) ;
+ *gpio_led = 0xC3;
+ for (count=0; count < 0x394500; count++) ;
+ *gpio_led = 0x3C;
+ return 0;
+}

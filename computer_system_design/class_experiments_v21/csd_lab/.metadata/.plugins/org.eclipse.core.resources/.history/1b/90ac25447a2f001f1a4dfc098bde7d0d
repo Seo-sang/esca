@@ -1,0 +1,408 @@
+// ------------------------------------------
+//  Author: Wan Amir Zarif
+//          Computer Science & Engineering
+//          College of Informatics, Korea Univ.
+//  Date:   June 2, 2024
+// ------------------------------------------
+#include "csd_zynq_peripherals.h"
+#include "uart_regs.h"
+#define	TIMER_INITIAL 300000
+
+.align 5
+
+csd_vector_table:
+	b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b csd_IRQ_ISR
+	b .
+
+.extern task1_c
+.extern task2_c
+.extern task3_c
+.global main
+main:
+
+	// Disable interrupt: CPSR'I = 1
+	cpsID i
+
+// ---------------------------
+// Stack setup for each mode
+// ---------------------------
+
+	cps #0x12	   	       // IRQ mode
+	ldr	r13,=irq_stack_top // Stack pointer setup for IRQ mode
+
+	cps #0x13		          // supervisor mode
+	ldr	r13,=svc_stack_top // Stack pointer setup for SVC mode
+
+	cps #0x1F	             // SYS mode
+
+	// Set VBAR (Vector Base Address Register) to my vector table
+	ldr     r0, =csd_vector_table
+	mcr     p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+	cpsIE i
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - Begin
+// ---------------------------
+
+	// CPU Interface ID Register
+	ldr r0, =GICC_IIDR
+	ldr r3, [r0]
+
+	// CPU Controller Type Register
+	ldr r0, =GICD_TYPER
+	ldr r3, [r0]
+
+	// CPU Binary Pointer Register
+	ldr r0, =GICC_BPR
+	ldr r3, [r0]
+
+	// Distributor Control Register
+	ldr r0, =GICD_CTLR
+	ldr r1, [r0]
+	mov r2, #1       // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	 // Interrupt Set-Enable Register 0
+	ldr r0, =GICD_ISENABLER0
+	ldr r1, [r0]
+	mov r2, #1 << 29   // Enable #29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// According to specifications,
+	// Cortex-A9 supports 5-bit version of priority format [7:3] in secure world
+	// ( 0 -> 8 -> 16 -> 24...)
+
+	// Interrupt Priority Register #7
+	ldr r0, =GICD_PRIOR7
+	ldr r1, [r0]
+	mov r2, #0x10 << 8    // Priority 16 for ID# 29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// CPU Interface Control Register
+	ldr r0, =GICC_CTLR
+	ldr r1, [r0]
+	mov r2, #1        // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+ 	// CPU Interface Interrupt Priority Mask Register
+	ldr r0, =GICC_PMR
+	ldr r1, [r0]
+	mov r2, #0xFF     // Lowest
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - End
+// ---------------------------
+
+
+// ---------------------------
+// Private Timer setup - Begin
+// ---------------------------
+
+ 	// Private Timer Load Register
+	ldr r0, =PRIVATE_LOAD
+ 	ldr r1, =TIMER_INITIAL
+ 	str r1, [r0]
+
+ 	// Private Timer Control Register
+  	ldr r0, =PRIVATE_CONTROL
+ 	mov r1, #10 << 8   // Prescalar
+ 	orr r1, r1, #7     // IRQ Enable, Auto-Reload, Timer Enable
+ 	str r1, [r0]
+
+// ----------------------------
+// Private Timer setup - End
+// ----------------------------
+
+// ----------------------------
+// UART Configuration
+// ----------------------------
+
+	# Configure UART packet format
+	ldr		r0, =uart_Mode_reg0
+	mov		r1, #0x00000020			// Normal mode, 1 stop bit, 8-bit, bit[5:3] = No Parity (1xx),
+	str		r1, [r0]
+
+	# Configure the Baud Rate to 115,200bps and Enable UART
+	# a-b. Disable RX  and TX
+	ldr		r0, =uart_Control_reg0
+	ldr		r1, [r0]				// read uart.Control_reg0
+	bic		r1, r1, #0x0000003C		// clear TXDIS, TXEN, RXDIS, RXEN (bit[5][4][3][2])
+	orr		r1, r1, #0x00000028		// TXDIS = 1 TXEN = 0 RXDIS = 1 RXEN = 0 (bit[5][4][3][2])
+	str		r1, [r0]				// write
+
+	# c-d. Write the calculated CD value and BDIV for 115,200bps
+	# 115,740 bps =  50MHz / (27*(15+1))
+	ldr		r0, =uart_Baud_rate_gen_reg0
+	mov		r1, #0x0000001B			// CD = 27
+	str		r1, [r0]				// Write to uart.Baud_rate_gen_reg0
+	ldr		r0, =uart_Baud_rate_divider_reg0
+	mov		r1, #0x0000000F			// BDIV = 15
+	str		r1, [r0]				// Write to uart.Baud_rate_divider_reg0
+
+	# e. Reset TX and RX
+	ldr		r0, =uart_Control_reg0
+	ldr		r1, [r0]				// Read uart.Control_reg0
+	orr		r1, r1, #0x00000003		// set TXRST, RXRST (bit[1][0]:self-clearing) - this resets Tx and Rx
+	str		r1, [r0]				// Write
+
+	# f-g. Enable RX  and TX
+	ldr		r0, =uart_Control_reg0
+	ldr		r1, [r0]				// read uart.Control_reg0
+	bic		r1, r1, #0x0000003C		// clear TXDIS, TXEN, RXDIS, RXEN (bit[5][4][3][2])
+	orr		r1, r1, #0x00000014		// TXDIS = 0 TXEN = 1 RXDIS = 0 RXEN = 1 (bit[5][4][3][2])
+	str		r1, [r0]				// Write
+
+	# Enable the Controller
+	ldr		r0, =uart_Control_reg0
+	ldr		r1, =0x00000117			// 0x00000117 to uart.Control_reg0
+	str		r1, [r0]				// Write
+
+// ----------------------------
+// Task Control Block Setup
+// ----------------------------
+	cps #0x10
+	// Initialize TCB for task1
+    ldr r0, =task1_spsr
+    mrs r1, cpsr			// Get current CPSR value
+    str r1, [r0]			// Store into task1 TCB spsr
+
+    ldr r0, =task1_lr
+    ldr r1, =task1		// Return to forever loop
+    add r1, r1, #4
+    str r1, [r0]			// Store into task1 TCB lr
+
+    ldr r0, =task1_stack_top	// Stack setup
+    ldr r1, =task1_tcb_pointer
+    str r0, [r1, #-8]
+
+    // Initialize TCB for task2
+    ldr r0, =task2_spsr
+    mrs r1, cpsr			// Get current CPSR value
+    str r1, [r0]			// Store into task2 TCB spsr
+    ldr r0, =task2_lr
+    ldr r1, =task2		// Return to forever loop
+    add r1, r1, #4
+    str r1, [r0]			// Store into task2 TCB lr
+    ldr r0, =task2_stack_top	// Stack setup
+    ldr r1, =task2_tcb_pointer
+    str r0, [r1, #-8]
+
+    // Initialize TCB for task3
+    ldr r0, =task3_spsr
+    mrs r1, cpsr			// Get current CPSR value
+    str r1, [r0]			// Store into task3 TCB spsr
+    ldr r0, =task3_lr
+    ldr r1, =task3		// Return to forever loop
+    add r1, r1, #4
+    str r1, [r0]			// Store into task3 TCB lr
+    ldr r0, =task3_stack_top	// Stack setup
+    ldr r1, =task3_tcb_pointer
+    str r0, [r1, #-8]
+
+	ldr sp, =task1_stack_top
+
+// Task entry points
+task1:
+	b task1_c
+
+task2:
+	b task2_c
+
+
+task3:
+	b task3_c
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - Begin
+// ----------------------------
+
+csd_IRQ_ISR:
+	//Save all user mode registers onto IRQ stack
+    stmfd sp, {r0-lr}^
+	sub sp, sp, #60
+
+    // Save the SPSR
+    ldr r0, =current_tcb_spsr
+    ldr r0, [r0]
+	mrs r2, spsr
+	str r2, [r0]
+
+	//Save the return address
+    ldr r0, =current_tcb_lr
+    ldr r0, [r0]
+	str lr, [r0]
+
+    // Clear Interrupt Status bit
+    ldr r0, =PRIVATE_STATUS
+    mov r1, #1
+    str r1, [r0]
+
+	// Interrupt Ack
+    ldr r0, =GICC_IAR
+    ldr r3, [r0]
+
+    // End-of-Interrupt
+    ldr r0, =GICC_EOIR
+    str r3, [r0]
+
+	// Save the current task's context into TCB
+    ldr r0, =current_tcb_pointer
+    ldr r0, [r0]
+    stmfd r0, {r8-lr}^
+    sub r8, r0, #28
+    ldmfd sp!, {r0-r7}
+    stmfd r8!, {r0-r7}
+
+    //Figure out next task
+    ldr r0, =current_tcb
+    ldr r0, [r0]
+    ldr r1, =task1_tcb
+    cmp r0, r1
+    beq task2_setup
+
+    ldr r1, =task2_tcb
+    cmp r0, r1
+    beq task3_setup
+
+task1_setup:
+	ldr r0, =current_tcb
+	ldr r1, =task1_tcb
+	str r1, [r0]
+	ldr r0, =current_tcb_pointer
+	ldr r1, =task1_tcb_pointer
+	str r1, [r0]
+	ldr r0, =current_tcb_lr
+	ldr r1, =task1_lr
+	str r1, [r0]
+	ldr r0, =current_tcb_spsr
+	ldr r1, =task1_spsr
+	str r1, [r0]
+	b load
+
+task2_setup:
+	ldr r0, =current_tcb
+	ldr r1, =task2_tcb
+	str r1, [r0]
+	ldr r0, =current_tcb_pointer
+	ldr r1, =task2_tcb_pointer
+	str r1, [r0]
+	ldr r0, =current_tcb_lr
+	ldr r1, =task2_lr
+	str r1, [r0]
+	ldr r0, =current_tcb_spsr
+	ldr r1, =task2_spsr
+	str r1, [r0]
+	b load
+
+task3_setup:
+	ldr r0, =current_tcb
+	ldr r1, =task3_tcb
+	str r1, [r0]
+	ldr r0, =current_tcb_pointer
+	ldr r1, =task3_tcb_pointer
+	str r1, [r0]
+	ldr r0, =current_tcb_lr
+	ldr r1, =task3_lr
+	str r1, [r0]
+	ldr r0, =current_tcb_spsr
+	ldr r1, =task3_spsr
+	str r1, [r0]
+
+load:
+	// IRQ stack steup
+
+    // Load the return address
+    ldr r0, =current_tcb_lr
+    ldr r0, [r0]
+    ldr lr, [r0]
+
+	// Load the next task's context
+    ldr r0, =current_tcb_pointer
+    ldr r0, [r0]
+    sub r0, r0, #28
+    ldmfd r0!, {r1-r7}
+    ldr sp, =irq_stack_top
+    stmfd sp!, {r1-r7}
+    ldr r0, =current_tcb
+    ldr r0, [r0]
+    ldmfd r0, {r1-r8}
+    stmfd sp!, {r1-r8}
+
+    // Load the SPSR
+    ldr r0, =current_tcb_spsr
+    ldr r0, [r0]
+    ldr r0, [r0]
+    msr spsr, r0
+
+	// Load current task context onto registers
+    ldmfd sp, {r0-lr}^
+    ldr sp, =irq_stack_top
+    subs pc, lr, #4
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - End
+// ----------------------------
+
+.data
+.align 4
+
+// Task stacks
+task1_stack:     .space 1024
+task1_stack_top:
+task2_stack:     .space 1024
+task2_stack_top:
+task3_stack:     .space 1024
+task3_stack_top:
+
+// Task Control Blocks (TCBs)
+
+task1_tcb:		.space 60
+task1_tcb_pointer:
+task1_lr:		.space 4
+task1_spsr:		.space 4
+
+task2_tcb:		.space 60
+task2_tcb_pointer:
+task2_lr:		.space 4
+task2_spsr:		.space 4
+
+task3_tcb:		.space 60
+task3_tcb_pointer:
+task3_lr:		.space 4
+task3_spsr:		.space 4
+
+// Current TCB pointer
+current_tcb:			.word task1_tcb
+current_tcb_pointer:	.word task1_tcb_pointer
+current_tcb_lr:			.word task1_lr
+current_tcb_spsr:		.word task1_spsr
+
+// IRQ stack
+irq_stack:     .space 1024
+irq_stack_top:
+
+// SVC stack
+svc_stack:     .space 1024
+svc_stack_top:
+
+

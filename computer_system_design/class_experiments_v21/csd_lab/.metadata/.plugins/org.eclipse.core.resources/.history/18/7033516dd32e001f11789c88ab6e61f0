@@ -1,0 +1,5 @@
+void csd_main()
+{
+	sleep(1);
+	return;
+}

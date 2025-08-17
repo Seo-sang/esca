@@ -1,0 +1,79 @@
+.align 5
+csd_vector_table:
+	b .
+	b .
+	b .
+	b csd_prefetch_abort
+	b csd_data_abort
+	b .
+	b .
+	b .
+
+.global main
+main:
+	ldr     r0, =csd_vector_table
+	mcr     p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+	/* Disable MMU, if enabled */
+	mrc	p15, 0, r0, c1, c0, 0
+	bic	r0, r0, #0x1
+	mcr	p15, 0, r0, c1, c0, 0
+
+	/* Invalidate caches and TLBs */
+	mov	r0, #0
+	mcr	p15, 0, r0, c8, c7, 0
+	mcr	p15, 0, r0, c7, c5, 0
+	mcr	p15, 0, r0, c7, c5, 6
+
+	mov r0, #0x400000
+	ldr r1, =-1024
+
+memory_allocation:
+	str 	r1, [r0], #4
+	adds 	r1, r1, #1
+	addeq 	r1, r1, #1
+	cmp 	r1, #2048
+	ble 	memory_allocation
+
+	ldr	r0, =csd_fst_MMUTable /* Load MMU translation table base */
+	orr	r0, r0, #0x5B
+	mcr	15, 0, r0, c2, c0, 0 /* TTBR0 */
+
+	mrc p15, 0, r2, c2, c0, 2
+	bic r2, r2, #(1<<4)
+	mcr p15, 0, r2, c2, c0, 2
+
+	/* Enable MMU */
+	mrc	p15, 0, r0, c1, c0, 0
+	bic r0, r0, #(1<<12)
+	bic r0, r0, #(1<<2)
+	orr r0, r0, #(1<<0)
+	mcr	p15, 0, r0, c1, c0, 0
+	dsb
+	isb
+
+	mov 	r0, #0x200000
+	mov 	r1, #0
+	mov 	r2, #0x3000
+
+memory_accumulation:
+	ldr 	r3, [r0], #4
+	add 	r1, r1, r3
+	subs 	r2, r2, #4
+	bne 	memory_accumulation
+
+forever:
+	nop
+	b forever
+
+csd_prefetch_abort:
+	mrc p15, 0, r10, c6, c0, 2
+	mrc p15, 0, r11, c5, c0, 1
+	b .
+
+csd_data_abort:
+	mrc p15, 0, r10, c6, c0, 0
+	mrc p15, 0, r11, c5, c0, 0
+	b .

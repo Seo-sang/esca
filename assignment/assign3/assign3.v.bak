@@ -1,0 +1,33 @@
+module assign3(
+		input CLOCK_50, SW[0], BUTTON[0],
+		output reg [6:0] HEX1D
+);
+
+	//reg
+	reg OUTPUT1;
+	reg [2:0] OUTPUT2;
+	reg [1:0] CS1;
+	//wire
+	wire [1:0] NS1;
+	
+	//first FSM
+	//next state logic
+	assign NS1[1] = ~CS1[1] & CS1[0] & ~BUTTON[0];
+	assign NS1[0] = ~CS1[1] & BUTTON[0];
+	
+	//Flip-Flop
+	always @ (posedge CLOCK_50)
+	begin
+		CS1 <= NS1;
+	end
+	
+	//output logic
+	assign OUTPUT1 = CS1[1] & ~CS1[0];
+	
+	
+	//second FSM
+	
+	
+	//display logic
+	
+endmodule

@@ -1,0 +1,3 @@
+void interrupt_ack(void);
+void interrupt_end(void);
+void interrupt_reset_timer(void);

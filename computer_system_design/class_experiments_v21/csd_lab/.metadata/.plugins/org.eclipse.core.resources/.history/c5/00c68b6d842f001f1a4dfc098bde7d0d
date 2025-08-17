@@ -1,0 +1,280 @@
+#include	"csd_zynq_peripherals.h"
+#include	"uart_init.s"
+
+#define		TIMER_INITIAL		0x40000
+#define		task1_pcb_pointer	task1_pcb_stack + 0x8
+#define		task2_pcb_pointer	task2_pcb_stack + 0x8
+#define		task3_pcb_pointer	task3_pcb_stack + 0x8
+
+.extern		task1_c
+.extern		task2_c
+.extern		task3_c
+
+.align 5
+
+csd_vector_table:
+	b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b csd_IRQ_ISR
+	b .
+
+.global		main
+
+main:
+
+	UART_init     // UART Initialization
+
+	// Disable interrupt: CPSR'I = 1
+	cpsID i
+
+	cps #0x12	   	       // IRQ mode
+	ldr	sp, =irq_stack_top // Stack pointer setup for IRQ mode
+
+	cps #0x13		          // supervisor mode
+
+	//task1 setup
+	ldr r13, =task1_pcb_stack
+	ldr r0, =task1_c
+	add r0, r0, #4
+	str r0, [r13, #4]
+	ldr r0, =task1_stack_top
+	str r0, [r13, #60]
+	mov r0, #0x10
+	str r0, [r13]
+
+	//task2 setup
+	ldr r13, =task2_pcb_stack
+	ldr r0, =task2_c
+	add r0, r0, #4
+	str r0, [r13, #4]
+	ldr r0, =task2_stack_top
+	str r0, [r13, #60]
+	mov r0, #0x10
+	str r0, [r13]
+
+	//task3 setup
+	ldr r13, =task3_pcb_stack
+	ldr r0, =task3_c
+	add r0, r0, #4
+	str r0, [r13, #4]
+	ldr r0, =task3_stack_top
+	str r0, [r13, #60]
+	mov r0, #0x10
+	str r0, [r13]
+
+	ldr	r13, =svc_stack_top // Stack pointer setup for SVC mode
+
+	cps #0x1F	             // SYS mode
+
+	// Set VBAR (Vector Base Address Register) to my vector table
+	ldr     r0, =csd_vector_table
+	mcr     p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+	// Enable interrupt: CPSR'I = 0
+	cpsIE i
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - Begin
+// ---------------------------
+
+	// CPU Interface ID Register
+	ldr r0, =GICC_IIDR
+	ldr r3, [r0]
+
+	// CPU Controller Type Register
+	ldr r0, =GICD_TYPER
+	ldr r3, [r0]
+
+	// CPU Binary Pointer Register
+	ldr r0, =GICC_BPR
+	ldr r3, [r0]
+
+	// Distributor Control Register
+	ldr r0, =GICD_CTLR
+	ldr r1, [r0]
+	mov r2, #1       // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	 // Interrupt Set-Enable Register 0
+	ldr r0, =GICD_ISENABLER0
+	ldr r1, [r0]
+	mov r2, #1 << 29   // Enable #29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// According to specifications,
+	// Cortex-A9 supports 5-bit version of priority format [7:3] in secure world
+	// ( 0 -> 8 -> 16 -> 24...)
+
+	// Interrupt Priority Register #7
+	ldr r0, =GICD_PRIOR7
+	ldr r1, [r0]
+	mov r2, #0x10 << 8    // Priority 16 for ID# 29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// CPU Interface Control Register
+	ldr r0, =GICC_CTLR
+	ldr r1, [r0]
+	mov r2, #1        // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+ 	// CPU Interface Interrupt Priority Mask Register
+	ldr r0, =GICC_PMR
+	ldr r1, [r0]
+	mov r2, #0xFF     // Lowest
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - End
+// ---------------------------
+
+
+// ---------------------------
+// Private Timer setup - Begin
+// ---------------------------
+
+ 	// Private Timer Load Register
+	ldr r0, =PRIVATE_LOAD
+ 	ldr r1, =TIMER_INITIAL
+ 	str r1, [r0]
+
+ 	// Private Timer Control Register
+  	ldr r0, =PRIVATE_CONTROL
+ 	mov r1, #10 << 8   // Prescalar
+ 	orr r1, r1, #7     // IRQ Enable, Auto-Reload, Timer Enable
+ 	str r1, [r0]
+
+// ----------------------------
+// Private Timer setup - End
+// ----------------------------
+
+	cps #0x10 //user mode
+	ldr sp, =task1_stack_top
+	b task1_c
+
+csd_IRQ_ISR:
+
+	stmfd sp!, {r0-r12}
+	mrs	r0, spsr
+	stmfd sp!, {r0,r14}
+
+ 	// Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r1, [r0]
+
+ 	// Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r2, #1
+	str r2, [r0]
+
+ 	// End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r1, [r0]
+
+	ldr r0, =running_task
+	ldr r1, [r0]
+	add r1, r1, #1
+	cmp r1, #4
+	moveq r1, #1
+	str r1, [r0]
+	cmp r1, #2
+	blt task2 //if running task was 1
+	beq task3 //if running task was 2
+	bgt task1 //if running task was 3
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - End
+// ----------------------------
+
+task1:
+
+	ldmfd sp!, {r0,r1}
+	ldr r2, =task3_pcb_pointer
+	stmfd r2, {r0,r1}
+
+	ldmfd sp, {r0-r12}
+	ldr sp, =task3_pcb_pointer
+	stmea sp, {r0-r14}^
+
+	ldr sp, =task1_pcb_pointer
+	ldmea sp, {r0,r14}
+	msr spsr, r0
+	ldmfd sp, {r0-r14}^
+
+	ldr sp, =irq_stack_top
+
+	subs pc, lr, #4
+
+task2:
+
+	ldmfd sp!, {r0,r1}
+	ldr r2, =task1_pcb_pointer
+	stmfd r2, {r0,r1}
+
+	ldmfd sp, {r0-r12}
+	ldr sp, =task1_pcb_pointer
+	stmea sp, {r0-r14}^
+
+	ldr sp, =task2_pcb_pointer
+	ldmea sp, {r0,r14}
+	msr spsr, r0
+	ldmfd sp, {r0-r14}^
+
+	ldr sp, =irq_stack_top
+
+	subs pc, lr, #4
+
+task3:
+
+	ldmfd sp!, {r0,r1}
+	ldr r2, =task2_pcb_pointer
+	stmfd r2, {r0,r1}
+
+	ldmfd sp, {r0-r12}
+	ldr sp, =task2_pcb_pointer
+	stmea sp, {r0-r14}^
+
+	ldr sp, =task3_pcb_pointer
+	ldmea sp, {r0,r14}
+	msr spsr, r0
+	ldmfd sp, {r0-r14}^
+
+	ldr sp, =irq_stack_top
+
+	subs pc, lr, #4
+
+.data
+.align 4
+
+task1_pcb_stack: .space 68
+task2_pcb_stack: .space 68
+task3_pcb_stack: .space 68
+
+running_task:	.word 0
+
+irq_stack:		.space 1024
+irq_stack_top:
+svc_stack:		.space 1024
+svc_stack_top:
+
+task1_stack:	.space 1024
+task1_stack_top:
+task2_stack:	.space 1024
+task2_stack_top:
+task3_stack:	.space 1024
+task3_stack_top:

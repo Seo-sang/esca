@@ -1,0 +1,350 @@
+// Include necessary UART register definitions
+#include "uart_regs.h"
+.macro PRINT_DEBUG_INFO
+    //일단 현재 register 상태를 저장
+    //full descending stack 이므로, 현재 sp 가리키는 건 lr
+    //여기의 lr은 main의 기준 lr!!!
+    //macro는 sub routine 같은게 아니므로, macro에 들어온다고 lr이 바뀌는게 아님!
+    //sp -> lr, r0 r1 ~ r12
+    stmfd sp!, {r0-r12, lr}
+    // original sp r10에 저장
+	add r10, sp, #56
+    // original pc r11에 저장
+	sub r11, pc, #16
+    // original cpsr r12에 저장
+	mrs r12, cpsr
+    // r0 = tx_rx base address
+    ldr r0, =uart_TX_RX_FIFO0
+    // r1 = channel status register
+    // 4 : txfull 3 : txempty 2 : rxfull 1 : rxempty
+	ldr r1, =uart_Channel_sts_reg0
+	// print header
+	ldr r4, =18f
+	bl 16f
+
+    // print register name and value
+    mov r3, #0
+1:
+    // r1~r12 print
+	cmp r3, #13
+    // 탈출 조건
+	beq 2f
+    // r3에 저장된 인덱스의 레지스터 이름 출력
+    bl 10f
+    // r3에 저장된 인덱스의 레지스터 출력
+    bl 11f
+    add r3, r3, #1
+    b 1b
+
+	//r13,r14,r15 print
+2:
+	//print sp
+	bl 10f
+	mov r5,r10
+	bl 14f
+	add r3, r3, #1
+	// ", " 출력
+	mov r9, #0x2C
+	bl 17f
+	mov r9, #0x20
+	bl 17f
+	//print lr
+	bl 10f
+	ldr r5, [sp, #52]
+	bl 14f
+	add r3, r3, #1
+	// ", " 출력
+	mov r9, #0x2C
+	bl 17f
+	mov r9, #0x20
+	bl 17f
+	//print pc
+	bl 10f
+	mov r5, r11
+	bl 14f
+    //줄 바꿈
+    mov r9, #0x0D
+    bl 17f
+    mov r9, #0x0A
+    bl 17f
+
+//r12에 저장된 cpsr로 nzcv 출력
+3:
+	ldr r4, =21f
+	bl 16f
+
+	//N flag 검사 및 처리
+	tst r12, #0x80000000
+	movne r9, #'N'
+	moveq r9, #'n'
+	bl 17f
+	//Z flag 검사 및 처리
+	tst r12, #0x40000000
+	movne r9, #'Z'
+	moveq r9, #'z'
+	bl 17f
+	//C flag 검사 및 처리
+	tst r12, #0x20000000
+	movne r9, #'C'
+	moveq r9, #'c'
+	bl 17f
+	//V flag 검사 및 처리
+	tst r12, #0x10000000
+	movne r9, #'V'
+	moveq r9, #'v'
+	bl 17f
+	//", " 출력
+	mov r9, #0x2C
+	bl 17f
+	mov r9, #0x20
+	bl 17f
+
+4:
+    //IRQ flag 검사 및 처리
+	tst r12, #0x80
+	movne r9, #'I'
+	moveq r9, #'i'
+	bl 17f
+    //FIQ flag 검사 및 처리
+	tst r12, #0x40
+	movne r9, #'F'
+	moveq r9, #'f'
+	bl 17f
+	// ", " 출력
+	mov r9, #0x2C
+	bl 17f
+	mov r9, #0x20
+	bl 17f
+
+5:
+	tst r12, #0x20
+	ldrne r4, =22f
+	ldreq r4, =23f
+	bl 16f
+
+6:
+    //r7에 cpsr의 하위 5비트 저장
+    and r7, r12, #0x1F
+
+    cmp r7, #0x10
+    ldreq r4, =24f
+    cmp r7, #0x1F
+    ldreq r4, =25f
+    cmp r7, #0x11
+    ldreq r4, =26f
+    cmp r7, #0x12
+    ldreq r4, =27f
+    cmp r7, #0x13
+    ldreq r4, =28f
+    cmp r7, #0x17
+    ldreq r4, =29f
+    cmp r7, #0x1B
+    ldreq r4, =30f
+    bl 16f
+
+7:
+	mov r5, r12
+	bl 14f
+	// ")" 출력
+	mov r9, #0x29
+	bl 17f
+
+8:
+	ldr r4, =19f
+	bl 16f
+9:
+    ldmfd sp!, {r0-r12, lr}
+	b 31f
+
+
+
+////////////////////////// 여기부턴 sub routine들 //////////////////////////
+
+// r3에 저장된 인덱스의 레지스터 출력
+10:
+	/*push lr을 하는 이유
+    다른 서브루틴으로 이동하므로 lr을 보존
+	여기의 lr은 얘를 부른 호출 위치로 돌아가기 위함
+	이후 다른 분기에서 lr이 업데이트되어 바뀔 수 있음
+    */
+	push {lr}
+	//"r"출력
+	mov r9, #0x72
+	bl 17f
+
+	//"{num}"출력
+	cmp r3, #9
+	//9 이하 즉, 한 자리 수인 경우
+    //r3에 0x30 == '0'을 더하여 ASCII로 변환
+	addls r9, r3, #0x30
+	blls 17f
+	//else, 두 자리 수인 경우
+	//우선 1 출력
+	movhi r9, #0x31
+	blhi 17f
+	//cmp가 branch에서 사용되므로, 다시 cmp
+	cmp r3, #9
+	//num의 일의 자리 출력
+	subhi r9, r3, #10
+	addhi r9, r9, #0x30
+	blhi 17f
+	// " = 0x" 출력
+	ldr r4, =20f
+	bl 16f
+    //lr을 복원하고 pc를 그 위치로 업데이트
+	pop {lr}
+	mov pc, lr
+
+
+11:
+	push {lr}
+	// r3 인덱스에 해당하는 레지스터의 데이터를 r5에 저장
+	// 현재 stack 상태 : 낮은 주소부터 (sp =) lr(to macro), r0~r12, lr(to main code)
+	lsl r5, r3, #2
+	add r5, sp, r5
+	add r5, r5, #4
+    //r5에 현재 출력할 레지스터의 데이터 저장
+	ldr r5, [r5]
+	//r5에 저장된 레지스터 값 출력
+	bl 14f
+    //줄 바꿈
+	cmp r3, #3
+    beq 12f
+    cmp r3, #7
+    beq 12f
+    cmp r3, #11
+    beq 12f
+	//", " 출력
+	mov r9, #0x2C
+	bl 17f
+	mov r9, #0x20
+	bl 17f
+	b 13f
+//줄바꿈 logic
+12:
+    mov r9, #0x0D
+    bl 17f
+    mov r9, #0x0A
+    bl 17f
+13:
+	//lr을 복원(즉, 호출 위치를 복원)하고 pc를 그 위치로 업데이트
+	pop {lr}
+	mov pc, lr
+
+//r5에 있는 32비트 레지스터 값 ascii로 변환하여 출력
+14:
+	push {lr}
+    //4비트씩 8번 총 32비트 출력
+    mov r6, #8
+15:
+    //4자리 처리 후 "_" 출력
+    cmp r6, #4
+    moveq r9, #0x5F
+    bleq 17f
+
+    //상위 4비트 추출 (첫 번째 숫자)
+    //r5의 상위 4비트를 오른쪽으로 이동시켜 r7에 저장
+    mov r7, r5, LSR #28
+    //r7이 10보다 작다면 숫자로 변환, 아니면 문자로 변환해야 함
+    add r7, r7, #0x30
+    cmp r7, #0x39
+    //0x39 이상이면 알파벳 문자 A-F로 변환
+    addhi r7, r7, #7
+    //r9에 변환된 ASCII 값 저장
+    mov r9, r7
+    bl 17f
+    //r5를 왼쪽으로 4비트 시프트하여 다음 hexadecimal 한자리 처리 준비
+    mov r5, r5, LSL #4
+    //카운터 감소
+    subs r6, r6, #1
+    bne 15b
+    //레지스터의 32비트 모두 출력 완료
+	pop {lr}
+	mov pc, lr
+
+//r4에 저장된 메모리 주소에 있는 string 출력
+16:
+	//다른 서브루틴으로 이동할 가능성이 있으므로 일단 lr을 보존
+	//여기의 lr은 얘를 부른 녀석의 lr임
+	//이후 다른 분기에서 lr이 업데이트되어 바뀔 수 있음
+	push {lr}
+	//r4 주소 위치의 1바이트를 r9으로 읽고, r4는 다음 바이트로 이동
+	ldrb r9, [r4], #1
+	bl 17f
+
+	cmp r9, #0
+	//만약 r9 != 0, 즉 문자열의 마지막이 아니라면 다시 16f으로
+    bne 16b
+	//만약 문자열의 마지막이라면, lr을 복원(즉, 호출 위치를 복원)하고 pc를 그 위치로 업데이트
+	pop {lr}
+	mov pc, lr
+
+//r9에 저장된 1바이트를 출력
+17:
+	//r1인 channel status register 값을 r2에 저장
+    //4 : txfull 3 : txempty 2 : rxfull 1 : rxempty
+	ldr r2, [r1]
+	//r2 중에 4번째 비트만 남김
+	and r2, r2, #0b1000
+	//r2가 txfull인지 확인
+	cmp r2, #0b1000
+	// 만약 full이면 full이 아닐 때 까지 대기
+	bne 17b
+	//만약 빈공간이 있으면, r9을 fifo에 저장
+	strb r9, [r0]
+	//호출위치로 돌아감
+	//여기서 lr은 이 루틴을 부른 녀석의 위치임
+	mov pc, lr
+//macro finish
+31:
+	nop
+
+.data
+.align 4
+18:
+	.ascii "-----------------------------------------------------------------------------------------------------"
+	.byte 0x0D
+	.byte 0x0A
+	.byte 0x00
+19:
+	.byte 0x0D
+	.byte 0x0A
+	.ascii "-----------------------------------------------------------------------------------------------------"
+	.byte 0x0D
+	.byte 0x0A
+	.byte 0x00
+20:
+	.ascii " = 0x"
+	.byte 0x00
+21:
+	.ascii "cpsr = "
+	.byte 0x00
+22:
+	.ascii "Thumb mode, current mode = "
+	.byte 0x00
+23:
+	.ascii "ARM mode, current mode = "
+	.byte 0x00
+24:
+	.ascii "USER (=0x"
+	.byte 0x00
+25:
+	.ascii "System (=0x"
+	.byte 0x00
+26:
+	.ascii "FIQ (=0x"
+	.byte 0x00
+27:
+	.ascii "IRQ (=0x"
+	.byte 0x00
+28:
+	.ascii "SVC (=0x"
+	.byte 0x00
+29:
+	.ascii "Abort (=0x"
+	.byte 0x00
+30:
+	.ascii "Undefined (=0x"
+	.byte 0x00
+.text
+.endm

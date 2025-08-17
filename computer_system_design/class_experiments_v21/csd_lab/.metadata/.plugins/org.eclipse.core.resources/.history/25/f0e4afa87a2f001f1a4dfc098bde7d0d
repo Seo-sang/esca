@@ -1,0 +1,378 @@
+// ------------------------------------------
+//  Author: Prof. Taeweon Suh
+//          Computer Science & Engineering
+//          College of Informatics, Korea Univ.
+//  Date:   May 06, 2020
+// ------------------------------------------
+
+#include "csd_zynq_peripherals.h"
+#include "uart_init.s"
+
+.extern task1_c
+.extern task2_c
+.extern task3_c
+
+#define	TIMER_INITIAL	0x0000008
+
+.align 5
+
+csd_vector_table:
+	b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b csd_IRQ_ISR
+	b .
+
+.global main
+main:
+//--------- Set up stacks for each mode
+	// Disable interrupt: CPSR'I = 1
+	cpsID i
+
+	// created custom stacks for each mode in the data section
+	cps #0x12	   	       // IRQ mode
+	ldr	r13,=irq_stack_top // Stack pointer setup for IRQ mode
+
+	cps #0x13		          // supervisor mode
+	ldr	r13,=svc_stack_top // Stack pointer setup for SVC mode
+
+	cps #0x11		          // FIQ mode
+	ldr	r13,=fiq_stack_top // Stack pointer setup for FIQ mode
+
+/*	cps #0x16	   	       // monitor mode
+	ldr	r13,=mon_stack_top // Stack pointer setup for monitor mode
+
+	cps #0x17		          // abort mode
+	ldr	r13,=abt_stack_top // Stack pointer setup for abort mode
+
+	cps #0x1A		          // HYP mode
+	ldr	r13,=hyp_stack_top // Stack pointer setup for HYP mode
+
+	cps #0x1B	   	       // UND mode
+	ldr	r13,=und_stack_top // Stack pointer setup for UND mode
+
+*/
+	cps #0x1F		          // SYS mode
+	//ldr	r13,=sys_stack_top // Stack pointer setup for SYS mode
+	cps #0x13
+
+	// Set VBAR (Vector Base Address Register) to my vector table
+	ldr     r0, =csd_vector_table
+	mcr     p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+	// Enable interrupt: CPSR'I = 0
+	cpsIE i
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - Begin
+// ---------------------------
+
+	// CPU Interface ID Register
+	ldr r0, =GICC_IIDR
+	ldr r3, [r0]
+
+	// CPU Controller Type Register
+	ldr r0, =GICD_TYPER
+	ldr r3, [r0]
+
+	// CPU Binary Pointer Register
+	ldr r0, =GICC_BPR
+	ldr r3, [r0]
+
+	// Distributor Control Register
+	ldr r0, =GICD_CTLR
+	ldr r1, [r0]
+	mov r2, #1       // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	 // Interrupt Set-Enable Register 0
+	ldr r0, =GICD_ISENABLER0
+	ldr r1, [r0]
+	mov r2, #1 << 29   // Enable #29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// According to specifications,
+	// Cortex-A9 supports 5-bit version of priority format [7:3] in secure world
+	// ( 0 -> 8 -> 16 -> 24...)
+
+	// Interrupt Priority Register #7
+	// location for the private timer; allows us to access timer information
+	ldr r0, =GICD_PRIOR7
+	ldr r1, [r0]
+	mov r2, #0x10 << 8    // Priority 16 for ID# 29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// CPU Interface Control Register
+	ldr r0, =GICC_CTLR
+	ldr r1, [r0]
+	mov r2, #1        // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+ 	// CPU Interface Interrupt Priority Mask Register
+	ldr r0, =GICC_PMR
+	ldr r1, [r0]
+	mov r2, #0xFF     // Lowest
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - End
+// ---------------------------
+
+
+// ---------------------------
+// Private Timer setup - Begin
+// ---------------------------
+
+ 	// Private Timer Load Register
+	ldr r0, =PRIVATE_LOAD
+ 	ldr r1, =TIMER_INITIAL
+ 	str r1, [r0]
+
+ 	// Private Timer Control Register
+  	ldr r0, =PRIVATE_CONTROL
+ 	mov r1, #10 << 8   // Prescalar
+ 	orr r1, r1, #7     // IRQ Enable, Auto-Reload, Timer Enable
+ 	str r1, [r0]
+
+// ----------------------------
+// Private Timer setup - End
+// ----------------------------
+
+	UART_init
+
+// ----------------------------
+// Task-Control Block setup - start
+// ----------------------------
+
+	ldr r0, =t1_tcb
+	// set r13: point to current tcb r0
+	sub r0, r0, #8
+ 	ldr r1, =t1_tcb_top
+ 	add r1, r1, #8
+ 	str r1, [r0]
+ 	// set r12: point to pointer of next tcb
+ 	sub r0, r0, #4
+ 	ldr r1, =t2_tcb
+ 	sub r1, r1, #8
+ 	str r1, [r0]
+ 	// set spsr
+ 	ldr r0, =t1_tcb_top
+ 	mrs r1, spsr
+ 	str r1, [r0]
+ 	add r0, r0, #4
+ 	// set lr
+ 	ldr r1, =task1_c
+ 	str r1, [r0]
+
+	ldr r0, =t2_tcb
+	// set r13
+	sub r0, r0, #8
+ 	ldr r1, =t2_tcb_top
+ 	add r1, r1, #8
+ 	str r1, [r0]
+ 	// set r12
+ 	sub r0, r0, #4
+ 	ldr r1, =t3_tcb
+ 	sub r1, r1, #8
+ 	str r1, [r0]
+ 	// set spsr
+ 	ldr r0, =t2_tcb_top
+ 	mrs r1, spsr
+ 	str r1, [r0]
+ 	add r0, r0, #4
+ 	// set lr
+ 	ldr r1, =task2_c
+ 	str r1, [r0]
+
+
+	ldr r0, =t3_tcb
+	// set r13
+	sub r0, r0, #8
+ 	ldr r1, =t3_tcb_top
+ 	add r1, r1, #8
+ 	str r1, [r0]
+ 	// set r12
+ 	sub r0, r0, #4
+ 	ldr r1, =t1_tcb
+ 	sub r1, r1, #8
+ 	str r1, [r0]
+ 	// set spsr
+ 	ldr r0, =t3_tcb_top
+ 	mrs r1, spsr
+ 	str r1, [r0]
+ 	add r0, r0, #4
+ 	// set lr
+ 	ldr r1, =task3_c
+ 	str r1, [r0]
+
+// ----------------------------
+// Task-Control Block setup - end
+// ----------------------------
+
+// check the timer
+	ldr r0, =PRIVATE_COUNTER
+	ldr r1, =PRIVATE_STATUS
+	ldr r2, =GICD_ISPENDR0
+	ldr r12, =t1_tcb
+	sub r12, r12, #12
+	ldr r12, [r12]
+
+
+	//cps #0x10
+	bl task1_c
+forever:
+	b forever
+
+// ----------------------------
+// Task-Control Block setup - end
+// ----------------------------
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - Begin
+// ----------------------------
+
+csd_IRQ_ISR:
+	//cps #0x12
+	stmfd sp!, {r0-r12, lr}
+
+ 	// Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r3, [r0] // acknowledge the interrupt signal
+
+	// Toggle LEDs
+	ldr r0, =csd_LED_ADDR
+	ldr r1, =led_value
+	ldr r2, [r1]
+	eor r2, r2, #0xFF
+	str r2, [r0]
+	str r2, [r1]
+
+ 	// End-of-Interrupt
+  	ldr r0, =GICC_EOIR // get value to indicate completion of interrupt processing
+	str r3, [r0] // write back to IAR to turn off interrupt signal
+
+ 	// Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+
+
+	// store info of current pcb
+	STM     sp,{R0-lr}^             // Dump user registers above R13.
+    MRS     R0, SPSR                // Pick up the user status
+    STMDB   sp, {R0, lr}            // and dump with return address below.
+    LDR     sp, [R12], #4           // Load next process info pointer.
+    CMP     sp, #0                  // If it is zero, it is invalid
+ 	beq jump
+
+    LDMDB sp, {R0, lr}            // Pick up status and return address.
+    MSR   SPSR_cxsf, R0           // Restore the status.
+    LDM   sp, {R0 - lr}^          // Get the rest of the registers
+    NOP
+    SUBS pc, lr, #4
+jump:
+/*
+//----------------- // only possible after turning off interrupt signal
+write_to_UART:
+	// write to UART
+	ldr	r0, =uart_Channel_sts_reg0
+	ldr r1, =task2_msg
+
+TX_loop:
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r2, [r0]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	TX_loop			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+
+	ldrb r3, [r1], #1
+	ldr  r4, =uart_TX_RX_FIFO0
+	strb r3, [r4]	// fill the TxFIFO with 0x48
+	cmp  r3, #0x00
+	bne  TX_loop
+//-----------------//
+*/
+	ldmfd sp!, {r0-r12, lr}
+	subs pc, lr, #4
+
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - End
+// ----------------------------
+
+.data
+.align 4
+
+// mode stacks
+irq_stack:     .space 1024
+irq_stack_top:
+fiq_stack:     .space 1024
+fiq_stack_top:
+svc_stack:     .space 1024
+svc_stack_top:
+
+mon_stack:     .space 1024
+mon_stack_top:
+
+abt_stack:     .space 1024
+abt_stack_top:
+
+hyp_stack:     .space 1024
+hyp_stack_top:
+
+und_stack:     .space 1024
+und_stack_top:
+
+sys_stack:     .space 1024
+sys_stack_top:
+
+// user program stacks
+t1_stack:     .space 1024
+t1_stack_top:
+
+t2_stack:     .space 1024
+t2_stack_top:
+
+t3_stack:     .space 1024
+t3_stack_top:
+
+/* Task blocks: stores the state of the user registers
+*/
+t1_tcb: .space 68
+t1_tcb_top:
+t2_tcb: .space 68
+t2_tcb_top:
+t3_tcb: .space 68
+t3_tcb_top:
+
+// Context Switching
+
+
+led_value: .word 	0xC3
+
+task2_msg:
+	.ascii "Task 2 Finished"
+	.byte 0x0D // carriage return
+	.byte 0x0A // newline
+	.byte 0x00
+task3_msg:
+	.ascii "Hello world"
+	.byte 0x0D // carriage return
+	.byte 0x0A // newline
+	.byte 0x00

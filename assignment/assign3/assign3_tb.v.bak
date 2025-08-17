@@ -1,0 +1,26 @@
+'timescale 1ns/1ps
+
+module assign3_tb();
+
+	reg CLOCK_50;
+	reg [9:0] SW;
+	reg [2:0] BUTTON;
+	wire [6:0] HEX1_D;
+	
+	assign3 dut(.CLOCK_50(CLOCK_50), .SW(SW),
+					.BUTTON(BUTTON), .HEX1_D(HEX1_D));
+			
+	initial
+	begin
+		SW[0] = 1;
+		#13
+		SW[0] = 0;
+	end
+	always
+	begin
+		clk = 1; BUTTON = 3'b001; #100
+		clk = 1; BUTTON = 3'b000; #100
+		clk = 1; BUTTON = 3'b001; #100
+		clk = 1; BUTTON = 3'b000; #100
+	end
+endmodule

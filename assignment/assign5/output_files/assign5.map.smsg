@@ -1,0 +1,6 @@
+Info (10281): Verilog HDL Declaration information at assign5.v(18): object "HEX3" differs only in case from object "hex3" in the same scope
+Info (10281): Verilog HDL Declaration information at assign5.v(18): object "HEX1" differs only in case from object "hex1" in the same scope
+Info (10281): Verilog HDL Declaration information at assign5.v(18): object "HEX0" differs only in case from object "hex0" in the same scope
+Warning (10268): Verilog HDL information at assign5.v(114): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at assign5.v(153): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at assign5.v(419): always construct contains both blocking and non-blocking assignments

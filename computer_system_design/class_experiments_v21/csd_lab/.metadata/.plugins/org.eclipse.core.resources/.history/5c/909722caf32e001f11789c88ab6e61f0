@@ -1,0 +1,66 @@
+.global main
+main:
+
+	ldr r0, = -1024
+	mov r1, #3072 //length of data
+	mov r2, #0x400000 //memory adress of starting position.
+	mov r5, #0x0 //counts thr number of times pageTables has been run through
+
+memoryAssignment:
+	//sets up all of the data
+	str r0, [r2], #4
+	add r0, r0, #1
+	cmp r0, #0
+	addeq r0, r0, #1
+
+	sub r1, r1, #1
+	cmp r1, #0
+	bne memoryAssignment //loops until all data is initialized
+
+pageTables:
+	//disables MMU
+	mrc p15, 0, r0, c1, c0, 0
+	bic r0, r0, #0x1
+	mrc p15, 0, r0, c1, c0, 0
+
+	cmp r5, #0
+	ldreq r0, =csd_MMUTable //set r0 to the memory address of the first table
+	cmp r5, #1
+	ldreq r0, =csd_MMUTable_2 //set r0 to the memory address of the second table
+	cmp r5, #2
+	bge trapState
+
+	orr r0, r0, #0x58
+	mcr 15, 0, r0, c2, c0, 0
+
+	//clears pd0 in the translation tables base control register
+	mrc p15, 0, r2, c2, c0, 2
+	bic r2, r2, #(1<<4)
+	mcr p15, 0, r2, c2, c0, 2
+
+	//turns on MMU
+	mrc p15, 0, r0, c1, c0, 0
+	bic r0, r0, #(1<<12)
+	bic r0, r0, #(1<<2)
+	bic r0, r0, #(1<<0)
+	mcr p15, 0, r0, c1, c0, 0
+
+	//add the values in the first table
+	bl total
+
+trapState:
+	nop
+	b trapState
+
+total:
+	mov r0, #0x200000 //start position
+	mov r1, #3072 //total number of values
+	mov r2, #0 //stores the total
+
+additionLoop:
+	ldr r3, [r0], #4
+	add r2, r2, r3
+	sub r1, r1, #1
+	cmp r1, #0
+	bne additionLoop
+	mov pc, lr

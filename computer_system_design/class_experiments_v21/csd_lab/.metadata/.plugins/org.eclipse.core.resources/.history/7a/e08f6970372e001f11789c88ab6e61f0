@@ -1,0 +1,146 @@
+/***
+Author: Redza (무하마드 레드자 파흐미)
+		Student COSE321
+		Computer Science and Engineering
+		Korea University
+Date: 28/4/2024
+***/
+#include "uart_regs.h"
+
+.text
+
+.macro CSD_print_macro
+
+	stmfd sp!, {r0-r12, r14, r15}	//store r0 - r12, r14 and r15 in sp stack
+	ldr r0, =uart_TX_RX_FIFO0 		//load address of UART TX/RX FIFO register into r3
+	mov r2, #0						//counter value for register
+	mrs r9, cpsr					//copy cpsr value to r9
+	mov r10, sp
+	mov r1, #10						//set value for ASCII code = LF (line feed = \n)
+	strb r1, [r0]					//print \n to UART
+	mov r1, #13 					//set value for ASCII code = CR (carriage return = \r)
+	strb r1, [r0]   				//print \r to UART
+
+1://print R0 - R15
+	ldr r1, =#'r'
+	str r1, [r0]					//print r at UART
+	mov r1, r2						//store value r2 into r1
+	cmp r1, #9						//check value whether r1 > 9 or not
+	bgt 2f
+	b 9f
+
+2://changing # greater than 9
+	mov r3, #'1'
+	str r3,	[r0]					//print 1 into UART
+	sub r1, r1, #10					//take remainder of r1 minus 10
+
+9://print the number of register --> r?
+	add r1, r1, #0x30				//convert to ASCII digit
+	str r1, [r0]					//print value r1 to UART
+	bl 5f							//spacing
+	bl 7f							//=
+	bl 5f							//spacing
+	mov r1, #48						//set value for ASCII code = 0
+	str r1, [r0]					//print 0 to UART
+	mov r1, #120					//set value for ASCII code = x
+	str r1, [r0]					//print x to UART
+	//take value from stack and put here
+	cmp r2, #13
+	ldrne r4, [sp], #4				//load register value from sp stack
+	addeq r4, sp, #8				//for r13
+
+13:
+	mov r6, #0
+	mov r7, #8
+	bl 10f							//checking reg value in hex digit
+	bl 8f							//put comma
+	bl 5f							//spacing
+	cmp r2, #15
+	bgt 14f
+
+3:
+	add r2, r2, #1					//increment r2
+	ands r3, r2, #3					//check if r2 is a multiple of 4
+	bne 4f							//if not multiple of 4 branch to 4
+	mov r1, #10						//set value for ASCII code = LF (line feed = \n)
+	strb r1, [r0]					//print \n to UART
+	mov r1, #13 					//set value for ASCII code = CR (carriage return = \r)
+	strb r1, [r0]   				//print \r to UART
+
+4://loop until all register has been read
+	cmp r2, #16						//check the whether all register has been printed or not
+	bne 1b
+	b 6f
+
+5://spacing
+	mov r1, #32 					//set value for ASCII code = SP (space)
+	strb r1, [r0]					//print space to UART
+	mov pc, lr						//return from subroutine
+
+7://print =
+	mov r1, #61 					//set value for ASCII code "="  (equal symbol)
+	strb r1, [r0]					//print = to UART
+	mov pc, lr						//return from subroutine
+
+8://print , (comma)
+	mov r1, #44 					//set value for ASCII code = , (comma)
+	strb r1, [r0]					//print , to UART
+	mov pc, lr						//return from subroutine
+
+10://checking register value in hex digit
+	mov r5, r4
+	lsr r5, r5, #28					//shift highest nibble to lowest position
+	and r5, r5, #0xF				//masking
+	cmp r5, #0xA					//check if digit > 9
+	blt 11f
+	add r5, r5, #0x27				//convert to letter if digit > 9
+
+11://print register value in hex digit
+	add r5, r5, #0x30				//convert to ASCII digit
+	strb r5, [r0]					//print r5 value to UART
+	add r6, r6, #1					//increment character count
+	sub r7, r7, #1					//decrement character count
+	cmp r7, #4
+	movne r1, #0					//set value for ASCII code = NULL
+	moveq r1, #95					//set value for ASCII code = _
+	str r1, [r0]					//print r1 to UART
+	cmp r7, #0						//compare to check if all digits has been printed or not
+	moveq pc, lr					//return from subroutine
+	lsl r4, r4, #4					//shift next nibble to lowest position
+	b 10b
+
+6:
+
+	ldr r8, =12f
+	ldr r1, [r8], #1				//load "c" into r1
+	str r1, [r0]					//print "c" to UART
+	ldr r1, [r8], #1				//load "p" into r1
+	str r1, [r0]					//print "p" to UART
+	ldr r1, [r8], #1				//load "s" into r1
+	str r1, [r0]					//print "s" to UART
+	ldr r1, [r8]					//load "r" into r1
+	str r1, [r0]					//print "r" to UART
+	bl 5b							//spacing
+	bl 7b							//=
+	bl 5b							//spacing
+	//print value of CPSR
+	mov r4, r9
+	bl 13b
+
+14:
+	mov r1, #10						//set value for ASCII code = LF (line feed = \n)
+	strb r1, [r0]
+	sub sp, sp, #0x3c
+	msr cpsr, r9					//copy r9 into cpsr
+	ldmfd sp!, {r0-r12, r14}
+	add sp, sp, #4					//relocate sp back
+	b 15f							//ending macro
+
+	.data
+12:
+	.ascii "cpsr"
+
+15:
+	nop
+
+.endm

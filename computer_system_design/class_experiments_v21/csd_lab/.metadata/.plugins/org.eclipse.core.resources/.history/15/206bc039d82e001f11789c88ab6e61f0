@@ -1,0 +1,7 @@
+unsigned char* led = (unsigned char*) 0x41200000; // LED address
+int toggle() {
+ int count;
+ for (count = 0; count < 0x400000; count++); // Idle loop for roughly 1 second (when $s are disabled)
+ *led = ~*led; // Toggle LED
+ return 0;
+}

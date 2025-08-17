@@ -1,0 +1,28 @@
+`timescale 1ns/1ps
+
+module assign5_tb();
+/*
+	input [9:0] SW,
+	input CLOCK_50,
+	output [6:0] HEX3_D,
+	output [6:0] HEX1_D,
+	output [6:0] HEX0_D
+	assign5 dut(
+					.SW()
+	);
+	*/
+	wire reset, clk, in, out;
+	
+	one_pulse op(
+						.reset(reset),
+						.clk(clk),
+						IN(in),
+						.OUT(out)
+	);
+	
+	initial
+	begin
+	
+	end
+
+endmodule

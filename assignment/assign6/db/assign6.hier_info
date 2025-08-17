@@ -1,0 +1,126 @@
+|assign6
+SW[0] => dir.IN1
+SW[1] => ~NO_FANOUT~
+SW[2] => ~NO_FANOUT~
+SW[3] => ~NO_FANOUT~
+SW[4] => ~NO_FANOUT~
+SW[5] => ~NO_FANOUT~
+SW[6] => ~NO_FANOUT~
+SW[7] => ~NO_FANOUT~
+SW[8] => ~NO_FANOUT~
+SW[9] => reset.IN1
+CLOCK_50 => inclk.IN1
+LEDG[0] <= dir_decision:dd.LED
+LEDG[1] <= dir_decision:dd.LED
+LEDG[2] <= dir_decision:dd.LED
+LEDG[3] <= dir_decision:dd.LED
+LEDG[4] <= dir_decision:dd.LED
+LEDG[5] <= dir_decision:dd.LED
+LEDG[6] <= dir_decision:dd.LED
+LEDG[7] <= dir_decision:dd.LED
+LEDG[8] <= <GND>
+LEDG[9] <= <GND>
+
+
+|assign6|modifiy_clock:mc
+inclk => count[0].CLK
+inclk => count[1].CLK
+inclk => count[2].CLK
+inclk => count[3].CLK
+inclk => count[4].CLK
+inclk => count[5].CLK
+inclk => count[6].CLK
+inclk => count[7].CLK
+inclk => count[8].CLK
+inclk => count[9].CLK
+inclk => count[10].CLK
+inclk => count[11].CLK
+inclk => count[12].CLK
+inclk => count[13].CLK
+inclk => count[14].CLK
+inclk => count[15].CLK
+inclk => count[16].CLK
+inclk => count[17].CLK
+inclk => count[18].CLK
+inclk => count[19].CLK
+inclk => count[20].CLK
+inclk => count[21].CLK
+inclk => outclk~reg0.CLK
+outclk <= outclk~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign6|dir_decision:dd
+reset => reset.IN2
+clk => clk.IN2
+dir => LED.OUTPUTSELECT
+dir => LED.OUTPUTSELECT
+dir => LED.OUTPUTSELECT
+dir => LED.OUTPUTSELECT
+dir => LED.OUTPUTSELECT
+dir => LED.OUTPUTSELECT
+dir => LED.OUTPUTSELECT
+dir => LED.OUTPUTSELECT
+LED[0] <= LED.DB_MAX_OUTPUT_PORT_TYPE
+LED[1] <= LED.DB_MAX_OUTPUT_PORT_TYPE
+LED[2] <= LED.DB_MAX_OUTPUT_PORT_TYPE
+LED[3] <= LED.DB_MAX_OUTPUT_PORT_TYPE
+LED[4] <= LED.DB_MAX_OUTPUT_PORT_TYPE
+LED[5] <= LED.DB_MAX_OUTPUT_PORT_TYPE
+LED[6] <= LED.DB_MAX_OUTPUT_PORT_TYPE
+LED[7] <= LED.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign6|dir_decision:dd|left_to_right:ltor
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+clk => LED[0]~reg0.CLK
+clk => LED[1]~reg0.CLK
+clk => LED[2]~reg0.CLK
+clk => LED[3]~reg0.CLK
+clk => LED[4]~reg0.CLK
+clk => LED[5]~reg0.CLK
+clk => LED[6]~reg0.CLK
+clk => LED[7]~reg0.CLK
+LED[0] <= LED[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[1] <= LED[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[2] <= LED[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[3] <= LED[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[4] <= LED[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[5] <= LED[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[6] <= LED[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[7] <= LED[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign6|dir_decision:dd|right_to_left:rtol
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+reset => LED.OUTPUTSELECT
+clk => LED[0]~reg0.CLK
+clk => LED[1]~reg0.CLK
+clk => LED[2]~reg0.CLK
+clk => LED[3]~reg0.CLK
+clk => LED[4]~reg0.CLK
+clk => LED[5]~reg0.CLK
+clk => LED[6]~reg0.CLK
+clk => LED[7]~reg0.CLK
+LED[0] <= LED[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[1] <= LED[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[2] <= LED[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[3] <= LED[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[4] <= LED[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[5] <= LED[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[6] <= LED[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+LED[7] <= LED[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+

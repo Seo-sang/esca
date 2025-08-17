@@ -1,0 +1,28 @@
+#include <stdint.h>
+#include <stddef.h>
+#include "task.h"
+
+extern TCB task_tcb[];
+
+static int sIndex = 0;
+
+TCB* scheduler_get_next_tcb() {
+    int next = sIndex;
+
+    // Traversal all tcb and find waiting tcb
+    for (int i = 0; i < MAX_TASK_COUNT - 1; i++) {
+        // Get next index
+        next = (next + 1) % MAX_TASK_COUNT;
+
+        // Get TCB
+        TCB* target_tcb = &task_tcb[next];
+
+        if (target_tcb->TCB_Stat == 1) {
+            sIndex = next;
+            return target_tcb;
+        }
+    }
+
+    // Fail to find waiting tcb
+    return NULL;
+}

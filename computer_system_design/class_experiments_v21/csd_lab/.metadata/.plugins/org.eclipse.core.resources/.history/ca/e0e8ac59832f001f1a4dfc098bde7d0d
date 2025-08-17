@@ -1,0 +1,21 @@
+#define STACK_SIZE 0x1000 // 4KB
+#define TCB_SIZE 0x400 // 1KB
+#define MAX_TASK_COUNT 4
+
+typedef struct TaskContext {
+    uint32_t cpsr;
+    uint32_t reg[15];
+} TaskContext;
+
+typedef struct tcb {
+    uint32_t *TCB_StkPtr;
+    uint32_t *TCB_StkBasePtr;
+    uint8_t TCB_Stat; // 0: Terminated(Not allocated), 1: Ready(Waiting), 2: Running
+    uint8_t TCB_Index;
+} TCB;
+
+TCB* scheduler_get_next_tcb(void);
+
+int task1_c(void);
+int task2_c(void);
+int task3_c(void);

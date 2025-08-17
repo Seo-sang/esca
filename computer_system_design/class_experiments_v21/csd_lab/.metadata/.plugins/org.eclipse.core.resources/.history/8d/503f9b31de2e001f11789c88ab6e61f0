@@ -1,0 +1,499 @@
+// ------------------------------------------
+//  Author: JANGHO_LIM
+//          COSE321
+//          ASSIGNMENT 4
+//  Date:   April 27, 2024
+// ------------------------------------------
+
+#include "uart_init.s"
+.extern csd_asm
+.global Uart_debugging
+
+// not change! : r5 : sp, s4 : lr
+
+
+
+Uart_debugging:
+
+	UART_init     		// UART Initialization
+	mov r4, lr
+	mov r5, sp
+	add r5, #64	   //
+
+	ldr r8, =dash
+
+start_dash:
+	bl  TX_loop
+	ldr  r0, =uart_TX_RX_FIFO0
+	ldrb r1, [r8], #1
+	strb r1, [r0]
+	cmp  r1, #0
+	bne  start_dash
+
+	ldr r8, =reg
+
+
+
+one_register:
+reg_name:
+	bl TX_loop
+	ldr	 r0, =uart_TX_RX_FIFO0
+	ldrb r1, [r8], #1
+	strb r1, [r0]
+	cmp  r1, #0
+	bne  reg_name
+
+
+	mov r0, #8
+	ldr r1, [sp], #4
+
+trans_hex:
+	cmp r0, #4
+
+	bleq TX_loop
+	moveq  r2, #95
+	ldreq  r3, =uart_TX_RX_FIFO0
+	streqb r2, [r3]
+
+	ldr r2, =0xf0000000
+	and r2, r1, r2
+	lsr r2, #28
+	cmp r2, #10
+
+	addhs r2, r2, #55
+	addlo r2, r2, #48
+
+	bl TX_loop
+
+	ldr  r3, =uart_TX_RX_FIFO0
+	strb r2, [r3]
+
+	lsl	 r1, r1, #4
+	subs r0, r0, #1
+
+	bne trans_hex
+
+	cmp r5, sp
+	bne one_register
+
+
+	ldr r8, =cpsr
+
+cpsr_reg:
+	bl   TX_loop
+	ldr  r0, =uart_TX_RX_FIFO0
+	ldrb r1, [r8], #1
+	strb r1, [r0]
+	cmp  r1, #0
+	bne  cpsr_reg
+
+	ldr r1, [sp]		//cpsr reg
+N_bit:
+	bl	TX_loop
+	ldr r0, =0x80000000
+	and r0, r0, r1
+	lsr r0, #31
+	cmp r0, #1
+
+	ldr r3, =uart_TX_RX_FIFO0
+	//flag on
+	moveq  r2, #78				//N
+	streqb r2, [r3]
+
+
+	//flag off
+	movne  r2, #110				//n
+	strneb r2, [r3]
+Z_bit:
+	bl	TX_loop
+	ldr r0, =0x40000000
+	and r0, r0, r1
+	lsr r0, #30
+	cmp r0, #1
+
+	//flag on
+	moveq  r2, #90					//Z
+	streqb r2, [r3]
+
+
+	//flag off
+	movne  r2, #122					//z
+	strneb r2, [r3]
+
+
+C_bit:
+	bl	TX_loop
+	ldr r0, =0x20000000
+	and r0, r0, r1
+	lsr r0, #29
+	cmp r0, #1
+
+	//flag on
+	moveq  r2, #67					//C
+	streqb r2, [r3]
+
+
+	//flag off
+	movne  r2, #99					//c
+	strneb r2, [r3]
+
+
+V_bit:
+	bl	TX_loop
+	ldr r0, =0x10000000
+	and r0, r0, r1
+	lsr r0, #28
+	cmp r0, #1
+
+	//flag on
+	moveq  r2, #86					//V
+	streqb r2, [r3]
+
+
+	//flag off
+	movne  r2, #118					//v
+	strneb r2, [r3]
+
+
+AIF_bit:
+	bl TX_loop
+	mov r2, #44						//,
+	str r2, [r3]
+
+	bl TX_loop
+	mov r2, #32						//space bar
+	str r2, [r3]
+
+
+	ldr r0, =0x00000100				//A
+	and r0, r0, r1
+	lsr r0, #8
+	cmp r0, #1
+
+	bleq TX_loop
+	moveq r2, #65
+	streqb r2, [r3]
+
+
+	ldr r0, =0x00000080				//I
+	and r0, r0, r1
+	lsr r0, #7
+	cmp r0, #1
+
+	bleq TX_loop
+	moveq r2, #73
+	streqb r2, [r3]
+
+
+	ldr r0, =0x00000040				//F
+	and r0, r0, r1
+	lsr r0, #6
+	cmp r0, #1
+
+	bleq TX_loop
+	moveq r2, #70
+	streqb r2, [r3]
+
+inst_bit:
+	bl TX_loop
+	mov r2, #44						//,
+	str r2, [r3]
+
+	bl TX_loop
+	mov r2, #32						//space bar
+	str r2, [r3]
+
+
+	ldr r0, =0x01000000				//J
+	and r0, r0, r1
+	lsr r0, #24
+
+	ldr r8, =0x00000020				//T
+	and r8, r8, r1
+	lsr r8, #5
+
+	cmp r0, #0
+	bne print_j1
+	cmpeq r8, #0
+
+	ldreq r9, =arm_mode
+	ldrne r9, =thumb_mode
+
+	bne    print_thumb
+	// eq : arm mode
+
+print_arm:
+	ldrb  r2, [r9] ,#1
+	bl   TX_loop
+	strb r2, [r3]
+	cmp  r2, #0
+	bne    print_arm
+	beq exit
+
+	// ne : Thumb mode
+print_thumb:
+	ldrb r2, [r9], #1
+	bl  TX_loop
+	strb r2, [r3]
+	cmp  r2, #0
+	bne  print_thumb
+	beq  exit
+
+
+
+print_j1:
+	cmp r8, #0
+	ldreq  r9, =jazelle_mode
+	ldrne  r9, =thumbee_mode
+	bne		print_thumbee
+	// eq : jazelle
+	// ne : thumbEE
+print_jazelle:
+
+	ldrb  r2, [r9] ,#1
+	bl   TX_loop
+	strb r2, [r3]
+	cmp  r2, #0
+	bne  print_jazelle
+	beq  exit
+
+print_thumbee:
+
+	ldrb  r2, [r9] ,#1
+	bl   TX_loop
+	strb r2, [r3]
+	cmp  r2, #0
+	bne  print_thumbee
+	beq  exit
+
+exit:
+
+
+	ldr r9, =current_mode
+current_print:
+	bl TX_loop
+	ldrb r2, [r9], #1
+	strb r2, [r3]
+	cmp  r2, #0
+	bne  current_print
+
+
+
+	ldr r0, =0x0000001F
+	and r0, r0, r1
+
+	cmp   r0, #0b10000						//user mode
+	ldreq r9, =usr_mode
+	beq	  print_mode
+
+	cmp   r0, #0b10001
+	ldreq r9, =flq_mode
+	beq   print_mode
+
+	cmp   r0, #0b10010
+	ldreq r9, =irq_mode
+	beq   print_mode
+
+	cmp   r0, #0b10011
+	ldreq r9, =svc_mode
+	beq   print_mode
+
+	cmp   r0, #0b10110
+	ldreq r9, =mon_mode
+	beq   print_mode
+
+	cmp   r0, #0b10111
+	ldreq r9, =abt_mode
+	beq   print_mode
+
+	cmp   r0, #0b11010
+	ldreq r9, =hyp_mode
+	beq   print_mode
+
+	cmp   r0, #0b11011
+	ldreq r9, =und_mode
+	beq   print_mode
+
+	cmp   r0, #0b11111
+	ldreq r9, =sys_mode
+	beq   print_mode
+
+
+print_mode:
+	ldrb  r2, [r9], #1
+	strb  r2, [r3]
+	cmp   r2, #0
+	bne   print_mode
+
+	mov r0, #8
+
+print_cpsr_reg:
+
+	cmp r0, #4
+
+	bleq TX_loop
+	moveq  r2, #95
+
+	streqb r2, [r3]
+
+	ldr r2, =0xf0000000
+	and r2, r1, r2
+	lsr r2, #28
+	cmp r2, #10
+
+	addhs r2, r2, #55
+	addlo r2, r2, #48
+
+	bl TX_loop
+
+	strb r2, [r3]
+
+	lsl	 r1, r1, #4
+	subs r0, r0, #1
+
+	bne print_cpsr_reg
+
+	ldr r9, =end_dash
+end_print:
+	bl  TX_loop
+	ldrb r2, [r9], #1
+	strb r2, [r3]
+	cmp  r2, #0
+	bne  end_print
+
+	mov pc, r4
+
+
+
+TX_loop:
+
+	ldr	r6, =uart_Channel_sts_reg0
+	ldr r7, [r6]
+	and	r7, r7, #0x8
+	cmp	r7, #0x8
+	bne	TX_loop
+	mov	pc, lr
+
+
+
+
+.data
+reg:
+	.ascii "r0  = 0x"
+	.byte  0x00
+	.ascii ", r1  = 0x"
+	.byte  0x00
+	.ascii ", r2  = 0x"
+	.byte  0x00
+	.ascii ", r3  = 0x"
+	.byte  0x00
+
+	.byte  0x0D
+	.byte  0x0A
+	.ascii "r4  = 0x"
+	.byte  0x00
+	.ascii ", r5  = 0x"
+	.byte  0x00
+	.ascii ", r6  = 0x"
+	.byte  0x00
+	.ascii ", r7  = 0x"
+	.byte  0x00
+
+	.byte  0x0D
+	.byte  0x0A
+	.ascii "r8  = 0x"
+	.byte  0x00
+	.ascii ", r9  = 0x"
+	.byte  0x00
+	.ascii ", r10 = 0x"
+	.byte  0x00
+	.ascii ", r11 = 0x"
+	.byte  0x00
+
+
+	.byte  0x0D
+	.byte  0x0A
+	.ascii "r12 = 0x"
+	.byte  0x00
+	.ascii ", r13 = 0x"
+	.byte  0x00
+	.ascii ", r14 = 0x"
+	.byte  0x00
+	.ascii ", r15 = 0x"
+	.byte  0x00
+
+
+dash:
+	.ascii "--------------------------------------------------------------------------"
+	.byte 0x0D
+	.byte 0x0A
+	.byte 0x00
+
+end_dash:
+	.ascii ")"
+	.byte 0x0D
+	.byte 0x0A
+	.ascii "--------------------------------------------------------------------------"
+	.byte 0x0D
+	.byte 0x0A
+	.byte 0x00
+
+
+cpsr:
+	.byte  0x0D
+	.byte  0x0A
+	.ascii "cspr = "
+	.byte 0x00
+
+arm_mode:
+	.ascii "ARM mode, "
+	.byte 0x00
+
+thumb_mode:
+	.ascii "THUMB mode, "
+	.byte 0x00
+jazelle_mode:
+	.ascii "JAZELLE mode, "
+	.byte 0x00
+thumbee_mode:
+	.ascii "THUMBEE mode, "
+
+	.byte 0x00
+
+
+
+current_mode:
+	.ascii "current mode = "
+	.byte 0x00
+
+usr_mode:
+	.ascii "USR (0x"
+	.byte 0x00
+flq_mode:
+	.ascii "FLQ (0x"
+	.byte 0x00
+irq_mode:
+	.ascii "IRQ (0x"
+	.byte 0x00
+svc_mode:
+	.ascii "SVC (0x"
+	.byte 0x00
+mon_mode:
+	.ascii "MON (0x"
+	.byte 0x00
+abt_mode:
+	.ascii "ABT (0x"
+	.byte 0x00
+hyp_mode:
+	.ascii "HYP (0x"
+	.byte 0x00
+und_mode:
+	.ascii "UND (0x"
+	.byte 0x00
+sys_mode:
+	.ascii "SYS (0x"
+	.byte 0x00
+
+//	.byte 0x0D
+//	.byte 0x0A
+//	.byte 0x00

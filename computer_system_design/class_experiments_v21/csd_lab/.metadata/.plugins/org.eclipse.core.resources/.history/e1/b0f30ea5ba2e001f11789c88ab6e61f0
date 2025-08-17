@@ -1,0 +1,53 @@
+#include "uart_regs.h"
+
+int hour	= 0;
+int min 	= 0;
+int second  = -1;
+
+void uart_timer(){
+	_Bool min_check = 0;
+	_Bool hour_check = 0;
+	char trs_msg[10]; //00:00:00 \? \n
+	char *msg = uart_TX_RX_FIFO0;
+	unsigned *empty_check = uart_Channel_sts_reg0;
+
+	if(second >= 59)
+	{
+		second = 0;
+		min++;
+		min_check = 1;
+	}
+	else
+		second++;
+
+	if(min_check && min >= 60)
+	{
+		min = 0;
+		hour++;
+		hour_check = 1;
+	}
+
+	if(hour_check && hour >= 24)
+	{
+		hour = 0;
+	}
+
+	trs_msg[0] = hour / 10 + 48;
+	trs_msg[1] = hour % 10 + 48;
+	trs_msg[2] = ':';
+	trs_msg[3] = min / 10 + 48;
+	trs_msg[4] = min % 10 + 48;
+	trs_msg[5] = ':';
+	trs_msg[6] = second / 10 + 48;
+	trs_msg[7] = second % 10 + 48;
+	trs_msg[8] = 13;
+	trs_msg[9] = 0;
+
+	for(int i = 0; i < 10; i++){
+		while(!(*empty_check & 8));
+		*msg = trs_msg[i];
+	}
+
+
+	return;
+}

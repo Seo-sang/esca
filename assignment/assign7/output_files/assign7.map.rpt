@@ -1,0 +1,446 @@
+Analysis & Synthesis report for assign7
+Mon Feb 27 16:28:09 2023
+Quartus II 64-Bit Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |assign7|select_display:sd|set_alarm:sa|CS
+  9. State Machine - |assign7|select_display:sd|set_time:st|CS
+ 10. Registers Removed During Synthesis
+ 11. Removed Registers Triggering Further Register Optimizations
+ 12. General Register Statistics
+ 13. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 14. Parameter Settings for User Entity Instance: modifiy_clock:mc
+ 15. Parameter Settings for User Entity Instance: one_pulse:op1
+ 16. Parameter Settings for User Entity Instance: one_pulse:op2
+ 17. Parameter Settings for User Entity Instance: select_display:sd|set_time:st
+ 18. Parameter Settings for User Entity Instance: select_display:sd|set_alarm:sa
+ 19. Elapsed Time Per Partition
+ 20. Analysis & Synthesis Messages
+ 21. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++---------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                    ;
++------------------------------------+--------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Feb 27 16:28:09 2023      ;
+; Quartus II 64-Bit Version          ; 13.1.0 Build 162 10/23/2013 SJ Web Edition ;
+; Revision Name                      ; assign7                                    ;
+; Top-level Entity Name              ; assign7                                    ;
+; Family                             ; Cyclone III                                ;
+; Total logic elements               ; 280                                        ;
+;     Total combinational functions  ; 256                                        ;
+;     Dedicated logic registers      ; 112                                        ;
+; Total registers                    ; 112                                        ;
+; Total pins                         ; 52                                         ;
+; Total virtual pins                 ; 0                                          ;
+; Total memory bits                  ; 0                                          ;
+; Embedded Multiplier 9-bit elements ; 0                                          ;
+; Total PLLs                         ; 0                                          ;
++------------------------------------+--------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP3C16F484C6       ;                    ;
+; Top-level entity name                                                      ; assign7            ; assign7            ;
+; Family name                                                                ; Cyclone III        ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 8      ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                     ;
++----------------------------------+-----------------+------------------------+----------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                       ; Library ;
++----------------------------------+-----------------+------------------------+----------------------------------------------------+---------+
+; assign7.v                        ; yes             ; User Verilog HDL File  ; C:/Users/esca/Desktop/assignment/assign7/assign7.v ;         ;
++----------------------------------+-----------------+------------------------+----------------------------------------------------+---------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Estimated Total logic elements              ; 280         ;
+;                                             ;             ;
+; Total combinational functions               ; 256         ;
+; Logic element usage by number of LUT inputs ;             ;
+;     -- 4 input functions                    ; 159         ;
+;     -- 3 input functions                    ; 57          ;
+;     -- <=2 input functions                  ; 40          ;
+;                                             ;             ;
+; Logic elements by mode                      ;             ;
+;     -- normal mode                          ; 235         ;
+;     -- arithmetic mode                      ; 21          ;
+;                                             ;             ;
+; Total registers                             ; 112         ;
+;     -- Dedicated logic registers            ; 112         ;
+;     -- I/O registers                        ; 0           ;
+;                                             ;             ;
+; I/O pins                                    ; 52          ;
+; Embedded Multiplier 9-bit elements          ; 0           ;
+; Maximum fan-out node                        ; SW[0]~input ;
+; Maximum fan-out                             ; 93          ;
+; Total fan-out                               ; 1268        ;
+; Average fan-out                             ; 2.69        ;
++---------------------------------------------+-------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                             ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------+--------------+
+; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                     ; Library Name ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------+--------------+
+; |assign7                   ; 256 (0)           ; 112 (0)      ; 0           ; 0            ; 0       ; 0         ; 52   ; 0            ; |assign7                                                ; work         ;
+;    |display_logic:dlmin|   ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|display_logic:dlmin                            ; work         ;
+;    |display_logic:dlmsec|  ; 21 (21)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|display_logic:dlmsec                           ; work         ;
+;    |display_logic:dlsec1|  ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|display_logic:dlsec1                           ; work         ;
+;    |display_logic:dlsec2|  ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|display_logic:dlsec2                           ; work         ;
+;    |modifiy_clock:mc|      ; 32 (32)           ; 23 (23)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|modifiy_clock:mc                               ; work         ;
+;    |one_pulse:op1|         ; 3 (3)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|one_pulse:op1                                  ; work         ;
+;    |one_pulse:op2|         ; 3 (3)             ; 2 (2)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|one_pulse:op2                                  ; work         ;
+;    |select_display:sd|     ; 176 (25)          ; 85 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|select_display:sd                              ; work         ;
+;       |current_time:ct|    ; 83 (35)           ; 31 (12)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|select_display:sd|current_time:ct              ; work         ;
+;          |next_time:nt|    ; 48 (48)           ; 19 (19)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|select_display:sd|current_time:ct|next_time:nt ; work         ;
+;       |set_alarm:sa|       ; 34 (34)           ; 27 (27)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|select_display:sd|set_alarm:sa                 ; work         ;
+;       |set_time:st|        ; 34 (34)           ; 27 (27)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |assign7|select_display:sd|set_time:st                  ; work         ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------+
+; State Machine - |assign7|select_display:sd|set_alarm:sa|CS ;
++-------+-------+-------+------------------------------------+
+; Name  ; CS.s0 ; CS.s2 ; CS.s1                              ;
++-------+-------+-------+------------------------------------+
+; CS.s0 ; 0     ; 0     ; 0                                  ;
+; CS.s1 ; 1     ; 0     ; 1                                  ;
+; CS.s2 ; 1     ; 1     ; 0                                  ;
++-------+-------+-------+------------------------------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------+
+; State Machine - |assign7|select_display:sd|set_time:st|CS ;
++-------+-------+-------+-----------------------------------+
+; Name  ; CS.s0 ; CS.s2 ; CS.s1                             ;
++-------+-------+-------+-----------------------------------+
+; CS.s0 ; 0     ; 0     ; 0                                 ;
+; CS.s1 ; 1     ; 0     ; 1                                 ;
+; CS.s2 ; 1     ; 1     ; 0                                 ;
++-------+-------+-------+-----------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                               ;
++----------------------------------------------------+-------------------------------------------------------------+
+; Register name                                      ; Reason for Removal                                          ;
++----------------------------------------------------+-------------------------------------------------------------+
+; select_display:sd|set_alarm:sa|result[0..3]        ; Stuck at GND due to stuck port data_in                      ;
+; select_display:sd|set_time:st|result[0..3]         ; Stuck at GND due to stuck port data_in                      ;
+; select_display:sd|current_time:ct|alarm_time[1..3] ; Merged with select_display:sd|current_time:ct|alarm_time[0] ;
+; select_display:sd|current_time:ct|alarm_time[0]    ; Stuck at GND due to stuck port data_in                      ;
+; select_display:sd|set_alarm:sa|CS.s0               ; Lost fanout                                                 ;
+; select_display:sd|set_time:st|CS.s0                ; Lost fanout                                                 ;
+; Total Number of Removed Registers = 14             ;                                                             ;
++----------------------------------------------------+-------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                            ;
++------------------------------------------+---------------------------+-------------------------------------------------+
+; Register name                            ; Reason for Removal        ; Registers Removed due to This Register          ;
++------------------------------------------+---------------------------+-------------------------------------------------+
+; select_display:sd|set_alarm:sa|result[0] ; Stuck at GND              ; select_display:sd|current_time:ct|alarm_time[0] ;
+;                                          ; due to stuck port data_in ;                                                 ;
++------------------------------------------+---------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 112   ;
+; Number of registers using Synchronous Clear  ; 26    ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 42    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------+
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |assign7|select_display:sd|set_time:st|min[0]                   ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |assign7|select_display:sd|set_alarm:sa|min[2]                  ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |assign7|select_display:sd|set_time:st|sec1[3]                  ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |assign7|select_display:sd|set_alarm:sa|sec1[3]                 ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |assign7|select_display:sd|set_time:st|sec2[0]                  ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |assign7|select_display:sd|set_alarm:sa|sec2[0]                 ;
+; 3:1                ; 22 bits   ; 44 LEs        ; 22 LEs               ; 22 LEs                 ; Yes        ; |assign7|modifiy_clock:mc|count[16]                             ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |assign7|select_display:sd|current_time:ct|alarm_time[6]        ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |assign7|select_display:sd|current_time:ct|next_time:nt|min[3]  ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |assign7|select_display:sd|current_time:ct|next_time:nt|sec1[0] ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |assign7|select_display:sd|current_time:ct|next_time:nt|sec2[3] ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; Yes        ; |assign7|select_display:sd|current_time:ct|next_time:nt|msec[0] ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |assign7|select_display:sd|current_clk                          ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |assign7|select_display:sd|result[14]                           ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |assign7|select_display:sd|current_time:ct|min[3]               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------+
+
+
++---------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: modifiy_clock:mc ;
++----------------+------------------------+---------------------+
+; Parameter Name ; Value                  ; Type                ;
++----------------+------------------------+---------------------+
+; limit          ; 1111111111111111111111 ; Unsigned Binary     ;
++----------------+------------------------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: one_pulse:op1 ;
++----------------+-------+-----------------------------------+
+; Parameter Name ; Value ; Type                              ;
++----------------+-------+-----------------------------------+
+; s0             ; 00    ; Unsigned Binary                   ;
+; s1             ; 01    ; Unsigned Binary                   ;
+; s2             ; 10    ; Unsigned Binary                   ;
++----------------+-------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: one_pulse:op2 ;
++----------------+-------+-----------------------------------+
+; Parameter Name ; Value ; Type                              ;
++----------------+-------+-----------------------------------+
+; s0             ; 00    ; Unsigned Binary                   ;
+; s1             ; 01    ; Unsigned Binary                   ;
+; s2             ; 10    ; Unsigned Binary                   ;
++----------------+-------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: select_display:sd|set_time:st ;
++----------------+-------+---------------------------------------------------+
+; Parameter Name ; Value ; Type                                              ;
++----------------+-------+---------------------------------------------------+
+; s0             ; 00    ; Unsigned Binary                                   ;
+; s1             ; 01    ; Unsigned Binary                                   ;
+; s2             ; 10    ; Unsigned Binary                                   ;
++----------------+-------+---------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: select_display:sd|set_alarm:sa ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; s0             ; 00    ; Unsigned Binary                                    ;
+; s1             ; 01    ; Unsigned Binary                                    ;
+; s2             ; 10    ; Unsigned Binary                                    ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.1.0 Build 162 10/23/2013 SJ Web Edition
+    Info: Processing started: Mon Feb 27 16:28:07 2023
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off assign7 -c assign7
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 9 design units, including 9 entities, in source file assign7.v
+    Info (12023): Found entity 1: assign7
+    Info (12023): Found entity 2: one_pulse
+    Info (12023): Found entity 3: modifiy_clock
+    Info (12023): Found entity 4: select_display
+    Info (12023): Found entity 5: set_time
+    Info (12023): Found entity 6: set_alarm
+    Info (12023): Found entity 7: current_time
+    Info (12023): Found entity 8: next_time
+    Info (12023): Found entity 9: display_logic
+Info (12021): Found 1 design units, including 1 entities, in source file assign7_tb.v
+    Info (12023): Found entity 1: assign7_tb
+Warning (10236): Verilog HDL Implicit Net warning at assign7_tb.v(74): created implicit net for "alarm"
+Info (12127): Elaborating entity "assign7" for the top level hierarchy
+Info (12128): Elaborating entity "modifiy_clock" for hierarchy "modifiy_clock:mc"
+Info (12128): Elaborating entity "one_pulse" for hierarchy "one_pulse:op1"
+Info (12128): Elaborating entity "select_display" for hierarchy "select_display:sd"
+Info (12128): Elaborating entity "set_time" for hierarchy "select_display:sd|set_time:st"
+Info (12128): Elaborating entity "set_alarm" for hierarchy "select_display:sd|set_alarm:sa"
+Info (12128): Elaborating entity "current_time" for hierarchy "select_display:sd|current_time:ct"
+Info (12128): Elaborating entity "next_time" for hierarchy "select_display:sd|current_time:ct|next_time:nt"
+Info (12128): Elaborating entity "display_logic" for hierarchy "display_logic:dlmin"
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 2 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/Users/esca/Desktop/assignment/assign7/output_files/assign7.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 8 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[1]"
+    Warning (15610): No output dependent on input pin "SW[2]"
+    Warning (15610): No output dependent on input pin "SW[3]"
+    Warning (15610): No output dependent on input pin "SW[4]"
+    Warning (15610): No output dependent on input pin "SW[5]"
+    Warning (15610): No output dependent on input pin "SW[6]"
+    Warning (15610): No output dependent on input pin "SW[7]"
+    Warning (15610): No output dependent on input pin "BUTTON[0]"
+Info (21057): Implemented 332 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 14 input pins
+    Info (21059): Implemented 38 output pins
+    Info (21061): Implemented 280 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 11 warnings
+    Info: Peak virtual memory: 4621 megabytes
+    Info: Processing ended: Mon Feb 27 16:28:09 2023
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/esca/Desktop/assignment/assign7/output_files/assign7.map.smsg.
+
+

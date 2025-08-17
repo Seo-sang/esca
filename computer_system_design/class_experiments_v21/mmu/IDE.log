@@ -1,0 +1,8 @@
+13:27:35 INFO  : Platform repository initialization has completed.
+13:27:35 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\sanghyeon\computer_system_design\class_experiments_v21\mmu\temp_xsdb_launch_script.tcl
+13:27:35 INFO  : Registering command handlers for Vitis TCF services
+13:27:36 INFO  : XSCT server has started successfully.
+13:27:36 INFO  : Successfully done setting XSCT server connection channel  
+13:27:36 INFO  : Successfully done setting workspace for the tool. 
+13:27:36 INFO  : Successfully done query RDI_DATADIR 
+13:27:37 INFO  : plnx-install-location is set to ''

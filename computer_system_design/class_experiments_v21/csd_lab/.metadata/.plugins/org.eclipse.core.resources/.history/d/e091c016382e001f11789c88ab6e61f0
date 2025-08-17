@@ -1,0 +1,368 @@
+.macro UART_DEBUGGER
+	stmfd sp, {r0-r15}
+	sub r0, pc, #12
+	str r0, [sp, #-4]
+	sub sp, sp, #64
+	mrs r0, cpsr
+	stmfd sp, {r0}
+
+	ldr	r0, =uart_Channel_sts_reg0
+	ldr r1, =uart_TX_RX_FIFO0
+	mov r9, #0 // 레지스터 번호
+	mov r5, #-4 // sp 기준 주소값
+
+0: // 0register_load_loop
+	cmp r9, #16 // 16번 차례면 끝남
+	bge 8f
+
+	mov r3, #114 // r 출력
+	bl 7f
+
+	cmp r9, #10 // 10보다 작으면
+	blt 1f
+	bge 2f
+
+1: // 1print_low_register_num
+	add r3, r9, #48 // 그대로 출력
+	bl 7f
+	b 3f
+
+2: // 2print_high_register_num
+	mov r3, #49 // 10보다 크면 10의자릿수로 1 출력한 다음
+	bl 7f
+	add r3, r9, #38 // 1의 자릿수 출력
+	bl 7f
+	b 3f
+
+3: // 3print_equal_signal
+	mov r3, #61 // 등호 출력
+	bl 7f
+	mov r3, #0 // 0 출력
+	bl 7f
+	mov r3, #120 // x 출력
+	bl 7f
+
+	add r5, r5, #4
+	ldr r7, [sp, r5]
+	mov r6, #28
+
+4: // 4bit_print_loop
+	cmp r6, #0
+	blt 5f
+	bge 6f
+
+5: // 5print_delimiter
+	add r9, r9, #1 // 레지스터 하나 출력 끝났으면 register number 증가
+	mov r3, #44 // ,
+	bl 7f
+	mov r3, #32 // space
+	bl 7f
+	b 0b
+
+6: // 6print_digit
+	lsr r3, r7, r6
+	and r3, r3, #0xF
+	bl 7f
+	cmp r6, #16
+	moveq r3, #95 // _
+	bleq 7f
+	sub r6, r6, #4
+	b 4b
+
+
+7: // 7TX_loop
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r2, [r0]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	7b			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+	cmp r3, #16
+	strgtb r3, [r1] // fill the TxFIFO
+	movgt pc, lr
+
+	cmp r3, #10
+	addlt r3, r3, #48 // to number
+	addge r3, r3, #87 // to abcdef
+	strb r3, [r1]	// fill the TxFIFO
+	mov pc, lr		// return to the caller
+	.LTORG
+
+8: // 8PRINT_CPSR_START
+	ldr r7, [sp, #-4]
+	tst r7, #0x80000000 // check negative field
+	movne r3, #78 // N
+	moveq r3, #110 // n
+	bl 7b
+	tst r7, #0x40000000 // zero field
+	movne r3, #90 // Z
+	moveq r3, #122 // z
+	bl 7b
+	tst r7, #0x20000000 // carry field
+	movne r3, #67 // C
+	moveq r3, #99 // c
+	bl 7b
+	tst r7, #0x10000000 // overflow field
+	movne r3, #86 // V
+	moveq r3, #118 // v
+	bl 7b
+	mov r3, #44 // ,
+	bl 7b
+	mov r3, #32 // space
+	bl 7b
+	tst r7, #0x00000100 // A field
+	mov r3, #65 // A
+	blne 7b
+	tst r7, #0x00000080 // I field
+	mov r3, #73 // I
+	blne 7b
+	tst r7, #0x00000040 // F field
+	mov r3, #70 // F
+	blne 7b
+	mov r3, #44 // ,
+	bl 7b
+	mov r3, #32 // space
+	bl 7b
+
+9: // 9PRINT_ISETSTATE
+	mov r10, #0
+	and r8, r7, #0x01000000
+	and r9, r7, #0x00000020
+	lsr r8, r8, #23
+	lsr r9, r9, #4
+	eor r8, r8, r9
+	cmp r8, #0 // ARM
+	beq 10f
+	cmp r8, #1 // Thumb
+	beq 11f
+	cmp r8, #2 // Jazelle
+	beq 12f
+	cmp r8, #3 // ThumbEE
+	beq 13f
+
+10: // PRINT_ARM
+	mov r3, #65 // A
+	bl 7b
+	mov r3, #82 // R
+	bl 7b
+	mov r3, #77 // M
+	bl 7b
+	b 14f // PRINT_mode
+11: // PRINT_Thumb
+	mov r3, #84 // T
+	bl 7b
+	mov r3, #104 // h
+	bl 7b
+	mov r3, #117 // u
+	bl 7b
+	mov r3, #109 // m
+	bl 7b
+	mov r3, #98 // b
+	bl 7b
+	b 14f // PRINT_mode
+12: // PRINT_Jazelle
+	mov r3, #74 // J
+	bl 7b
+	mov r3, #97 // a
+	bl 7b
+	mov r3, #122 // z
+	bl 7b
+	mov r3, #101 // e
+	bl 7b
+	mov r3, #108 // l * 2
+	bl 7b
+	bl 7b
+	mov r3, #101 // e
+	bl 7b
+	b 14f // PRINT_mode
+13: // PRINT_ThumbEE
+	mov r3, #84	 // T
+	bl 7b
+	mov r3, #104 // h
+	bl 7b
+	mov r3, #117 // u
+	bl 7b
+	mov r3, #109 // m
+	bl 7b
+	mov r3, #98 // b
+	bl 7b
+	mov r3, #69 // E * 2
+	bl 7b
+	bl 7b
+	b 14f // PRINT_mode
+14: // PRINT_mode
+	mov r3, #32 // space
+	bl 7b
+	mov r3, #109 // m
+	bl 7b
+	mov r3, #111 // o
+	bl 7b
+	mov r3, #100 // d
+	bl 7b
+	mov r3, #101 // e
+	bl 7b
+	mov r3, #44 // ,
+	bl 7b
+	mov r3, #32 // space
+	bl 7b
+
+15: // PRINT_currentmode
+	mov r3, #99 // c
+	bl 7b
+	mov r3, #117 // u
+	bl 7b
+	mov r3, #114 // r * 2
+	bl 7b
+	bl 7b
+	mov r3, #101 // e
+	bl 7b
+	mov r3, #110 // n
+	bl 7b
+	mov r3, #116 // t
+	bl 7b
+	mov r3, #32 // space
+	bl 7b
+	mov r3, #109 // m
+	bl 7b
+	mov r3, #111 // o
+	bl 7b
+	mov r3, #100 // d
+	bl 7b
+	mov r3, #101 // e
+	bl 7b
+	mov r3, #32 // space
+	bl 7b
+	mov r3, #61 // =
+	bl 7b
+	mov r3, #32 // space
+	bl 7b
+	and r8, r7, #0x1F
+	cmp r8, #0x10 // usr
+	beq 16f
+	cmp r8, #0x11 // fiq
+	beq 17f
+	cmp r8, #0x12 // irq
+	beq 18f
+	cmp r8, #0x13 // svc
+	beq 19f
+	cmp r8, #0x16 // mom
+	beq 20f
+	cmp r8, #0x17 // abt
+	beq 21f
+	cmp r8, #0x1A // hyp
+	beq 22f
+	cmp r8, #0x1B // und
+	beq 23f
+	cmp r8, #0x1F // sys
+	beq 24f
+
+16: // usr
+	mov r3, #117 // u
+	bl 7b
+	mov r3, #115 // s
+	bl 7b
+	mov r3, #114 // r
+	bl 7b
+	b 25f // 25print_cpsr_value
+17: // fiq
+	mov r3, #102 // f
+	bl 7b
+	mov r3, #105 // i
+	bl 7b
+	mov r3, #113 // q
+	bl 7b
+	b 25f // 25print_cpsr_value
+18: // irq
+	mov r3, #105 // i
+	bl 7b
+	mov r3, #114 // r
+	bl 7b
+	mov r3, #113 // q
+	bl 7b
+	b 25f // 25print_cpsr_value
+19: // svc
+	mov r3, #115 // s
+	bl 7b
+	mov r3, #118 // v
+	bl 7b
+	mov r3, #99 // c
+	bl 7b
+	b 25f // 25print_cpsr_value
+20: // mom
+	mov r3, #109 // m
+	bl 7b
+	mov r3, #111 // o
+	bl 7b
+	mov r3, #109 // m
+	bl 7b
+	b 25f // 25print_cpsr_value
+21: // abt
+	mov r3, #97 // a
+	bl 7b
+	mov r3, #98 // b
+	bl 7b
+	mov r3, #116 // t
+	bl 7b
+	b 25f // 25print_cpsr_value
+22: // hyp
+	mov r3, #104 // h
+	bl 7b
+	mov r3, #121 // y
+	bl 7b
+	mov r3, #112 // p
+	bl 7b
+	b 25f // 25print_cpsr_value
+23: // und
+	mov r3, #117 // u
+	bl 7b
+	mov r3, #110 // n
+	bl 7b
+	mov r3, #100 // d
+	bl 7b
+	b 25f // 25print_cpsr_value
+24: // sys
+	mov r3, #115 // s
+	bl 7b
+	mov r3, #121 // y
+	bl 7b
+	mov r3, #115 // s
+	bl 7b
+
+25: // 25print_cpsr_value_delimiter
+	mov r3, #32 // space
+	bl 7b
+	mov r3, #40 // (
+	bl 7b
+	mov r3, #61 // =
+	bl 7b
+	mov r3, #0 // 0
+	bl 7b
+	mov r3, #120 // x
+	bl 7b
+26: // 26print_cpsr_value
+	mov r6, #28
+27: // 27print_cpsr_value_loop
+	cmp r6, #0
+	blt 28f
+	lsr r3, r7, r6
+	and r3, r3, #0xF
+	bl 7b
+	cmp r6, #16
+	moveq r3, #95 // _
+	bleq 7b
+	sub r6, r6, #4
+	b 27b
+28: // print_ending_parentheses
+	mov r3, #41 // )
+	bl 7b
+
+80: // 80exit
+	mov r3, #0x4000000D // carriage return
+	bl 7b
+	mov r3, #0x4000000A // line feed
+	bl 7b
+	ldr r0, [sp, #-4]
+	msr cpsr, r0
+	ldmfd sp, {r0-r14}
+
+.endm

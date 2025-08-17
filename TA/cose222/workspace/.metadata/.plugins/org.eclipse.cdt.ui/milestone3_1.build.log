@@ -1,0 +1,13 @@
+11:47:52 **** Build of configuration Default for project milestone3_1 ****
+make all 
+/home/user/rv32imac/bin/riscv32-unknown-elf-as -g -march=rv32i lab0.s -o lab0.o
+/home/user/rv32imac/bin/riscv32-unknown-elf-gcc -c -g -march=rv32i SevenSeg.c
+/home/user/rv32imac/bin/riscv32-unknown-elf-ld -N -X -Tlabcode.lds  lab0.o SevenSeg.o -o labcode
+/home/user/rv32imac/bin/riscv32-unknown-elf-objdump -xS  labcode > labcode.dump
+/home/user/rv32imac/bin/riscv32-unknown-elf-objcopy -O  binary labcode labcode.bin
+./bin2hex.perl > labcode.hex
+./hex2mif.perl
+512
+
+11:47:52 Build Finished. 0 errors, 0 warnings. (took 325ms)
+

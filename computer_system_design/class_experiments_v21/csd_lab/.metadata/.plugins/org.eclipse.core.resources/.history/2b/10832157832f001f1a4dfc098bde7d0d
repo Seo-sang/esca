@@ -1,0 +1,177 @@
+#include <stdint.h>
+#include <stddef.h>
+#include "task.h"
+#include "interrupt.h"
+#include "csd_zynq_peripherals.h"
+
+extern uint8_t task_stack[];
+extern uint8_t task_stack_top[];
+extern uint32_t lr_capture;
+
+TCB task_tcb[MAX_TASK_COUNT];
+
+static int sAllocated_task_count;
+static int sCurrent_tcb_index;
+static TCB *sTarget_tcb;
+static TCB *sNext_tcb;
+
+// Initialize task stack and tcb list
+void kernal_task_init() {
+    sAllocated_task_count = 0;
+
+    for (int i = 0; i < MAX_TASK_COUNT; i++) {
+        // Calculate the base address for each task's stack space
+        uint8_t *task_base = task_stack + i * TCB_SIZE;
+
+        // Initialize the TCB
+        task_tcb[i].TCB_Stat = 0; // Initially, tasks are terminated
+        task_tcb[i].TCB_StkBasePtr = (uint32_t *)task_base;
+        task_tcb[i].TCB_StkPtr = (uint32_t *)(task_base + TCB_SIZE - sizeof(TaskContext) - 4);
+        task_tcb[i].TCB_Index = i;
+    }
+}
+
+typedef int (*TaskStartFunc)(void);
+
+// Create task and return task id
+// If failed, return -1
+uint32_t kernal_create_task(TaskStartFunc func) {
+    if (sAllocated_task_count >= MAX_TASK_COUNT) {
+        return -1;
+    }
+
+    TCB *new_tcb = &task_tcb[sAllocated_task_count];
+    new_tcb->TCB_Stat = 1;
+    sAllocated_task_count++;
+
+    TaskContext *context = (TaskContext *)new_tcb->TCB_StkPtr;
+    context->reg[14] = (uint32_t)func; // pc
+    context->cpsr = (uint32_t)16; // Run task in user mode
+
+    // TEST CODE ------------
+    context->reg[1] = (uint32_t)1;
+    context->reg[2] = (uint32_t)2;
+    context->reg[12] = (uint32_t)12;
+    // ----------------------
+
+    return sAllocated_task_count - 1;
+}
+
+__attribute__ ((naked)) void kernal_run_task() {
+    // Recover registers
+    __asm__ ("LDR   r0, =sTarget_tcb");
+    __asm__ ("LDR   r0, [r0]");
+    __asm__ ("LDR   r0, [r0]");
+
+    // r0 <- TCB_StkPtr
+    __asm__ ("MOV   r2, sp");
+    __asm__ ("MOV   sp, r0");
+    __asm__ ("POP   {r0}");
+
+    // Recover cpsr
+    __asm__ ("MOV   r1, sp");
+    __asm__ ("MOV   sp, r2");
+    __asm__ ("MSR   cpsr, r0");
+    __asm__ ("MOV   sp, r1");
+
+    // Clear interrupt bit
+    interrupt_end();
+
+    // Reset timer
+    interrupt_reset_timer();
+
+    // Recover r0-r12 registers
+    __asm__ ("POP   {r0-r12, lr}");
+
+    // Recover pc to r0
+    __asm__ ("POP   {pc}");
+}
+
+// naked attribute: dont change fp register
+__attribute__ ((naked)) void kernal_pause_task() {
+    __asm__ ("PUSH  {r0}");
+
+    // Get stack pointer of user mode
+    __asm__ ("STMFD sp!, {sp}^");
+    __asm__ ("POP   {r0}");
+
+    // Save pc (captured lr)
+    __asm__ ("PUSH  {r1}");
+    __asm__ ("LDR   r1, =lr_capture");
+    __asm__ ("LDR   r1, [r1]");
+    __asm__ ("SUB   r1, r1, #4");
+    __asm__ ("STMFD r0!, {r1}");
+    __asm__ ("POP   {r1}");
+
+    // Save r1-r12 registers (High to high, low to low)
+    __asm__ ("STMFD r0!, {r1-r12, lr}^");
+
+    // Save r0 register
+    __asm__ ("MOV   r1, r0");
+    __asm__ ("POP   {r0}");
+    __asm__ ("STMFD r1!, {r0}");
+
+    // Save CPSR
+    __asm__ ("MRS   r0, spsr");
+    __asm__ ("STMFD r1!, {r0}");
+
+    // Update TCB_StkPtr
+    __asm__ ("LDR   r0, =sTarget_tcb");
+    __asm__ ("LDR   r0, [r0]");
+    __asm__ ("STR   r1, [r0]");
+
+    __asm__ ("BX    lr");
+}
+
+int kernal_init() {
+
+    kernal_task_init();
+
+    if (kernal_create_task(task1_c) == -1) {
+        // Fail to create task
+        return -1;
+    }
+
+    if (kernal_create_task(task2_c) == -1) {
+        // Fail to create task
+        return -1;
+    }
+
+    if (kernal_create_task(task3_c) == -1) {
+        // Fail to create task
+        return -1;
+    }
+
+    sCurrent_tcb_index = 0;
+    sTarget_tcb = &task_tcb[sCurrent_tcb_index];
+    sTarget_tcb->TCB_Stat = 2;
+
+    kernal_run_task();
+    return 0;
+}
+
+__attribute__ ((naked)) void kernal_handle_interrupt() {
+    __asm__ ("PUSH   {r0-r12, lr}");
+
+    sNext_tcb = scheduler_get_next_tcb();
+    interrupt_ack();
+
+    __asm__ ("POP   {r0-r12, lr}");
+
+    // Fail to find waiting tcb
+    if (sNext_tcb == NULL) {
+        // Return to current task
+        __asm__ ("SUB   pc, lr, #4");
+    }
+
+    sTarget_tcb = &task_tcb[sCurrent_tcb_index];
+    kernal_pause_task();
+
+    sTarget_tcb->TCB_Stat = 1;
+    sNext_tcb->TCB_Stat = 2;
+
+    sCurrent_tcb_index = sNext_tcb->TCB_Index;
+
+    sTarget_tcb = sNext_tcb;
+    kernal_run_task();
+}

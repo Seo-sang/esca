@@ -1,0 +1,8 @@
+int csd_main()
+{
+	int count, N = 3000000;
+
+	for (count=0; count < N; count++) ;
+
+	return 0;
+}

@@ -1,0 +1,77 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'CLOCK_50'
+Slack : -2.257
+TNS   : -24.704
+
+Type  : Slow 1200mV 85C Model Setup 'modifiy_clock:mc|outclk'
+Slack : -0.871
+TNS   : -11.015
+
+Type  : Slow 1200mV 85C Model Hold 'CLOCK_50'
+Slack : -0.014
+TNS   : -0.014
+
+Type  : Slow 1200mV 85C Model Hold 'modifiy_clock:mc|outclk'
+Slack : 0.521
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CLOCK_50'
+Slack : -3.000
+TNS   : -26.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'modifiy_clock:mc|outclk'
+Slack : -1.000
+TNS   : -16.000
+
+Type  : Slow 1200mV 0C Model Setup 'CLOCK_50'
+Slack : -1.902
+TNS   : -19.155
+
+Type  : Slow 1200mV 0C Model Setup 'modifiy_clock:mc|outclk'
+Slack : -0.658
+TNS   : -8.349
+
+Type  : Slow 1200mV 0C Model Hold 'CLOCK_50'
+Slack : -0.013
+TNS   : -0.013
+
+Type  : Slow 1200mV 0C Model Hold 'modifiy_clock:mc|outclk'
+Slack : 0.466
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : -3.000
+TNS   : -26.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'modifiy_clock:mc|outclk'
+Slack : -1.000
+TNS   : -16.000
+
+Type  : Fast 1200mV 0C Model Setup 'CLOCK_50'
+Slack : -0.833
+TNS   : -4.914
+
+Type  : Fast 1200mV 0C Model Setup 'modifiy_clock:mc|outclk'
+Slack : -0.051
+TNS   : -0.051
+
+Type  : Fast 1200mV 0C Model Hold 'CLOCK_50'
+Slack : -0.038
+TNS   : -0.038
+
+Type  : Fast 1200mV 0C Model Hold 'modifiy_clock:mc|outclk'
+Slack : 0.281
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : -3.000
+TNS   : -32.892
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'modifiy_clock:mc|outclk'
+Slack : -1.000
+TNS   : -16.000
+
+------------------------------------------------------------

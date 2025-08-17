@@ -1,0 +1,98 @@
+.align 5
+csd_vector_table:
+    b .
+    b .
+    b .
+    b csd_prefetch_abort
+    b csd_data_abort
+    b .
+    b .
+    b .
+
+.global main
+main:
+
+    // Setup the VBAR
+    ldr     r0, =csd_vector_table
+    mcr     p15, 0, r0, c12, c0, 0
+    dsb
+    isb
+
+    // Disable MMU
+    mrc    p15, 0, r0, c1, c0, 0
+    bic    r0, r0, #0x1
+    mcr    p15, 0, r0, c1, c0, 0
+
+    // Invalidate caches and TLBs
+    mov    r0, #0
+    mcr    p15, 0, r0, c8, c7, 0
+    mcr    p15, 0, r0, c7, c5, 0
+    mcr    p15, 0, r0, c7, c5, 6
+
+    // Initialize memory
+    ldr r0, =-1024
+    mov r1, #3072
+    ldr r2, =0x400000
+
+init:
+    str r0, [r2], #4
+    adds r0, r0, #1
+    addeq r0, r0, #1
+    subs r1, r1, #1
+    bne init
+
+    // Load the first page table (Page Table #1)
+    //ldr r0, =page_table_1
+    // Load the second page table (Page Table #2)
+    ldr r0, =page_table_2
+    orr	r0, r0, #0x5B
+    mcr p15, 0, r0, c2, c0, 0
+
+    mrc p15, 0, r2, c2, c0, 2
+    bic r2, r2, #(1<<4)  // PD0 = 0, HW-based page table walk
+    mcr p15, 0, r2, c2, c0, 2
+
+    // Enable MMU
+    mrc    p15, 0, r0, c1, c0, 0
+    bic r0, r0, #(1<<12)
+	bic r0, r0, #(1<<2)
+    orr r0, r0, #(1<<0)  // M-bit = MMU enable
+    mcr    p15, 0, r0, c1, c0, 0
+    dsb
+    isb
+
+    // Add integers in the range 0x200000 to 0x202FFF using Page Table 1
+    ldr r0, =0x200000
+    ldr r1, =0x203000
+    mov r2, #0
+
+add_loop:
+    ldr r3, [r0], #4
+    add r2, r2, r3
+    cmp r0, r1
+    bne add_loop
+
+    // Store the result at result1
+    ldr r0, =result
+    str r2, [r0]
+
+    // Disable MMU after computation
+    mrc    p15, 0, r0, c1, c0, 0
+    bic    r0, r0, #0x1
+    mcr    p15, 0, r0, c1, c0, 0
+
+forever:
+    nop
+    b forever
+
+result: .word 0
+
+csd_prefetch_abort:
+    mrc p15, 0, r10, c6, c0, 2  // read IFAR to r10
+    mrc p15, 0, r11, c5, c0, 1  // read IFSR to r11
+    b .
+
+csd_data_abort:
+    mrc p15, 0, r10, c6, c0, 0  // read DFAR to r10
+    mrc p15, 0, r11, c5, c0, 0  // read DFSR to r11
+    b .

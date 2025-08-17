@@ -1,0 +1,14 @@
+module demo_lab0(
+	output [6:0] HEX0_D,
+	output [6:0] HEX3_D;
+)
+	wire [6:0] = hex0_temp;
+	wire [6:0] = hex3_temp;
+	
+	assign hex0_temp = 7'b000_0110;
+	assign hex3_temp = 7'b101_1011;
+	
+	assign HEX0_D = ~hex0_temp;
+	assign HEX3_D = ~hex3_temp;
+
+endmodule

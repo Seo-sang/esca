@@ -1,0 +1,369 @@
+#define uart_base						0xE0001000
+#define uart_TX_RX_FIFO0				uart_base + 0x00000030
+#define uart_Channel_sts_reg0			uart_base + 0x0000002C
+
+
+.macro UART_debug
+
+	stmia sp, {r0-r15}	// 현재 레지스터 값 스택에 백업
+	mrs r7, cpsr		// 현재 cpsr을 r7에 백업
+
+	// pc 값 보정
+	ldr r2, [sp, #+60]
+	sub r2, r2, #8
+	str r2, [sp, #+60]
+
+	ldr r0, =uart_TX_RX_FIFO0
+	ldr r8, =uart_Channel_sts_reg0
+	mov r1, #0			// 레지스터 번호. 0-15
+
+
+	// --------- print line ---------------//
+	mov r9, #70
+	mov r3, #45			// '-'
+
+16:
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r2, [r8]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	16b			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+
+	strb r3, [r0]
+	subs r9, #1
+	bne 16b
+
+	mov r2, #13
+	strb r2, [r0]
+	mov r2, #10
+	strb r2, [r0]
+
+0:
+
+16:
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r2, [r8]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	16b			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+
+	/* "rn=0x" 출력 */
+	mov r2, #114	// 'r'
+	strb r2, [r0]	// 'r' 출력
+
+	cmp r1, #10
+	movge r2, #49	// 레지스터 번호가 10이상이면 일단 1출력
+	strgeb r2, [r0]
+	subge r2, r1, #10	// 10 이상이면 10빼기
+	movlt r2, r1	// 10 미만이면 그대로 가져오기
+	add r2, r2, #48	// 일의 자리
+	strb r2, [r0]	// 나머지 일의 자리 출력
+
+	mov r2, #61		// '='
+	strb r2, [r0]	// '=' 출력
+	mov r2, #48		// '0'
+	strb r2, [r0]	// '0' 출력
+	mov r2, #120	// 'x'
+	strb r2, [r0]	// 'x' 출력
+	/***************/
+
+	/* 레지스터 값 출력 */
+	add r2, sp, r1, lsl #2	// sp + r1 * 4 번 address
+	ldr r3, [r2]			// r3의 값이 출력해야 할 레지스터 값
+	mov r5, #8				// 총 8번 반복
+1:
+	and r4, r3, #0xf0000000	// 처음 4비트 가져오기
+	lsr r4, #28				// lsb로 보내기
+	cmp r4, #10
+	addlt r4, r4, #48		// 0-9
+	addge r4, r4, #87		// a-f
+	strb r4, [r0]			// 16진수 char 출력
+	lsl r3, #4				// 다음 4비트 출력 준비
+
+	cmp r5, #5				// 가운데 '_' 출력
+	moveq r2, #95			// '_'
+	streqb r2, [r0]
+	subs r5, r5, #1			// 반복 횟수 카운트
+	bne 1b					// 아직 안 끝났으면 되돌아가기
+
+	/**************/
+
+	/* 쉼표 및 공백 출력  */
+	mov r2, #44
+	strb r2, [r0]
+	mov r2, #32
+	strb r2, [r0]
+	/***************/
+
+	/* 줄바꿈 처리 */
+	and r2, r1, #0x00000003	// LSB 2비트 확인
+	teq r2, #0x3			// LSB가 '11'이라면 r3, r7, r11, r15 라는 뜻
+	moveq r2, #13			// CR
+	streq r2, [r0]
+	moveq r2, #10			// LF
+	streq r2, [r0]
+	/***********/
+
+	add r1, r1, #1	// 레지스터 번호 증가
+	cmp r1, #16		// 레지스터 번호 체크
+	blt 0b			// 16보다 작으면 되돌아가기
+
+
+	/* r0 - r15 값 출력 완료 */
+
+16:
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r2, [r8]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	16b			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+
+	/////////////
+	/* CPSR 출력 */
+	/////////////
+
+	mov r1, #99		// c
+	mov r2, #112	// p
+	mov r3, #115	// s
+	mov r4, #114	// r
+	mov r5, #61		// =
+	strb r1, [r0]
+	strb r2, [r0]
+	strb r3, [r0]
+	strb r4, [r0]
+	strb r5, [r0]
+
+
+	/* 		NZCV 출력		 */
+	tst r7, #0x80000000		// N flag check
+	moveq r1, #110			// n
+	movne r1, #78			// N
+	strb r1, [r0]
+	tst r7, #0x40000000		// Z flag check
+	moveq r1, #122			// z
+	movne r1, #90			// Z
+	strb r1, [r0]
+	tst r7, #0x20000000		// C flag check
+	moveq r1, #99			// c
+	movne r1, #67			// C
+	strb r1, [r0]
+	tst r7, #0x10000000		// V flag check
+	moveq r1, #118			// v
+	movne r1, #86			// V
+	strb r1, [r0]
+	/***************************/
+
+	// 쉼표 출력
+	mov r2, #44
+	strb r2, [r0]
+	mov r2, #32
+	strb r2, [r0]
+
+	/*		interrupt mode		*/
+	tst r7, #0x00000080		// I bit check
+	moveq r1, #105			// i
+	movne r1, #73			// I
+	strb r1, [r0]
+	tst r7, #0x00000040		// F bit check
+	moveq r1, #102			// f
+	movne r1, #70			// F
+	strb r1, [r0]
+	/****************************/
+
+	// 쉼표 출력
+	mov r2, #44
+	strb r2, [r0]
+	mov r2, #32
+	strb r2, [r0]
+
+	/*			thumb			*/
+	tst r7, #0x00000020		// T bit check
+
+	moveq r2, #65			// A
+	streqb r2, [r0]
+	moveq r2, #82			// R
+	streqb r2, [r0]
+	moveq r2, #77			// M
+	streqb r2, [r0]
+
+	movne r2, #84			// T
+	strneb r2, [r0]
+	movne r2, #72			// H
+	strneb r2, [r0]
+	movne r2, #85			// U
+	strneb r2, [r0]
+	movne r2, #77			// M
+	strneb r2, [r0]
+	movne r2, #66			// B
+	strneb r2, [r0]
+	/****************************/
+
+	// 쉼표 출력
+	mov r2, #44
+	strb r2, [r0]
+	mov r2, #32
+	strb r2, [r0]
+
+	// "current mode=" 출력
+	mov r2, #99		// c
+	strb r2, [r0]
+	mov r2, #117	// u
+	strb r2, [r0]
+	mov r2, #114	// r
+	strb r2, [r0]
+	mov r2, #114	// r
+	strb r2, [r0]
+	mov r2, #101	// e
+	strb r2, [r0]
+	mov r2, #110	// n
+	strb r2, [r0]
+	mov r2, #116	// t
+	strb r2, [r0]
+	mov r2, #32		// space
+	strb r2, [r0]
+	mov r2, #109	// m
+	strb r2, [r0]
+	mov r2, #111	// o
+	strb r2, [r0]
+	mov r2, #100	// d
+	strb r2, [r0]
+	mov r2, #101	// e
+	strb r2, [r0]
+	mov r2, #61		// =
+	strb r2, [r0]
+
+	/*			Mode			*/
+	and r2, r7, #0x0000000f	// LSB 4비트 가져오기
+	// usr
+	teq r2, #0b0000
+	moveq r3, #117	// u
+	moveq r4, #115	// s
+	moveq r5, #114	// r
+
+	// fiq
+	teq r2, #0b0001
+	moveq r3, #102	// f
+	moveq r4, #105	// i
+	moveq r5, #113	// q
+
+	// irq
+	teq r2, #0b0010
+	moveq r3, #105	// i
+	moveq r4, #114	// r
+	moveq r5, #113	// q
+
+	// svc
+	teq r2, #0b0011
+	moveq r3, #115	// s
+	moveq r4, #118	// v
+	moveq r5, #99	// c
+
+	// mon
+	teq r2, #0b0110
+	moveq r3, #109	// m
+	moveq r4, #111	// o
+	moveq r5, #110	// n
+
+	// abt
+	teq r2, #0b0111
+	moveq r3, #97	// a
+	moveq r4, #98	// b
+	moveq r5, #116	// t
+
+	// hyp
+	teq r2, #0b1010
+	moveq r3, #104	// h
+	moveq r4, #121	// y
+	moveq r5, #112	// p
+
+	// und
+	teq r2, #0b1011
+	moveq r3, #117	// u
+	moveq r4, #110	// n
+	moveq r5, #100	// d
+
+	// sys
+	teq r2, #0b1111
+	moveq r3, #115	// s
+	moveq r4, #121	// y
+	moveq r5, #115	// s
+
+	// print
+	strb r3, [r0]
+	strb r4, [r0]
+	strb r5, [r0]
+
+
+
+	/****************************/
+
+	/* 		  CPSR hex로 출력		  */
+	mov r2, #40		// '('
+	strb r2, [r0]
+	mov r2, #61		// '='
+	strb r2, [r0]
+
+	mov r3, r7
+	mov r5, #8				// 총 8번 반복
+1:
+	and r4, r3, #0xf0000000	// 처음 4비트 가져오기
+	lsr r4, #28				// lsb로 보내기
+	cmp r4, #10
+	addlt r4, r4, #48		// 0-9
+	addge r4, r4, #87		// a-f
+	strb r4, [r0]			// 16진수 char 출력
+	lsl r3, #4				// 다음 4비트 출력 준비
+
+	cmp r5, #5				// 가운데 '_' 출력
+	moveq r2, #95			// '_'
+	streqb r2, [r0]
+	subs r5, r5, #1			// 반복 횟수 카운트
+	bne 1b					// 아직 안 끝났으면 되돌아가기
+
+	mov r2, #41		// ')'
+	strb r2, [r0]
+	/******************************/
+
+	mov r2, #13
+	strb r2, [r0]
+	strb r2, [r0]
+	mov r2, #10
+	strb r2, [r0]
+
+	// --------- print line ---------------//
+	mov r9, #70
+	mov r3, #45			// '-'
+16:
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r2, [r8]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	16b			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+
+	strb r3, [r0]
+	subs r9, #1
+	bne 16b
+
+	mov r2, #13
+	strb r2, [r0]
+	mov r2, #10
+	strb r2, [r0]
+
+	/*         Restore reg values		*/
+
+	msr cpsr, r7		// CPSR 되돌리기
+	ldmia sp, {r0-r14}	// 레지스터 값 되돌리기
+
+	//////////////////////////////////////
+	// END
+	//////////////////////////////////////
+
+
+
+.endm
+
+

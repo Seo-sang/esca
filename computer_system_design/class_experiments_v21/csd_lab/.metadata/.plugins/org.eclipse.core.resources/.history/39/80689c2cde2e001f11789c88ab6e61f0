@@ -1,0 +1,318 @@
+#include "uart_init.s"
+#include "uart_regs.h"
+
+.macro DEBUG
+	str r15, [sp, #64]
+    str r14, [sp, #60]
+    bl 1f
+
+1:
+    // reg->stack
+    stmfa sp!, {r0 - r12}
+    sub r0, r13, #52
+    ldr r1, [sp, #8]
+    ldr r2, [sp, #12]
+    sub r2, r2, #8
+    mrs r3, cpsr
+    stmfa sp!, {r0 - r3}
+
+    ldr r0, =uart_TX_RX_FIFO0
+    ldr r1, =uart_Channel_sts_reg0
+
+    // reg -> hex
+    mvn r3, #63
+    ldr r10, =7f
+
+2:
+    bl 5f
+    ldr r4, [sp, r3]
+    mov r5, #28
+    mov r6, #0xF0000000
+    mov r7, #0x5F
+
+3:
+    and r8, r4, r6
+    lsr r8, r8, r5
+    // 0-9: +'0', A-F: +'A'
+    cmp r8, #10
+    addlt r9, r8, #48
+    addge r9, r8, #55
+
+	// 0000_0000²Ã Ãâ·Â
+    bl 4f
+    strb r9, [r0]
+
+    bl 4f
+    cmp r5, #16
+    streqb r7, [r0]
+
+    lsr r6, r6, #4
+    subs r5, r5, #4
+    bge 3b
+
+    // Seek next register
+    add r3, r3, #4
+    cmp r3, #4
+    bne 2b
+
+    // CPSR
+    ldr r10, =21f
+    bl 5f
+
+    // Print NZCV bits
+    // N
+    and r8, r4, #0x80000000
+    cmp r8, #0x80000000
+    moveq r9, #0x4e
+    movne r9, #0x6e
+    bl 4f
+    strb r9, [r0]
+
+	// Z
+    and r8, r4, #0x40000000
+    cmp r8, #0x40000000
+    moveq r9, #0x5a
+    movne r9, #0x7a
+    bl 4f
+    strb r9, [r0]
+
+	// C
+    and r8, r4, #0x20000000
+    cmp r8, #0x20000000
+    moveq r9, #0x43
+    movne r9, #0x63
+    bl 4f
+    strb r9, [r0]
+
+	// V
+    and r8, r4, #0x10000000
+    cmp r8, #0x10000000
+    moveq r9, #0x56
+    movne r9, #0x76
+    bl 4f
+    strb r9, [r0]
+
+	// ;
+    ldr r10, =21f
+    bl 5f
+
+    // Print interrupt bits
+    bl 4f
+    and r8, r4, #0x100
+    cmp r8, #0x100
+    moveq r9, #0x41
+    streqb r9, [r0]
+
+    bl 4f
+    and r8, r4, #0x80
+    cmp r8, #0x80
+    moveq r9, #0x49
+    streqb r9, [r0]
+
+    bl 4f
+    and r8, r4, #0x40
+    cmp r8, #0x40
+    moveq r9, #0x46
+    streqb r9, [r0]
+
+    // Print ISA
+    ldr r10, =21f
+    bl 5f
+
+    and r8, r4, #0b100000
+    cmp r8, #0b100000
+    moveq r5, #0b01
+    movne r5, #0b00
+    lsr r6, r4, #24
+    and r8, r6, #0b1
+    cmp r8, #0b1
+    addeq r5, #0b10
+    addne r5, #0b00
+
+    cmp r5, #0b00
+    ldreq r10, =8f
+    cmp r5, #0b01
+    ldreq r10, =9f
+    cmp r5, #0b10
+    ldreq r10, =10f
+    cmp r5, #0b11
+    ldreq r10, =11f
+    bl 5f
+
+    // Print current Mode
+    ldr r10, =21f
+    bl 5f
+
+    ldr r10, =22f
+   	bl 5f
+
+    and r8, r4, #0b11111
+    cmp r8, #0b10000
+    ldreq r10, =12f
+    cmp r8, #0b10001
+    ldreq r10, =13f
+    cmp r8, #0b10010
+    ldreq r10, =14f
+    cmp r8, #0b10011
+    ldreq r10, =15f
+    cmp r8, #0b10110
+    ldreq r10, =16f
+    cmp r8, #0b10111
+    ldreq r10, =17f
+    cmp r8, #0b11010
+    ldreq r10, =18f
+    cmp r8, #0b11011
+    ldreq r10, =19f
+    cmp r8, #0b11111
+    ldreq r10, =20f
+    bl 5f
+
+    ldr r10, =6f
+    bl 5f
+
+    //stack->reg
+    ldmfa sp!, {r0, r1, r2, r3}
+    add r2, r2, #4
+    str r2, [sp, #12]
+    msr cpsr, r3
+
+    ldmfa sp!, {r0 - r12}
+    ldr r14, [sp, #60]
+    //ldr r15, [sp, #64]
+
+4:
+    ldr r11, [r1]
+    and r11, r11, #0b10000
+    cmp r11, #0b10000
+    beq 4b
+
+    mov pc, lr
+
+5:
+    ldr r11, [r1]
+    and r11, r11, #0b10000
+    cmp r11, #0b10000
+    beq 5b
+
+    ldrb r12, [r10], #1
+    strb r12, [r0]
+    cmp r12, #0x00
+    bne 5b
+
+    mov pc, lr
+
+.data
+
+6:
+	.byte 0x0D
+	.byte 0x0A
+    .ascii "------------------------------------------------------------------------"
+    .byte 0x00
+
+7:
+	.byte 0x0D
+	.byte 0x0A
+    .ascii "  r0 = 0x"
+    .byte 0x00
+    .ascii "  r1 = 0x"
+    .byte 0x00
+    .ascii "  r2 = 0x"
+    .byte 0x00
+    .ascii "  r3 = 0x"
+    .byte 0x00
+    .byte 0x0D
+	.byte 0x0A
+    .ascii "  r4 = 0x"
+    .byte 0x00
+    .ascii "  r5 = 0x"
+    .byte 0x00
+    .ascii "  r6 = 0x"
+    .byte 0x00
+    .ascii "  r7 = 0x"
+    .byte 0x00
+    .byte 0x0D
+	.byte 0x0A
+    .ascii "  r8 = 0x"
+    .byte 0x00
+    .ascii "  r9 = 0x"
+    .byte 0x00
+    .ascii " r10 = 0x"
+    .byte 0x00
+    .ascii " r11 = 0x"
+    .byte 0x00
+	.byte 0x0D
+	.byte 0x0A
+    .ascii " r12 = 0x"
+    .byte 0x00
+    .ascii " r13 = 0x"
+    .byte 0x00
+    .ascii " r14 = 0x"
+    .byte 0x00
+    .ascii " r15 = 0x"
+    .byte 0x00
+    .byte 0x0D
+	.byte 0x0A
+    .ascii "cpsr = 0x"
+    .byte 0x00
+
+8:
+    .ascii "ARM"
+    .byte 0x00
+
+9:
+    .ascii "Thumb"
+    .byte 0x00
+
+10:
+    .ascii "Jazelle"
+    .byte 0x00
+
+11:
+    .ascii "ThumbEE"
+    .byte 0x00
+
+12:
+    .ascii "USR"
+    .byte 0x00
+
+13:
+    .ascii "FIQ"
+    .byte 0x00
+
+14:
+    .ascii "IRQ"
+    .byte 0x00
+
+15:
+    .ascii "SVC"
+    .byte 0x00
+
+16:
+    .ascii "MON"
+    .byte 0x00
+
+17:
+    .ascii "ABT"
+    .byte 0x00
+
+18:
+    .ascii "HYP"
+    .byte 0x00
+
+19:
+    .ascii "UND"
+    .byte 0x00
+
+20:
+    .ascii "SYS"
+    .byte 0x00
+
+21:
+    .ascii "; "
+    .byte 0x00
+
+22:
+	.ascii "current mode = "
+	.byte 0x00
+
+.endm

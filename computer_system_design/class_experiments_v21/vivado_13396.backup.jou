@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Mon Apr 22 15:33:42 2024
+# Process ID: 13396
+# Current directory: C:/sanghyeon/computer_system_design/class_experiments_v21
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent17856 C:\sanghyeon\computer_system_design\class_experiments_v21\class_experiments_v21.xpr
+# Log file: C:/sanghyeon/computer_system_design/class_experiments_v21/vivado.log
+# Journal file: C:/sanghyeon/computer_system_design/class_experiments_v21\vivado.jou
+#-----------------------------------------------------------
+start_guioopen_project C:/sanghyeon/computer_system_design/class_experiments_v21/class_experiments_v21.xpruupdate_compile_order -fileset sources_1

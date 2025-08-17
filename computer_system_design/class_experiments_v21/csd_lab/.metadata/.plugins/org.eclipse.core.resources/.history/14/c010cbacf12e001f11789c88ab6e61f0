@@ -1,0 +1,67 @@
+// ------------------------------------------
+//  Author: Prof. Taeweon Suh
+//          Computer Science & Engineering
+//          College of Informatics, Korea Univ.
+//  Date:   June 01, 2022
+//
+//  It is based on Boot code in Xilinx SDK
+// ------------------------------------------
+
+.globl  csd_MMUTable
+.globl	csd_MMUTable2
+.section .csd_mmu_tbl,"a"
+
+.align 14
+csd_MMUTable:
+.set SECT, 0
+.word SECT + 0x15de6
+.set SECT, SECT + 0x100000
+.word SECT + 0x15de6
+.set SECT, SECT + 0x100000
+.word csd_Small_Page_Table + 0x1e1
+
+.rept (0x200 - 3)
+.word SECT + 0x15de6
+.endr
+
+.align 14
+csd_MMUTable2:
+.set SECT, 0
+.word SECT + 0x15de6
+.set SECT, SECT + 0x100000
+.word SECT + 0x15de6
+.set SECT, SECT + 0x100000
+.word csd_Small_Page_Table2 + 0x1e1
+
+.rept (0x200 - 3)
+.word SECT + 0x15de6
+.endr
+
+
+.section .csd_mmu_tbl_lv2, "a"
+
+.align 10
+csd_Small_Page_Table:
+.set PAGE, 0x400000
+.word	PAGE + 0x576		// 0b010101110110 : nG 0, S 1, AP 011, TEX 101, C 0, B 1
+.set	PAGE, PAGE + 0x1000
+.word	PAGE + 0x576		// 0b010101110110 : nG 0, S 1, AP 011, TEX 101, C 0, B 1
+.set	PAGE, PAGE + 0x1000
+.word	PAGE + 0x576		// 0b010101110110 : nG 0, S 1, AP 011, TEX 101, C 0, B 1
+
+.rept (0x100 - 3)
+.word SECT + 0x576
+.endr
+
+.align 10
+csd_Small_Page_Table2:
+.set PAGE, 0x400000
+.word	PAGE + 0x576		// 0b010101110110 : nG 0, S 1, AP 011, TEX 101, C 0, B 1
+.set	PAGE, PAGE + 0x2000
+.word	PAGE + 0x576		// 0b010101110110 : nG 0, S 1, AP 011, TEX 101, C 0, B 1
+.set	PAGE, PAGE - 0x2000
+.word	PAGE + 0x576		// 0b010101110110 : nG 0, S 1, AP 011, TEX 101, C 0, B 1
+
+.rept (0x100 - 3)
+.word SECT + 0x576
+.endr

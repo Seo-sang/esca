@@ -1,0 +1,493 @@
+#include "uart_regs.h"
+#include "uart_init.s"
+
+
+/*
+	TODO
+		- Analyze CPSR fields, print description accordingly
+		- Make this to a macro
+		- Test with modified sorting code
+*/
+debug_print:
+
+	sub sp, sp, #4
+	str lr, [sp]
+
+	UART_init  // UART initializtion
+
+	ldr r0, =uart_TX_RX_FIFO0
+	ldr r1, =uart_Channel_sts_reg0
+
+	bl split_line
+
+	mov r4, #0
+	print_reg:
+		mov r2, #0x72  // Print 'r'
+		bl print_char
+		subs r5, r4, #10
+
+		// print leading 1 for 10^1 if reg_num >= 10
+		movge r2, #0x31
+		blge print_char
+
+		// print the digit for 10^0
+		add r2, r5, #0x30
+		addlt r2, r2, #10
+		bl print_char
+
+		// print the "\t= " before actual value
+		mov r2, #0x9
+		bl print_char
+		mov r2, #0x3D
+		bl print_char
+		mov r2, #0x20
+		bl print_char
+
+		// Put the value of r{r4} in r8
+		mov r7, r4, LSL #2
+		add r7, r7, #8
+		ldr r8, [sp, r7]
+
+		bl print_reg_val
+
+		// formatting before printing out next register's value
+		mov r2, #0x2C
+		bl print_char
+		mov r2, #0x9
+		bl print_char
+
+		// if we printed out 4 registers, change line
+		and r5, r4, #3
+		cmp r5, #3
+		// print "enter"
+		moveq r2, #0xD
+		bleq print_char
+		moveq r2, #0xA
+		bleq print_char
+
+		add r4, r4, #1
+		cmp r4, #16
+		bne print_reg
+
+	// Print "cpsr = "
+	mov r2, #0x63
+	bl print_char
+	mov r2, #0x70
+	bl print_char
+	mov r2, #0x73
+	bl print_char
+	mov r2, #0x72
+	bl print_char
+	mov r2, #0x20
+	bl print_char
+	mov r2, #0x3D
+	bl print_char
+	mov r2, #0x20
+	bl print_char
+
+	// Print CPSR info
+	ldr r8, [sp, #4]
+	bl print_CPSR_analysis
+
+	// Go to newline
+	mov r2, #0xD
+	bl print_char
+	mov r2, #0xA
+	bl print_char
+
+	bl split_line
+
+	ldr lr, [sp], #4
+
+	mov pc, lr
+
+// Prints the character that corresponds to the value in r2
+// in ASCII code
+print_char:
+	ldr r3, [r1]
+	and	r3, r3, #0x8
+	cmp	r3, #0x8
+	bne	print_char
+
+	strb r2, [r0]
+	mov pc, lr
+
+// prints the value of r8 in hexadecimal form
+print_reg_val:
+	// Save the previous link register
+	sub sp, sp, #4
+	str lr, [sp]
+
+	// Print "0x"
+	mov r2, #0x30
+	bl print_char
+	mov r2, #0x78
+	bl print_char
+
+	// Print the value of register in hexadecimal form
+	mov r5, #28
+	detect_and_print:
+		// Extract leftmost unprinted 4 bits, place it in rightmost position
+		mov r6, #0xF
+		mov r6, r6, LSL r5
+		and r9, r6, r8
+		mov r9, r9, LSR r5
+
+		// Test if extracted value is less than 10
+		subs r9, #10
+
+		// Set the ASCII code for extracted value accordingly
+		addge r2, r9, #0x61
+		addlt r2, r9, #0x3A  // Add 0x30(for ASCII) + 0xA(for restoring value)
+		bl print_char
+
+		// print '_' if we printed 4 digits
+		cmp r5, #16
+		moveq r2, #0x5F  // ASCII for '_'
+		bleq print_char
+
+		subs r5, r5, #4
+		bge detect_and_print
+
+	ldr lr, [sp], #4
+	mov pc, lr
+
+split_line:
+	sub sp, sp, #4
+	str lr, [sp]
+
+	mov r2, #0x2D  // ASCII code for '-'
+	mov r4, #100 // Length of seperating line in debugger output
+
+	line_print_loop:
+		// Check if UART Tx buffer is empty
+		ldr r3, [r1]
+		and	r3, r3, #0x8
+		cmp	r3, #0x8
+		bne	line_print_loop
+
+		// print '-'
+		strb r2, [r0]
+
+		subs r4, r4, #1
+		bne line_print_loop
+
+	// Go to newline
+	mov r2, #0xD
+	bl print_char
+	mov r2, #0xA
+	bl print_char
+
+	ldr lr, [sp], #4
+	mov pc, lr
+
+print_CPSR_analysis:
+	sub sp, sp, #4
+	str lr, [sp]
+
+	mov r5, #0xF
+	mov r5, r5, LSL #28
+	and r6, r5, r8
+	mov r9, #1
+	mov r9, r9, LSL #31
+
+	// Print NZCV flag
+	// N flag
+	tst r9, r8
+	moveq r2, #0x6E
+	movne r2, #0x4E
+	bl print_char
+	mov r9, r9, LSR #1
+	// Z flag
+	tst r9, r8
+	moveq r2, #0x7A
+	movne r2, #0x5A
+	bl print_char
+	mov r9, r9, LSR #1
+	// C flag
+	tst r9, r8
+	moveq r2, #0x63
+	movne r2, #0x43
+	bl print_char
+	mov r9, r9, LSR #1
+	// V flag
+	tst r9, r8
+	moveq r2, #0x76
+	movne r2, #0x56
+	bl print_char
+
+	// Print seperator
+	mov r2, #0x2C
+	bl print_char
+	mov r2, #0x20
+	bl print_char
+
+	// Print AIF bits
+	// A
+	tst r8, #0x100
+	movne r2, #0x41
+	blne print_char
+	// I
+	tst r8, #0x80
+	movne r2, #0x49
+	blne print_char
+	// F
+	tst r8, #0x40
+	movne r2, #0x46
+	blne print_char
+
+	// Print seperator
+	mov r2, #0x2C
+	bl print_char
+	mov r2, #0x20
+	bl print_char
+
+	// Print instruction mode
+	tst r8, #0x1000000
+	bne J_1
+	tst r8, #0x20
+	bne Thumb_mode
+	// ARM
+	mov r2, #0x41
+	bl print_char
+	mov r2, #0x52
+	bl print_char
+	mov r2, #0x4D
+	bl print_char
+	b Inst_mode_finish
+
+	Thumb_mode:
+	// Thumb
+	mov r2, #0x54
+	bl print_char
+	mov r2, #0x68
+	bl print_char
+	mov r2, #0x75
+	bl print_char
+	mov r2, #0x6D
+	bl print_char
+	mov r2, #0x62
+	bl print_char
+	b Inst_mode_finish
+
+	J_1:
+	tst r8, #0x20
+	bne Thumbee_mode
+	// Jazelle
+	mov r2, #0x4A
+	bl print_char
+	mov r2, #0x61
+	bl print_char
+	mov r2, #0x7A
+	bl print_char
+	mov r2, #0x65
+	bl print_char
+	mov r2, #0x6C
+	bl print_char
+	bl print_char
+	mov r2, #0x65
+	bl print_char
+	b Inst_mode_finish
+
+	Thumbee_mode:
+	mov r2, #0x54
+	bl print_char
+	mov r2, #0x68
+	bl print_char
+	mov r2, #0x75
+	bl print_char
+	mov r2, #0x6D
+	bl print_char
+	mov r2, #0x62
+	bl print_char
+	mov r2, #0x45
+	bl print_char
+	bl print_char
+
+	Inst_mode_finish:
+	// print " mode, "
+	mov r2, #0x20
+	bl print_char
+	mov r2, #0x6D
+	bl print_char
+	mov r2, #0x6F
+	bl print_char
+	mov r2, #0x64
+	bl print_char
+	mov r2, #0x65
+	bl print_char
+	mov r2, #0x2C
+	bl print_char
+	mov r2, #0x20
+	bl print_char
+
+
+	// print current user mode
+
+	// print "current mode = "
+	mov r2, #0x63
+	bl print_char
+	mov r2, #0x75
+	bl print_char
+	mov r2, #0x72
+	bl print_char
+	bl print_char
+	mov r2, #0x65
+	bl print_char
+	mov r2, #0x6E
+	bl print_char
+	mov r2, #0x74
+	bl print_char
+	mov r2, #0x20
+	bl print_char
+	mov r2, #0x3D
+	bl print_char
+	mov r2, #0x20
+	bl print_char
+
+	// Extract mode bit from CPSR value
+	and r9, r8, #0xF
+
+	// USR
+	cmp r9, #0
+	moveq r2, #0x55
+	bleq print_char
+	moveq r2, #0x53
+	bleq print_char
+	moveq r2, #0x52
+	bleq print_char
+	bleq Mode_finish
+
+	// FIQ
+	cmp r9, #1
+	moveq r2, #0x46
+	bleq print_char
+	moveq r2, #0x49
+	bleq print_char
+	moveq r2, #0x51
+	bleq print_char
+	bleq Mode_finish
+
+	// IRQ
+	cmp r9, #2
+	moveq r2, #0x49
+	bleq print_char
+	moveq r2, #0x52
+	bleq print_char
+	moveq r2, #0x51
+	bleq print_char
+	bleq Mode_finish
+
+	// SVC
+	cmp r9, #3
+	moveq r2, #0x53
+	bleq print_char
+	moveq r2, #0x56
+	bleq print_char
+	moveq r2, #0x43
+	bleq print_char
+	bleq Mode_finish
+
+	// MON
+	cmp r9, #6
+	moveq r2, #0x4D
+	bleq print_char
+	moveq r2, #0x4F
+	bleq print_char
+	moveq r2, #0x4E
+	bleq print_char
+	bleq Mode_finish
+
+	// ABT
+	cmp r9, #7
+	moveq r2, #0x41
+	bleq print_char
+	moveq r2, #0x42
+	bleq print_char
+	moveq r2, #0x54
+	bleq print_char
+	bleq Mode_finish
+
+	// HYP
+	cmp r9, #10
+	moveq r2, #0x48
+	bleq print_char
+	moveq r2, #0x59
+	bleq print_char
+	moveq r2, #0x50
+	bleq print_char
+	bleq Mode_finish
+
+	// UND
+	cmp r9, #13
+	moveq r2, #0x55
+	bleq print_char
+	moveq r2, #0x4E
+	bleq print_char
+	moveq r2, #0x44
+	bleq print_char
+	bleq Mode_finish
+
+	// SYS
+	cmp r9, #15
+	moveq r2, #0x53
+	bleq print_char
+	moveq r2, #0x59
+	bleq print_char
+	moveq r2, #0x53
+	bleq print_char
+
+	Mode_finish:
+	mov r2, #0x20
+	bl print_char
+	mov r2, #0x28
+	bl print_char
+
+	bl print_reg_val
+
+	mov r2, #0x29
+	bl print_char
+
+	ldr lr, [sp], #4
+	mov pc, lr
+
+.macro Debug
+
+// prepare stack pointer
+	sub r13, r13, #4
+
+	// Save '(PC of the intended position) + 4 + 8'
+	// + 8 because of how ARM is designed
+	str r15, [r13], #-4
+	str r14, [r13], #-4
+
+	// Note that '(SP at the start of the macro) - 12' is stored
+	str r13, [r13]
+	stmfd r13!, {r0-r12}
+
+	// Value correction for r13
+	ldr r0, [r13, #52]
+	add r0, r0, #12
+	str r0, [r13, #52]
+
+	// Value correction for r15
+	ldr r0, [r13, #60]
+	sub r0, r0, #12
+	str r0, [r13, #60]
+
+	// save CPSR
+	sub sp, sp, #4
+	mrs r0, CPSR
+	str r0, [r13]
+
+	bl debug_print
+
+	// restore registers
+	ldr r0, [sp], #4
+	msr CPSR_all, r0
+	ldmfd r13!, {r0-r12}
+	ldr r14, [sp, #4]
+	ldr r13, [sp]
+
+.endm
+

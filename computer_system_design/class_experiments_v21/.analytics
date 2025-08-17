@@ -1,0 +1,935 @@
+timestamp=[2023-03-30 16:12:12], mode=WORKBENCH_START, duration=0:00:09.186, duration_ms=9186, data={}
+timestamp=[2023-03-30 16:12:13], mode=WORKBENCH_UI_INIT, duration=0:00:00.760, duration_ms=760, data={editors_count=0, platform_editors_count=0, projects_count=0, platform_projects_count=0, active_platform_editor=false, projects=}
+timestamp=[2023-03-30 16:12:14], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.079, duration_ms=79, data={}
+timestamp=[2023-03-30 16:15:21], mode=WORKBENCH_START, duration=0:00:07.077, duration_ms=7077, data={}
+timestamp=[2023-03-30 16:15:22], mode=WORKBENCH_UI_INIT, duration=0:00:00.819, duration_ms=819, data={editors_count=0, platform_editors_count=0, projects_count=1, platform_projects_count=0, active_platform_editor=false, projects=RemoteSystemsTempFiles}
+timestamp=[2023-03-30 16:15:23], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.061, duration_ms=61, data={}
+timestamp=[2023-03-30 16:16:56], mode=PLATFORM_CREATION, duration=0:00:19.394, duration_ms=19394, data={platform_source=dsa, os=standalone, processor=ps7_cortexa9, platform=null}
+timestamp=[2023-03-30 16:17:32], mode=PLATFORM_GENERATION, duration=0:00:23.356, duration_ms=23356, data={name=csd_platform}
+timestamp=[2023-03-30 16:18:45], mode=APP_CREATION, duration=0:00:08.099, duration_ms=8099, data={name=csd_lab, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-03-30 16:22:19], mode=PLATFORM_GENERATION, duration=0:00:06.328, duration_ms=6328, data={name=csd_platform}
+timestamp=[2023-03-30 16:22:38], mode=PLATFORM_GENERATION, duration=0:00:19.221, duration_ms=19221, data={name=csd_platform}
+timestamp=[2023-03-30 16:22:40], mode=BUILD, duration=0:00:01.646, duration_ms=1646, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 16:22:49], mode=BUILD, duration=0:00:08.682, duration_ms=8682, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 16:51:34], mode=PLATFORM_GENERATION, duration=0:00:09.584, duration_ms=9584, data={name=csd_platform}
+timestamp=[2023-03-30 16:51:34], mode=BUILD, duration=0:00:00.213, duration_ms=213, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 16:51:34], mode=BUILD, duration=0:00:00.197, duration_ms=197, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 16:51:55], mode=PLATFORM_GENERATION, duration=0:00:20.702, duration_ms=20702, data={name=csd_platform}
+timestamp=[2023-03-30 16:51:56], mode=BUILD, duration=0:00:00.502, duration_ms=502, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 16:52:45], mode=PLATFORM_GENERATION, duration=0:00:06.067, duration_ms=6067, data={name=csd_platform}
+timestamp=[2023-03-30 16:52:45], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 16:52:45], mode=BUILD, duration=0:00:00.220, duration_ms=220, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 16:53:04], mode=PLATFORM_GENERATION, duration=0:00:18.962, duration_ms=18962, data={name=csd_platform}
+timestamp=[2023-03-30 16:53:05], mode=BUILD, duration=0:00:00.569, duration_ms=569, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 16:54:07], mode=PLATFORM_GENERATION, duration=0:00:05.877, duration_ms=5877, data={name=csd_platform}
+timestamp=[2023-03-30 16:54:07], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 16:54:08], mode=BUILD, duration=0:00:00.187, duration_ms=187, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 16:54:29], mode=PLATFORM_GENERATION, duration=0:00:18.652, duration_ms=18652, data={name=csd_platform}
+timestamp=[2023-03-30 16:54:31], mode=BUILD, duration=0:00:01.602, duration_ms=1602, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 16:54:40], mode=BUILD, duration=0:00:08.259, duration_ms=8259, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:02:15], mode=PLATFORM_GENERATION, duration=0:00:06.157, duration_ms=6157, data={name=csd_platform}
+timestamp=[2023-03-30 17:02:15], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:02:15], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:02:38], mode=PLATFORM_GENERATION, duration=0:00:19.258, duration_ms=19258, data={name=csd_platform}
+timestamp=[2023-03-30 17:02:39], mode=BUILD, duration=0:00:01.314, duration_ms=1314, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:02:48], mode=BUILD, duration=0:00:08.090, duration_ms=8090, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:10:33], mode=PLATFORM_GENERATION, duration=0:00:06.001, duration_ms=6001, data={name=csd_platform}
+timestamp=[2023-03-30 17:10:34], mode=BUILD, duration=0:00:00.219, duration_ms=219, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:10:34], mode=BUILD, duration=0:00:00.225, duration_ms=225, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:10:53], mode=PLATFORM_GENERATION, duration=0:00:19.089, duration_ms=19089, data={name=csd_platform}
+timestamp=[2023-03-30 17:10:55], mode=BUILD, duration=0:00:01.329, duration_ms=1329, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:11:03], mode=BUILD, duration=0:00:07.764, duration_ms=7764, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:17:01], mode=PLATFORM_GENERATION, duration=0:00:05.988, duration_ms=5988, data={name=csd_platform}
+timestamp=[2023-03-30 17:17:02], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:17:02], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:17:24], mode=PLATFORM_GENERATION, duration=0:00:18.943, duration_ms=18943, data={name=csd_platform}
+timestamp=[2023-03-30 17:17:26], mode=BUILD, duration=0:00:01.451, duration_ms=1451, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:17:34], mode=BUILD, duration=0:00:07.815, duration_ms=7815, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:23:59], mode=PLATFORM_GENERATION, duration=0:00:05.972, duration_ms=5972, data={name=csd_platform}
+timestamp=[2023-03-30 17:23:59], mode=BUILD, duration=0:00:00.210, duration_ms=210, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:24:00], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:24:26], mode=PLATFORM_GENERATION, duration=0:00:18.896, duration_ms=18896, data={name=csd_platform}
+timestamp=[2023-03-30 17:24:27], mode=BUILD, duration=0:00:01.423, duration_ms=1423, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:24:35], mode=BUILD, duration=0:00:07.893, duration_ms=7893, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:29:38], mode=PLATFORM_GENERATION, duration=0:00:05.865, duration_ms=5865, data={name=csd_platform}
+timestamp=[2023-03-30 17:29:39], mode=BUILD, duration=0:00:00.208, duration_ms=208, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:29:39], mode=BUILD, duration=0:00:00.199, duration_ms=199, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:30:12], mode=PLATFORM_GENERATION, duration=0:00:18.971, duration_ms=18971, data={name=csd_platform}
+timestamp=[2023-03-30 17:30:13], mode=BUILD, duration=0:00:01.456, duration_ms=1456, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:30:22], mode=BUILD, duration=0:00:07.927, duration_ms=7927, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:34:50], mode=PLATFORM_GENERATION, duration=0:00:05.998, duration_ms=5998, data={name=csd_platform}
+timestamp=[2023-03-30 17:34:50], mode=BUILD, duration=0:00:00.203, duration_ms=203, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:34:50], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:35:20], mode=PLATFORM_GENERATION, duration=0:00:19.052, duration_ms=19052, data={name=csd_platform}
+timestamp=[2023-03-30 17:35:22], mode=BUILD, duration=0:00:01.385, duration_ms=1385, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:35:30], mode=BUILD, duration=0:00:07.821, duration_ms=7821, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:39:28], mode=PLATFORM_GENERATION, duration=0:00:05.988, duration_ms=5988, data={name=csd_platform}
+timestamp=[2023-03-30 17:39:29], mode=BUILD, duration=0:00:00.208, duration_ms=208, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:39:29], mode=BUILD, duration=0:00:00.187, duration_ms=187, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:39:51], mode=PLATFORM_GENERATION, duration=0:00:18.921, duration_ms=18921, data={name=csd_platform}
+timestamp=[2023-03-30 17:39:53], mode=BUILD, duration=0:00:01.404, duration_ms=1404, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:40:01], mode=BUILD, duration=0:00:07.786, duration_ms=7786, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:46:28], mode=PLATFORM_GENERATION, duration=0:00:05.954, duration_ms=5954, data={name=csd_platform}
+timestamp=[2023-03-30 17:46:29], mode=BUILD, duration=0:00:00.208, duration_ms=208, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:46:29], mode=BUILD, duration=0:00:00.278, duration_ms=278, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:46:49], mode=PLATFORM_GENERATION, duration=0:00:20.107, duration_ms=20107, data={name=csd_platform}
+timestamp=[2023-03-30 17:46:51], mode=BUILD, duration=0:00:01.609, duration_ms=1609, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:46:59], mode=BUILD, duration=0:00:07.642, duration_ms=7642, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:48:06], mode=PLATFORM_GENERATION, duration=0:00:05.928, duration_ms=5928, data={name=csd_platform}
+timestamp=[2023-03-30 17:48:06], mode=BUILD, duration=0:00:00.210, duration_ms=210, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:48:06], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:49:09], mode=PLATFORM_GENERATION, duration=0:00:19.034, duration_ms=19034, data={name=csd_platform}
+timestamp=[2023-03-30 17:49:10], mode=BUILD, duration=0:00:01.396, duration_ms=1396, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:49:19], mode=BUILD, duration=0:00:08.022, duration_ms=8022, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:54:38], mode=PLATFORM_GENERATION, duration=0:00:05.969, duration_ms=5969, data={name=csd_platform}
+timestamp=[2023-03-30 17:54:39], mode=BUILD, duration=0:00:00.208, duration_ms=208, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:54:39], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-30 17:55:02], mode=PLATFORM_GENERATION, duration=0:00:18.940, duration_ms=18940, data={name=csd_platform}
+timestamp=[2023-03-30 17:55:03], mode=BUILD, duration=0:00:01.393, duration_ms=1393, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-30 17:55:12], mode=BUILD, duration=0:00:07.704, duration_ms=7704, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 16:30:36], mode=WORKBENCH_START, duration=0:00:11.087, duration_ms=11087, data={}
+timestamp=[2023-03-31 16:30:37], mode=WORKBENCH_UI_INIT, duration=0:00:01.209, duration_ms=1209, data={editors_count=7, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,csd_lab,csd_lab_system,csd_platform}
+timestamp=[2023-03-31 16:30:37], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.142, duration_ms=142, data={}
+timestamp=[2023-03-31 18:08:02], mode=WORKBENCH_START, duration=0:00:12.402, duration_ms=12402, data={}
+timestamp=[2023-03-31 18:08:03], mode=WORKBENCH_UI_INIT, duration=0:00:01.275, duration_ms=1275, data={editors_count=7, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,csd_lab,csd_lab_system,csd_platform}
+timestamp=[2023-03-31 18:08:04], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.096, duration_ms=96, data={}
+timestamp=[2023-03-31 18:08:23], mode=PLATFORM_GENERATION, duration=0:00:14.994, duration_ms=14994, data={name=csd_platform}
+timestamp=[2023-03-31 18:08:23], mode=BUILD, duration=0:00:00.271, duration_ms=271, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:08:23], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:08:46], mode=PLATFORM_GENERATION, duration=0:00:22.222, duration_ms=22222, data={name=csd_platform}
+timestamp=[2023-03-31 18:08:49], mode=BUILD, duration=0:00:00.644, duration_ms=644, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 18:09:24], mode=PLATFORM_GENERATION, duration=0:00:05.782, duration_ms=5782, data={name=csd_platform}
+timestamp=[2023-03-31 18:09:24], mode=BUILD, duration=0:00:00.186, duration_ms=186, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:09:24], mode=BUILD, duration=0:00:00.220, duration_ms=220, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:09:43], mode=PLATFORM_GENERATION, duration=0:00:19.119, duration_ms=19119, data={name=csd_platform}
+timestamp=[2023-03-31 18:09:44], mode=BUILD, duration=0:00:00.581, duration_ms=581, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 18:10:25], mode=PLATFORM_GENERATION, duration=0:00:06.109, duration_ms=6109, data={name=csd_platform}
+timestamp=[2023-03-31 18:10:26], mode=BUILD, duration=0:00:00.204, duration_ms=204, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:10:26], mode=BUILD, duration=0:00:00.218, duration_ms=218, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:10:45], mode=PLATFORM_GENERATION, duration=0:00:19.033, duration_ms=19033, data={name=csd_platform}
+timestamp=[2023-03-31 18:10:46], mode=BUILD, duration=0:00:00.586, duration_ms=586, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 18:11:10], mode=PLATFORM_GENERATION, duration=0:00:05.978, duration_ms=5978, data={name=csd_platform}
+timestamp=[2023-03-31 18:11:10], mode=BUILD, duration=0:00:00.189, duration_ms=189, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:11:11], mode=BUILD, duration=0:00:00.220, duration_ms=220, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:11:32], mode=PLATFORM_GENERATION, duration=0:00:19.479, duration_ms=19479, data={name=csd_platform}
+timestamp=[2023-03-31 18:11:34], mode=BUILD, duration=0:00:01.452, duration_ms=1452, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 18:11:42], mode=BUILD, duration=0:00:08.219, duration_ms=8219, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 18:21:41], mode=PLATFORM_GENERATION, duration=0:00:05.958, duration_ms=5958, data={name=csd_platform}
+timestamp=[2023-03-31 18:21:41], mode=BUILD, duration=0:00:00.208, duration_ms=208, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:21:42], mode=BUILD, duration=0:00:00.198, duration_ms=198, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:22:03], mode=PLATFORM_GENERATION, duration=0:00:19.366, duration_ms=19366, data={name=csd_platform}
+timestamp=[2023-03-31 18:22:05], mode=BUILD, duration=0:00:01.389, duration_ms=1389, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 18:22:13], mode=BUILD, duration=0:00:08.123, duration_ms=8123, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 18:25:16], mode=PLATFORM_GENERATION, duration=0:00:05.887, duration_ms=5887, data={name=csd_platform}
+timestamp=[2023-03-31 18:25:16], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-03-31 18:25:38], mode=PLATFORM_GENERATION, duration=0:00:19.405, duration_ms=19405, data={name=csd_platform}
+timestamp=[2023-03-31 18:25:39], mode=BUILD, duration=0:00:01.326, duration_ms=1326, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-03-31 18:25:48], mode=BUILD, duration=0:00:07.956, duration_ms=7956, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 11:24:56], mode=WORKBENCH_START, duration=0:00:11.903, duration_ms=11903, data={}
+timestamp=[2023-04-03 11:24:57], mode=WORKBENCH_UI_INIT, duration=0:00:00.978, duration_ms=978, data={editors_count=7, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,csd_lab,csd_lab_system,csd_platform}
+timestamp=[2023-04-03 11:24:57], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.134, duration_ms=134, data={}
+timestamp=[2023-04-03 11:25:58], mode=PLATFORM_GENERATION, duration=0:00:12.909, duration_ms=12909, data={name=csd_platform}
+timestamp=[2023-04-03 11:25:58], mode=BUILD, duration=0:00:00.340, duration_ms=340, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 11:25:58], mode=BUILD, duration=0:00:00.306, duration_ms=306, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 11:26:32], mode=PLATFORM_GENERATION, duration=0:00:21.163, duration_ms=21163, data={name=csd_platform}
+timestamp=[2023-04-03 11:26:36], mode=BUILD, duration=0:00:01.555, duration_ms=1555, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 11:26:45], mode=BUILD, duration=0:00:08.359, duration_ms=8359, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 11:31:59], mode=PLATFORM_GENERATION, duration=0:00:06.107, duration_ms=6107, data={name=csd_platform}
+timestamp=[2023-04-03 11:32:00], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 11:32:00], mode=BUILD, duration=0:00:00.205, duration_ms=205, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 11:32:23], mode=PLATFORM_GENERATION, duration=0:00:19.128, duration_ms=19128, data={name=csd_platform}
+timestamp=[2023-04-03 11:32:25], mode=BUILD, duration=0:00:01.653, duration_ms=1653, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 11:32:34], mode=BUILD, duration=0:00:08.619, duration_ms=8619, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 11:35:17], mode=PLATFORM_GENERATION, duration=0:00:05.965, duration_ms=5965, data={name=csd_platform}
+timestamp=[2023-04-03 11:35:17], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 11:35:17], mode=BUILD, duration=0:00:00.198, duration_ms=198, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 11:35:37], mode=PLATFORM_GENERATION, duration=0:00:19.271, duration_ms=19271, data={name=csd_platform}
+timestamp=[2023-04-03 11:35:38], mode=BUILD, duration=0:00:01.384, duration_ms=1384, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 11:35:46], mode=BUILD, duration=0:00:07.894, duration_ms=7894, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 12:25:03], mode=PLATFORM_GENERATION, duration=0:00:10.036, duration_ms=10036, data={name=csd_platform}
+timestamp=[2023-04-03 12:25:03], mode=BUILD, duration=0:00:00.196, duration_ms=196, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 12:25:03], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 12:25:27], mode=PLATFORM_GENERATION, duration=0:00:19.853, duration_ms=19853, data={name=csd_platform}
+timestamp=[2023-04-03 12:25:29], mode=BUILD, duration=0:00:01.635, duration_ms=1635, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 12:25:38], mode=BUILD, duration=0:00:08.438, duration_ms=8438, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 12:28:42], mode=PLATFORM_GENERATION, duration=0:00:06.035, duration_ms=6035, data={name=csd_platform}
+timestamp=[2023-04-03 12:28:42], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 12:28:42], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 12:29:11], mode=PLATFORM_GENERATION, duration=0:00:19.226, duration_ms=19226, data={name=csd_platform}
+timestamp=[2023-04-03 12:29:12], mode=BUILD, duration=0:00:01.340, duration_ms=1340, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 12:29:21], mode=BUILD, duration=0:00:07.877, duration_ms=7877, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 15:09:26], mode=WORKBENCH_START, duration=0:00:11.105, duration_ms=11105, data={}
+timestamp=[2023-04-03 15:09:27], mode=WORKBENCH_UI_INIT, duration=0:00:01.214, duration_ms=1214, data={editors_count=7, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,csd_lab,csd_lab_system,csd_platform}
+timestamp=[2023-04-03 15:09:28], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.117, duration_ms=117, data={}
+timestamp=[2023-04-03 15:10:29], mode=APP_CREATION, duration=0:00:07.662, duration_ms=7662, data={name=test, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-03 15:50:21], mode=PLATFORM_GENERATION, duration=0:00:07.436, duration_ms=7436, data={name=csd_platform}
+timestamp=[2023-04-03 15:50:56], mode=PLATFORM_GENERATION, duration=0:00:02.608, duration_ms=2608, data={name=csd_platform}
+timestamp=[2023-04-03 15:51:20], mode=PLATFORM_GENERATION, duration=0:00:20.497, duration_ms=20497, data={name=csd_platform}
+timestamp=[2023-04-03 15:51:22], mode=BUILD, duration=0:00:01.560, duration_ms=1560, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 15:53:41], mode=PLATFORM_GENERATION, duration=0:00:06.061, duration_ms=6061, data={name=csd_platform}
+timestamp=[2023-04-03 15:53:41], mode=BUILD, duration=0:00:00.205, duration_ms=205, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 15:53:41], mode=BUILD, duration=0:00:00.210, duration_ms=210, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 15:54:03], mode=PLATFORM_GENERATION, duration=0:00:19.074, duration_ms=19074, data={name=csd_platform}
+timestamp=[2023-04-03 15:54:05], mode=BUILD, duration=0:00:01.585, duration_ms=1585, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 15:54:13], mode=BUILD, duration=0:00:08.007, duration_ms=8007, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 15:55:33], mode=PLATFORM_GENERATION, duration=0:00:06.050, duration_ms=6050, data={name=csd_platform}
+timestamp=[2023-04-03 15:55:33], mode=BUILD, duration=0:00:00.195, duration_ms=195, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 15:55:34], mode=BUILD, duration=0:00:00.276, duration_ms=276, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 15:55:53], mode=PLATFORM_GENERATION, duration=0:00:19.361, duration_ms=19361, data={name=csd_platform}
+timestamp=[2023-04-03 15:55:58], mode=BUILD, duration=0:00:01.088, duration_ms=1088, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 15:56:17], mode=PLATFORM_GENERATION, duration=0:00:06.047, duration_ms=6047, data={name=csd_platform}
+timestamp=[2023-04-03 15:56:17], mode=BUILD, duration=0:00:00.189, duration_ms=189, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 15:56:17], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 15:56:37], mode=PLATFORM_GENERATION, duration=0:00:19.320, duration_ms=19320, data={name=csd_platform}
+timestamp=[2023-04-03 15:56:38], mode=BUILD, duration=0:00:01.612, duration_ms=1612, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 15:56:47], mode=BUILD, duration=0:00:08.075, duration_ms=8075, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:01:20], mode=PLATFORM_GENERATION, duration=0:00:06.070, duration_ms=6070, data={name=csd_platform}
+timestamp=[2023-04-03 16:01:20], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:01:20], mode=BUILD, duration=0:00:00.203, duration_ms=203, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:01:43], mode=PLATFORM_GENERATION, duration=0:00:19.401, duration_ms=19401, data={name=csd_platform}
+timestamp=[2023-04-03 16:01:44], mode=BUILD, duration=0:00:01.717, duration_ms=1717, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:01:53], mode=BUILD, duration=0:00:08.120, duration_ms=8120, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:07:42], mode=PLATFORM_GENERATION, duration=0:00:06.220, duration_ms=6220, data={name=csd_platform}
+timestamp=[2023-04-03 16:07:42], mode=BUILD, duration=0:00:00.251, duration_ms=251, data={name=csd_lab, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:07:42], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=csd_lab_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:08:05], mode=PLATFORM_GENERATION, duration=0:00:19.167, duration_ms=19167, data={name=csd_platform}
+timestamp=[2023-04-03 16:08:07], mode=BUILD, duration=0:00:01.377, duration_ms=1377, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:08:15], mode=BUILD, duration=0:00:07.744, duration_ms=7744, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:10:36], mode=PLATFORM_GENERATION, duration=0:00:06.291, duration_ms=6291, data={name=csd_platform}
+timestamp=[2023-04-03 16:10:36], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:10:36], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:11:51], mode=PLATFORM_GENERATION, duration=0:00:20.030, duration_ms=20030, data={name=csd_platform}
+timestamp=[2023-04-03 16:11:52], mode=BUILD, duration=0:00:00.796, duration_ms=796, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:12:31], mode=PLATFORM_GENERATION, duration=0:00:06.061, duration_ms=6061, data={name=csd_platform}
+timestamp=[2023-04-03 16:12:31], mode=BUILD, duration=0:00:00.203, duration_ms=203, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:12:32], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:12:55], mode=PLATFORM_GENERATION, duration=0:00:19.960, duration_ms=19960, data={name=csd_platform}
+timestamp=[2023-04-03 16:12:55], mode=BUILD, duration=0:00:00.761, duration_ms=761, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:13:52], mode=BUILD, duration=0:00:00.459, duration_ms=459, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:14:18], mode=PLATFORM_GENERATION, duration=0:00:05.949, duration_ms=5949, data={name=csd_platform}
+timestamp=[2023-04-03 16:14:18], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:14:19], mode=BUILD, duration=0:00:00.228, duration_ms=228, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:14:38], mode=PLATFORM_GENERATION, duration=0:00:19.621, duration_ms=19621, data={name=csd_platform}
+timestamp=[2023-04-03 16:14:39], mode=BUILD, duration=0:00:00.697, duration_ms=697, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:16:11], mode=BUILD, duration=0:00:01.334, duration_ms=1334, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:16:20], mode=BUILD, duration=0:00:08.471, duration_ms=8471, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:20:13], mode=PLATFORM_GENERATION, duration=0:00:06.141, duration_ms=6141, data={name=csd_platform}
+timestamp=[2023-04-03 16:20:14], mode=BUILD, duration=0:00:00.209, duration_ms=209, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:20:14], mode=BUILD, duration=0:00:00.213, duration_ms=213, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:20:35], mode=PLATFORM_GENERATION, duration=0:00:20.648, duration_ms=20648, data={name=csd_platform}
+timestamp=[2023-04-03 16:20:38], mode=BUILD, duration=0:00:03.183, duration_ms=3183, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:20:46], mode=BUILD, duration=0:00:08.196, duration_ms=8196, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:20:56], mode=PLATFORM_GENERATION, duration=0:00:06.117, duration_ms=6117, data={name=csd_platform}
+timestamp=[2023-04-03 16:20:56], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:20:56], mode=BUILD, duration=0:00:00.217, duration_ms=217, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:21:19], mode=PLATFORM_GENERATION, duration=0:00:20.044, duration_ms=20044, data={name=csd_platform}
+timestamp=[2023-04-03 16:21:20], mode=BUILD, duration=0:00:01.495, duration_ms=1495, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:21:29], mode=BUILD, duration=0:00:07.986, duration_ms=7986, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:26:47], mode=PLATFORM_GENERATION, duration=0:00:06.035, duration_ms=6035, data={name=csd_platform}
+timestamp=[2023-04-03 16:26:47], mode=BUILD, duration=0:00:00.208, duration_ms=208, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:26:47], mode=BUILD, duration=0:00:00.198, duration_ms=198, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:27:18], mode=PLATFORM_GENERATION, duration=0:00:19.611, duration_ms=19611, data={name=csd_platform}
+timestamp=[2023-04-03 16:27:20], mode=BUILD, duration=0:00:01.715, duration_ms=1715, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:27:28], mode=BUILD, duration=0:00:08.029, duration_ms=8029, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:49:17], mode=PLATFORM_GENERATION, duration=0:00:06.088, duration_ms=6088, data={name=csd_platform}
+timestamp=[2023-04-03 16:49:17], mode=BUILD, duration=0:00:00.188, duration_ms=188, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:49:17], mode=BUILD, duration=0:00:00.203, duration_ms=203, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 16:49:40], mode=PLATFORM_GENERATION, duration=0:00:19.265, duration_ms=19265, data={name=csd_platform}
+timestamp=[2023-04-03 16:49:42], mode=BUILD, duration=0:00:01.638, duration_ms=1638, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:49:50], mode=BUILD, duration=0:00:08.150, duration_ms=8150, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:54:24], mode=APP_CREATION, duration=0:00:07.640, duration_ms=7640, data={name=echo, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-03 16:54:55], mode=BUILD, duration=0:00:01.387, duration_ms=1387, data={name=echo, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:55:03], mode=BUILD, duration=0:00:07.934, duration_ms=7934, data={name=echo_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:55:29], mode=BUILD, duration=0:00:00.397, duration_ms=397, data={name=echo, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 16:55:37], mode=BUILD, duration=0:00:08.197, duration_ms=8197, data={name=echo_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:01:16], mode=PLATFORM_GENERATION, duration=0:00:06.019, duration_ms=6019, data={name=csd_platform}
+timestamp=[2023-04-03 17:01:16], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:01:16], mode=BUILD, duration=0:00:00.199, duration_ms=199, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:01:36], mode=PLATFORM_GENERATION, duration=0:00:19.821, duration_ms=19821, data={name=csd_platform}
+timestamp=[2023-04-03 17:01:37], mode=BUILD, duration=0:00:00.771, duration_ms=771, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:02:32], mode=BUILD, duration=0:00:01.388, duration_ms=1388, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:02:41], mode=BUILD, duration=0:00:07.791, duration_ms=7791, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:05:44], mode=PLATFORM_GENERATION, duration=0:00:06.074, duration_ms=6074, data={name=csd_platform}
+timestamp=[2023-04-03 17:05:44], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:05:44], mode=BUILD, duration=0:00:00.215, duration_ms=215, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:06:08], mode=PLATFORM_GENERATION, duration=0:00:18.968, duration_ms=18968, data={name=csd_platform}
+timestamp=[2023-04-03 17:06:10], mode=BUILD, duration=0:00:01.771, duration_ms=1771, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:06:18], mode=BUILD, duration=0:00:07.807, duration_ms=7807, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:12:07], mode=PLATFORM_GENERATION, duration=0:00:06.178, duration_ms=6178, data={name=csd_platform}
+timestamp=[2023-04-03 17:12:07], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:12:08], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:12:44], mode=PLATFORM_GENERATION, duration=0:00:19.428, duration_ms=19428, data={name=csd_platform}
+timestamp=[2023-04-03 17:12:46], mode=BUILD, duration=0:00:01.713, duration_ms=1713, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:12:54], mode=BUILD, duration=0:00:08.172, duration_ms=8172, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:15:20], mode=PLATFORM_GENERATION, duration=0:00:05.989, duration_ms=5989, data={name=csd_platform}
+timestamp=[2023-04-03 17:15:20], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:15:20], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:15:43], mode=PLATFORM_GENERATION, duration=0:00:19.619, duration_ms=19619, data={name=csd_platform}
+timestamp=[2023-04-03 17:15:44], mode=BUILD, duration=0:00:01.644, duration_ms=1644, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:15:53], mode=BUILD, duration=0:00:08.037, duration_ms=8037, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:22:26], mode=BUILD, duration=0:00:01.157, duration_ms=1157, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:22:35], mode=BUILD, duration=0:00:08.024, duration_ms=8024, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:22:41], mode=BUILD, duration=0:00:00.390, duration_ms=390, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:22:49], mode=BUILD, duration=0:00:07.954, duration_ms=7954, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:25:12], mode=PLATFORM_GENERATION, duration=0:00:06.094, duration_ms=6094, data={name=csd_platform}
+timestamp=[2023-04-03 17:25:13], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:25:13], mode=BUILD, duration=0:00:00.185, duration_ms=185, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:25:36], mode=PLATFORM_GENERATION, duration=0:00:19.616, duration_ms=19616, data={name=csd_platform}
+timestamp=[2023-04-03 17:25:37], mode=BUILD, duration=0:00:01.645, duration_ms=1645, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:25:46], mode=BUILD, duration=0:00:07.963, duration_ms=7963, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:27:15], mode=PLATFORM_GENERATION, duration=0:00:05.942, duration_ms=5942, data={name=csd_platform}
+timestamp=[2023-04-03 17:27:15], mode=BUILD, duration=0:00:00.205, duration_ms=205, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:27:15], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:27:35], mode=PLATFORM_GENERATION, duration=0:00:19.947, duration_ms=19947, data={name=csd_platform}
+timestamp=[2023-04-03 17:27:37], mode=BUILD, duration=0:00:01.650, duration_ms=1650, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:27:46], mode=BUILD, duration=0:00:08.295, duration_ms=8295, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:31:28], mode=PLATFORM_GENERATION, duration=0:00:05.953, duration_ms=5953, data={name=csd_platform}
+timestamp=[2023-04-03 17:31:28], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=test, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:31:28], mode=BUILD, duration=0:00:00.219, duration_ms=219, data={name=test_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-03 17:31:48], mode=PLATFORM_GENERATION, duration=0:00:19.663, duration_ms=19663, data={name=csd_platform}
+timestamp=[2023-04-03 17:31:50], mode=BUILD, duration=0:00:01.570, duration_ms=1570, data={name=test, configuration=Debug, clean_build=false}
+timestamp=[2023-04-03 17:31:58], mode=BUILD, duration=0:00:07.805, duration_ms=7805, data={name=test_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-04 16:30:42], mode=WORKBENCH_START, duration=0:00:10.945, duration_ms=10945, data={}
+timestamp=[2023-04-04 16:30:43], mode=WORKBENCH_UI_INIT, duration=0:00:01.297, duration_ms=1297, data={editors_count=2, platform_editors_count=0, projects_count=6, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,csd_lab,csd_lab_system,csd_platform,test,test_system}
+timestamp=[2023-04-04 16:30:43], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.184, duration_ms=184, data={}
+timestamp=[2023-04-04 16:31:24], mode=APP_CREATION, duration=0:00:08.053, duration_ms=8053, data={name=assign5, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-04 16:32:05], mode=BUILD, duration=0:00:02.465, duration_ms=2465, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-04 16:32:14], mode=BUILD, duration=0:00:08.431, duration_ms=8431, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 11:30:29], mode=WORKBENCH_START, duration=0:00:08.779, duration_ms=8779, data={}
+timestamp=[2023-04-05 11:30:31], mode=WORKBENCH_UI_INIT, duration=0:00:01.057, duration_ms=1057, data={editors_count=4, platform_editors_count=0, projects_count=8, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,csd_lab,csd_lab_system,csd_platform,test,test_system}
+timestamp=[2023-04-05 11:30:31], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.052, duration_ms=52, data={}
+timestamp=[2023-04-05 13:24:02], mode=PLATFORM_GENERATION, duration=0:00:12.544, duration_ms=12544, data={name=csd_platform}
+timestamp=[2023-04-05 13:24:02], mode=BUILD, duration=0:00:00.317, duration_ms=317, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:24:02], mode=BUILD, duration=0:00:00.198, duration_ms=198, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:24:23], mode=PLATFORM_GENERATION, duration=0:00:19.975, duration_ms=19975, data={name=csd_platform}
+timestamp=[2023-04-05 13:24:27], mode=BUILD, duration=0:00:01.062, duration_ms=1062, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:31:17], mode=PLATFORM_GENERATION, duration=0:00:06.056, duration_ms=6056, data={name=csd_platform}
+timestamp=[2023-04-05 13:31:17], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:31:18], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:31:36], mode=PLATFORM_GENERATION, duration=0:00:18.167, duration_ms=18167, data={name=csd_platform}
+timestamp=[2023-04-05 13:31:36], mode=BUILD, duration=0:00:00.525, duration_ms=525, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:32:36], mode=BUILD, duration=0:00:01.851, duration_ms=1851, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:45:23], mode=PLATFORM_GENERATION, duration=0:00:09.316, duration_ms=9316, data={name=csd_platform}
+timestamp=[2023-04-05 13:45:23], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:45:23], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:45:48], mode=PLATFORM_GENERATION, duration=0:00:18.842, duration_ms=18842, data={name=csd_platform}
+timestamp=[2023-04-05 13:45:49], mode=BUILD, duration=0:00:00.563, duration_ms=563, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:47:04], mode=BUILD, duration=0:00:00.450, duration_ms=450, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:47:24], mode=PLATFORM_GENERATION, duration=0:00:05.871, duration_ms=5871, data={name=csd_platform}
+timestamp=[2023-04-05 13:47:24], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:47:25], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:47:48], mode=PLATFORM_GENERATION, duration=0:00:18.740, duration_ms=18740, data={name=csd_platform}
+timestamp=[2023-04-05 13:47:48], mode=BUILD, duration=0:00:00.519, duration_ms=519, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:49:53], mode=PLATFORM_GENERATION, duration=0:00:05.893, duration_ms=5893, data={name=csd_platform}
+timestamp=[2023-04-05 13:49:54], mode=BUILD, duration=0:00:00.189, duration_ms=189, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:49:54], mode=BUILD, duration=0:00:00.199, duration_ms=199, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:50:12], mode=PLATFORM_GENERATION, duration=0:00:18.352, duration_ms=18352, data={name=csd_platform}
+timestamp=[2023-04-05 13:50:13], mode=BUILD, duration=0:00:00.510, duration_ms=510, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:51:14], mode=BUILD, duration=0:00:00.465, duration_ms=465, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:51:34], mode=BUILD, duration=0:00:00.448, duration_ms=448, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:52:22], mode=BUILD, duration=0:00:00.521, duration_ms=521, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:53:18], mode=BUILD, duration=0:00:00.523, duration_ms=523, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:53:30], mode=BUILD, duration=0:00:01.529, duration_ms=1529, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:53:39], mode=BUILD, duration=0:00:08.560, duration_ms=8560, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:55:37], mode=PLATFORM_GENERATION, duration=0:00:06.016, duration_ms=6016, data={name=csd_platform}
+timestamp=[2023-04-05 13:55:37], mode=BUILD, duration=0:00:00.189, duration_ms=189, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:55:37], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:56:07], mode=PLATFORM_GENERATION, duration=0:00:18.643, duration_ms=18643, data={name=csd_platform}
+timestamp=[2023-04-05 13:56:08], mode=BUILD, duration=0:00:01.708, duration_ms=1708, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:56:17], mode=BUILD, duration=0:00:08.120, duration_ms=8120, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:58:22], mode=PLATFORM_GENERATION, duration=0:00:05.879, duration_ms=5879, data={name=csd_platform}
+timestamp=[2023-04-05 13:58:22], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:58:22], mode=BUILD, duration=0:00:00.203, duration_ms=203, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 13:58:41], mode=PLATFORM_GENERATION, duration=0:00:18.331, duration_ms=18331, data={name=csd_platform}
+timestamp=[2023-04-05 13:58:42], mode=BUILD, duration=0:00:01.641, duration_ms=1641, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 13:58:51], mode=BUILD, duration=0:00:07.649, duration_ms=7649, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:03:44], mode=PLATFORM_GENERATION, duration=0:00:05.874, duration_ms=5874, data={name=csd_platform}
+timestamp=[2023-04-05 14:03:44], mode=BUILD, duration=0:00:00.209, duration_ms=209, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:03:44], mode=BUILD, duration=0:00:00.218, duration_ms=218, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:04:06], mode=PLATFORM_GENERATION, duration=0:00:18.737, duration_ms=18737, data={name=csd_platform}
+timestamp=[2023-04-05 14:04:07], mode=BUILD, duration=0:00:00.538, duration_ms=538, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:06:05], mode=BUILD, duration=0:00:00.520, duration_ms=520, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:06:41], mode=BUILD, duration=0:00:00.535, duration_ms=535, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:08:15], mode=PLATFORM_GENERATION, duration=0:00:06.132, duration_ms=6132, data={name=csd_platform}
+timestamp=[2023-04-05 14:08:15], mode=BUILD, duration=0:00:00.209, duration_ms=209, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:08:15], mode=BUILD, duration=0:00:00.217, duration_ms=217, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:08:37], mode=PLATFORM_GENERATION, duration=0:00:19.068, duration_ms=19068, data={name=csd_platform}
+timestamp=[2023-04-05 14:08:38], mode=BUILD, duration=0:00:00.513, duration_ms=513, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:09:36], mode=PLATFORM_GENERATION, duration=0:00:05.890, duration_ms=5890, data={name=csd_platform}
+timestamp=[2023-04-05 14:09:37], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:09:37], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:09:58], mode=PLATFORM_GENERATION, duration=0:00:19.295, duration_ms=19295, data={name=csd_platform}
+timestamp=[2023-04-05 14:10:00], mode=BUILD, duration=0:00:01.628, duration_ms=1628, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:10:08], mode=BUILD, duration=0:00:08.085, duration_ms=8085, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:11:19], mode=PLATFORM_GENERATION, duration=0:00:05.942, duration_ms=5942, data={name=csd_platform}
+timestamp=[2023-04-05 14:11:20], mode=BUILD, duration=0:00:00.193, duration_ms=193, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:11:20], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:11:43], mode=PLATFORM_GENERATION, duration=0:00:18.213, duration_ms=18213, data={name=csd_platform}
+timestamp=[2023-04-05 14:11:44], mode=BUILD, duration=0:00:00.568, duration_ms=568, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:12:23], mode=PLATFORM_GENERATION, duration=0:00:05.935, duration_ms=5935, data={name=csd_platform}
+timestamp=[2023-04-05 14:12:24], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:12:24], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:12:46], mode=PLATFORM_GENERATION, duration=0:00:18.498, duration_ms=18498, data={name=csd_platform}
+timestamp=[2023-04-05 14:12:46], mode=BUILD, duration=0:00:00.574, duration_ms=574, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:14:25], mode=PLATFORM_GENERATION, duration=0:00:06.011, duration_ms=6011, data={name=csd_platform}
+timestamp=[2023-04-05 14:14:25], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:14:26], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:14:48], mode=PLATFORM_GENERATION, duration=0:00:19.422, duration_ms=19422, data={name=csd_platform}
+timestamp=[2023-04-05 14:14:49], mode=BUILD, duration=0:00:00.574, duration_ms=574, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:17:06], mode=BUILD, duration=0:00:00.517, duration_ms=517, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:17:58], mode=BUILD, duration=0:00:00.468, duration_ms=468, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:18:31], mode=BUILD, duration=0:00:00.509, duration_ms=509, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:19:12], mode=PLATFORM_GENERATION, duration=0:00:06.047, duration_ms=6047, data={name=csd_platform}
+timestamp=[2023-04-05 14:19:12], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:19:13], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:19:34], mode=PLATFORM_GENERATION, duration=0:00:19.278, duration_ms=19278, data={name=csd_platform}
+timestamp=[2023-04-05 14:19:34], mode=BUILD, duration=0:00:00.575, duration_ms=575, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:19:54], mode=BUILD, duration=0:00:00.533, duration_ms=533, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:21:07], mode=BUILD, duration=0:00:00.517, duration_ms=517, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:22:15], mode=BUILD, duration=0:00:01.527, duration_ms=1527, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:22:23], mode=BUILD, duration=0:00:07.845, duration_ms=7845, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:30:12], mode=BUILD, duration=0:00:01.077, duration_ms=1077, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:30:22], mode=PLATFORM_GENERATION, duration=0:00:06.072, duration_ms=6072, data={name=csd_platform}
+timestamp=[2023-04-05 14:30:22], mode=BUILD, duration=0:00:00.194, duration_ms=194, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:30:22], mode=BUILD, duration=0:00:00.220, duration_ms=220, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:30:54], mode=PLATFORM_GENERATION, duration=0:00:19.560, duration_ms=19560, data={name=csd_platform}
+timestamp=[2023-04-05 14:30:56], mode=BUILD, duration=0:00:01.500, duration_ms=1500, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:31:33], mode=PLATFORM_GENERATION, duration=0:00:05.933, duration_ms=5933, data={name=csd_platform}
+timestamp=[2023-04-05 14:31:33], mode=BUILD, duration=0:00:00.205, duration_ms=205, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:31:33], mode=BUILD, duration=0:00:00.203, duration_ms=203, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 14:31:52], mode=PLATFORM_GENERATION, duration=0:00:18.634, duration_ms=18634, data={name=csd_platform}
+timestamp=[2023-04-05 14:31:52], mode=BUILD, duration=0:00:00.639, duration_ms=639, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:32:39], mode=BUILD, duration=0:00:01.341, duration_ms=1341, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:33:29], mode=BUILD, duration=0:00:00.525, duration_ms=525, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:35:59], mode=BUILD, duration=0:00:00.526, duration_ms=526, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:37:07], mode=BUILD, duration=0:00:00.850, duration_ms=850, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:37:24], mode=BUILD, duration=0:00:00.893, duration_ms=893, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:37:32], mode=BUILD, duration=0:00:07.705, duration_ms=7705, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:44:24], mode=BUILD, duration=0:00:00.575, duration_ms=575, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:44:38], mode=BUILD, duration=0:00:00.715, duration_ms=715, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:47:26], mode=BUILD, duration=0:00:00.705, duration_ms=705, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:47:52], mode=BUILD, duration=0:00:00.453, duration_ms=453, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:58:28], mode=BUILD, duration=0:00:01.138, duration_ms=1138, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 14:59:13], mode=BUILD, duration=0:00:00.462, duration_ms=462, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:01:39], mode=BUILD, duration=0:00:00.516, duration_ms=516, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:02:15], mode=BUILD, duration=0:00:00.654, duration_ms=654, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:02:33], mode=BUILD, duration=0:00:00.658, duration_ms=658, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:04:12], mode=BUILD, duration=0:00:00.841, duration_ms=841, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:05:02], mode=PLATFORM_GENERATION, duration=0:00:10.325, duration_ms=10325, data={name=csd_platform}
+timestamp=[2023-04-05 15:05:02], mode=BUILD, duration=0:00:00.189, duration_ms=189, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 15:05:02], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 15:05:23], mode=PLATFORM_GENERATION, duration=0:00:21.176, duration_ms=21176, data={name=csd_platform}
+timestamp=[2023-04-05 15:05:24], mode=BUILD, duration=0:00:00.710, duration_ms=710, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:05:25], mode=BUILD, duration=0:00:00.583, duration_ms=583, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:08:51], mode=BUILD, duration=0:00:01.586, duration_ms=1586, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:09:00], mode=BUILD, duration=0:00:08.513, duration_ms=8513, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:17:16], mode=BUILD, duration=0:00:00.891, duration_ms=891, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:17:24], mode=BUILD, duration=0:00:07.653, duration_ms=7653, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:20:41], mode=BUILD, duration=0:00:00.955, duration_ms=955, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:20:49], mode=BUILD, duration=0:00:07.577, duration_ms=7577, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:24:50], mode=BUILD, duration=0:00:00.897, duration_ms=897, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:24:58], mode=BUILD, duration=0:00:07.754, duration_ms=7754, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:25:10], mode=PLATFORM_GENERATION, duration=0:00:06.349, duration_ms=6349, data={name=csd_platform}
+timestamp=[2023-04-05 15:25:10], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 15:25:10], mode=BUILD, duration=0:00:00.293, duration_ms=293, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 15:25:30], mode=PLATFORM_GENERATION, duration=0:00:19.448, duration_ms=19448, data={name=csd_platform}
+timestamp=[2023-04-05 15:25:31], mode=BUILD, duration=0:00:01.700, duration_ms=1700, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:25:40], mode=BUILD, duration=0:00:08.119, duration_ms=8119, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:31:05], mode=PLATFORM_GENERATION, duration=0:00:05.899, duration_ms=5899, data={name=csd_platform}
+timestamp=[2023-04-05 15:31:05], mode=BUILD, duration=0:00:00.209, duration_ms=209, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 15:31:05], mode=BUILD, duration=0:00:00.214, duration_ms=214, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 15:31:27], mode=PLATFORM_GENERATION, duration=0:00:19.171, duration_ms=19171, data={name=csd_platform}
+timestamp=[2023-04-05 15:31:29], mode=BUILD, duration=0:00:01.705, duration_ms=1705, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:31:37], mode=BUILD, duration=0:00:07.591, duration_ms=7591, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:34:00], mode=BUILD, duration=0:00:00.962, duration_ms=962, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:34:08], mode=BUILD, duration=0:00:07.552, duration_ms=7552, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:37:01], mode=BUILD, duration=0:00:00.914, duration_ms=914, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:37:09], mode=BUILD, duration=0:00:07.652, duration_ms=7652, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:41:44], mode=PLATFORM_GENERATION, duration=0:00:05.834, duration_ms=5834, data={name=csd_platform}
+timestamp=[2023-04-05 15:41:44], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 15:41:44], mode=BUILD, duration=0:00:00.210, duration_ms=210, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 15:42:45], mode=PLATFORM_GENERATION, duration=0:00:18.463, duration_ms=18463, data={name=csd_platform}
+timestamp=[2023-04-05 15:42:47], mode=BUILD, duration=0:00:01.580, duration_ms=1580, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:42:55], mode=BUILD, duration=0:00:07.911, duration_ms=7911, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:47:50], mode=BUILD, duration=0:00:00.895, duration_ms=895, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:47:59], mode=BUILD, duration=0:00:07.694, duration_ms=7694, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:50:47], mode=BUILD, duration=0:00:00.900, duration_ms=900, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:50:55], mode=BUILD, duration=0:00:07.735, duration_ms=7735, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:55:25], mode=BUILD, duration=0:00:00.904, duration_ms=904, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:55:33], mode=BUILD, duration=0:00:07.714, duration_ms=7714, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:58:53], mode=BUILD, duration=0:00:00.900, duration_ms=900, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:59:01], mode=BUILD, duration=0:00:07.678, duration_ms=7678, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:59:33], mode=BUILD, duration=0:00:00.889, duration_ms=889, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 15:59:40], mode=BUILD, duration=0:00:07.602, duration_ms=7602, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:03:00], mode=BUILD, duration=0:00:00.906, duration_ms=906, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:03:08], mode=BUILD, duration=0:00:07.507, duration_ms=7507, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:45:44], mode=BUILD, duration=0:00:00.531, duration_ms=531, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:46:15], mode=BUILD, duration=0:00:00.514, duration_ms=514, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:46:34], mode=BUILD, duration=0:00:00.517, duration_ms=517, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:47:18], mode=BUILD, duration=0:00:00.910, duration_ms=910, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:47:26], mode=BUILD, duration=0:00:07.783, duration_ms=7783, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:55:10], mode=PLATFORM_GENERATION, duration=0:00:06.019, duration_ms=6019, data={name=csd_platform}
+timestamp=[2023-04-05 16:55:10], mode=BUILD, duration=0:00:00.208, duration_ms=208, data={name=assign5, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 16:55:10], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=assign5_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-05 16:55:36], mode=PLATFORM_GENERATION, duration=0:00:19.478, duration_ms=19478, data={name=csd_platform}
+timestamp=[2023-04-05 16:55:38], mode=BUILD, duration=0:00:01.582, duration_ms=1582, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 16:55:46], mode=BUILD, duration=0:00:07.773, duration_ms=7773, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:18:25], mode=BUILD, duration=0:00:00.961, duration_ms=961, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:18:33], mode=BUILD, duration=0:00:07.722, duration_ms=7722, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:20:50], mode=BUILD, duration=0:00:00.898, duration_ms=898, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:20:58], mode=BUILD, duration=0:00:07.815, duration_ms=7815, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:25:40], mode=BUILD, duration=0:00:00.897, duration_ms=897, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:25:48], mode=BUILD, duration=0:00:07.758, duration_ms=7758, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:29:34], mode=BUILD, duration=0:00:00.894, duration_ms=894, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:29:42], mode=BUILD, duration=0:00:07.659, duration_ms=7659, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:31:47], mode=BUILD, duration=0:00:00.895, duration_ms=895, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:31:56], mode=BUILD, duration=0:00:07.914, duration_ms=7914, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:33:28], mode=BUILD, duration=0:00:00.891, duration_ms=891, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:33:36], mode=BUILD, duration=0:00:07.556, duration_ms=7556, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:37:15], mode=BUILD, duration=0:00:00.899, duration_ms=899, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:37:23], mode=BUILD, duration=0:00:07.644, duration_ms=7644, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:44:07], mode=BUILD, duration=0:00:00.899, duration_ms=899, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:44:14], mode=BUILD, duration=0:00:07.661, duration_ms=7661, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:50:24], mode=BUILD, duration=0:00:00.885, duration_ms=885, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:50:32], mode=BUILD, duration=0:00:07.855, duration_ms=7855, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:56:12], mode=BUILD, duration=0:00:00.892, duration_ms=892, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:56:20], mode=BUILD, duration=0:00:07.485, duration_ms=7485, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:59:22], mode=BUILD, duration=0:00:00.894, duration_ms=894, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 17:59:30], mode=BUILD, duration=0:00:07.748, duration_ms=7748, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:03:25], mode=BUILD, duration=0:00:00.896, duration_ms=896, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:03:33], mode=BUILD, duration=0:00:07.802, duration_ms=7802, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:08:19], mode=BUILD, duration=0:00:00.900, duration_ms=900, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:08:27], mode=BUILD, duration=0:00:07.620, duration_ms=7620, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:32:57], mode=BUILD, duration=0:00:00.907, duration_ms=907, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:33:05], mode=BUILD, duration=0:00:07.718, duration_ms=7718, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:36:53], mode=BUILD, duration=0:00:00.908, duration_ms=908, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:37:01], mode=BUILD, duration=0:00:07.573, duration_ms=7573, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:41:00], mode=BUILD, duration=0:00:00.905, duration_ms=905, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:41:08], mode=BUILD, duration=0:00:07.986, duration_ms=7986, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:44:44], mode=BUILD, duration=0:00:00.900, duration_ms=900, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:44:52], mode=BUILD, duration=0:00:07.644, duration_ms=7644, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:50:06], mode=BUILD, duration=0:00:01.087, duration_ms=1087, data={name=assign5, configuration=Debug, clean_build=false}
+timestamp=[2023-04-05 18:50:14], mode=BUILD, duration=0:00:07.637, duration_ms=7637, data={name=assign5_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-06 12:41:00], mode=WORKBENCH_START, duration=0:00:10.716, duration_ms=10716, data={}
+timestamp=[2023-04-06 12:41:01], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.063, duration_ms=63, data={}
+timestamp=[2023-04-06 12:41:01], mode=WORKBENCH_UI_INIT, duration=0:00:01.552, duration_ms=1552, data={editors_count=5, platform_editors_count=1, projects_count=8, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,csd_lab,csd_lab_system,csd_platform,test,test_system}
+timestamp=[2023-04-07 14:20:48], mode=APP_CREATION, duration=0:00:10.164, duration_ms=10164, data={name=sw_interrupt, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-07 14:21:21], mode=BUILD, duration=0:00:02.547, duration_ms=2547, data={name=sw_interrupt, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 14:21:34], mode=BUILD, duration=0:00:11.688, duration_ms=11688, data={name=sw_interrupt_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 14:46:31], mode=APP_CREATION, duration=0:00:09.289, duration_ms=9289, data={name=privatetimer_interrupt, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-07 14:47:21], mode=BUILD, duration=0:00:02.054, duration_ms=2054, data={name=privatetimer_interrupt, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 14:47:32], mode=BUILD, duration=0:00:10.656, duration_ms=10656, data={name=privatetimer_interrupt_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 14:54:20], mode=PLATFORM_GENERATION, duration=0:00:10.576, duration_ms=10576, data={name=csd_platform}
+timestamp=[2023-04-07 14:54:20], mode=BUILD, duration=0:00:00.208, duration_ms=208, data={name=privatetimer_interrupt, configuration=Debug, clean_build=true}
+timestamp=[2023-04-07 14:54:20], mode=BUILD, duration=0:00:00.279, duration_ms=279, data={name=privatetimer_interrupt_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-07 14:54:43], mode=PLATFORM_GENERATION, duration=0:00:22.733, duration_ms=22733, data={name=csd_platform}
+timestamp=[2023-04-07 14:54:45], mode=BUILD, duration=0:00:01.511, duration_ms=1511, data={name=privatetimer_interrupt, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 14:54:54], mode=BUILD, duration=0:00:09.277, duration_ms=9277, data={name=privatetimer_interrupt_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 14:57:43], mode=BUILD, duration=0:00:00.977, duration_ms=977, data={name=csd_lab, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 14:57:51], mode=BUILD, duration=0:00:07.730, duration_ms=7730, data={name=csd_lab_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 15:05:20], mode=APP_CREATION, duration=0:00:07.904, duration_ms=7904, data={name=privatetimer, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-07 15:06:22], mode=BUILD, duration=0:00:01.092, duration_ms=1092, data={name=privatetimer, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 15:06:30], mode=BUILD, duration=0:00:08.075, duration_ms=8075, data={name=privatetimer_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 15:22:28], mode=APP_CREATION, duration=0:00:08.057, duration_ms=8057, data={name=sw_intr, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-07 15:36:38], mode=APP_CREATION, duration=0:00:07.812, duration_ms=7812, data={name=interrupt_sgi, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-07 15:39:50], mode=BUILD, duration=0:00:01.167, duration_ms=1167, data={name=interrupt_sgi, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 15:39:58], mode=BUILD, duration=0:00:07.751, duration_ms=7751, data={name=interrupt_sgi_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 15:53:16], mode=APP_CREATION, duration=0:00:07.819, duration_ms=7819, data={name=assign7, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-07 16:25:50], mode=BUILD, duration=0:00:01.028, duration_ms=1028, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:26:51], mode=BUILD, duration=0:00:00.899, duration_ms=899, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:27:31], mode=BUILD, duration=0:00:00.952, duration_ms=952, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:27:39], mode=BUILD, duration=0:00:07.833, duration_ms=7833, data={name=assign7_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:39:25], mode=PLATFORM_GENERATION, duration=0:00:06.612, duration_ms=6612, data={name=csd_platform}
+timestamp=[2023-04-07 16:39:25], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=assign7, configuration=Debug, clean_build=true}
+timestamp=[2023-04-07 16:39:26], mode=BUILD, duration=0:00:00.198, duration_ms=198, data={name=assign7_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-07 16:39:48], mode=PLATFORM_GENERATION, duration=0:00:20.049, duration_ms=20049, data={name=csd_platform}
+timestamp=[2023-04-07 16:39:49], mode=BUILD, duration=0:00:00.528, duration_ms=528, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:40:05], mode=BUILD, duration=0:00:01.275, duration_ms=1275, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:40:13], mode=BUILD, duration=0:00:07.758, duration_ms=7758, data={name=assign7_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:42:44], mode=BUILD, duration=0:00:00.888, duration_ms=888, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:42:52], mode=BUILD, duration=0:00:07.901, duration_ms=7901, data={name=assign7_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:45:05], mode=BUILD, duration=0:00:00.892, duration_ms=892, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:45:13], mode=BUILD, duration=0:00:07.921, duration_ms=7921, data={name=assign7_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:46:22], mode=BUILD, duration=0:00:00.908, duration_ms=908, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:46:30], mode=BUILD, duration=0:00:07.900, duration_ms=7900, data={name=assign7_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:47:31], mode=BUILD, duration=0:00:00.902, duration_ms=902, data={name=assign7, configuration=Debug, clean_build=false}
+timestamp=[2023-04-07 16:47:39], mode=BUILD, duration=0:00:07.704, duration_ms=7704, data={name=assign7_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-10 16:39:07], mode=APP_CREATION, duration=0:00:08.483, duration_ms=8483, data={name=assign8, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-10 16:52:56], mode=BUILD, duration=0:00:02.545, duration_ms=2545, data={name=assign8, configuration=Debug, clean_build=false}
+timestamp=[2023-04-10 16:53:08], mode=BUILD, duration=0:00:11.447, duration_ms=11447, data={name=assign8_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-10 16:55:36], mode=PLATFORM_GENERATION, duration=0:00:07.606, duration_ms=7606, data={name=csd_platform}
+timestamp=[2023-04-10 16:55:37], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=assign8, configuration=Debug, clean_build=true}
+timestamp=[2023-04-10 16:55:37], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=assign8_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-10 16:55:57], mode=PLATFORM_GENERATION, duration=0:00:19.376, duration_ms=19376, data={name=csd_platform}
+timestamp=[2023-04-10 16:55:58], mode=BUILD, duration=0:00:01.498, duration_ms=1498, data={name=assign8, configuration=Debug, clean_build=false}
+timestamp=[2023-04-10 16:56:07], mode=BUILD, duration=0:00:08.025, duration_ms=8025, data={name=assign8_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-10 17:18:42], mode=APP_CREATION, duration=0:00:08.248, duration_ms=8248, data={name=mini_project, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-13 13:26:56], mode=BUILD, duration=0:00:00.944, duration_ms=944, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 13:27:18], mode=BUILD, duration=0:00:01.094, duration_ms=1094, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 13:28:18], mode=BUILD, duration=0:00:00.523, duration_ms=523, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 13:28:27], mode=BUILD, duration=0:00:00.528, duration_ms=528, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 13:29:14], mode=BUILD, duration=0:00:00.518, duration_ms=518, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 14:34:05], mode=BUILD, duration=0:00:00.534, duration_ms=534, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 14:48:13], mode=BUILD, duration=0:00:00.578, duration_ms=578, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 14:48:49], mode=BUILD, duration=0:00:00.527, duration_ms=527, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 14:49:15], mode=BUILD, duration=0:00:00.519, duration_ms=519, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 14:52:59], mode=BUILD, duration=0:00:00.522, duration_ms=522, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 14:55:15], mode=BUILD, duration=0:00:00.544, duration_ms=544, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 14:55:27], mode=BUILD, duration=0:00:00.511, duration_ms=511, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:37:00], mode=BUILD, duration=0:00:02.545, duration_ms=2545, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:38:20], mode=BUILD, duration=0:00:00.756, duration_ms=756, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:38:46], mode=BUILD, duration=0:00:00.516, duration_ms=516, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:39:26], mode=BUILD, duration=0:00:00.792, duration_ms=792, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:40:19], mode=BUILD, duration=0:00:00.765, duration_ms=765, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:40:52], mode=BUILD, duration=0:00:00.766, duration_ms=766, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:41:19], mode=BUILD, duration=0:00:00.775, duration_ms=775, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:41:34], mode=BUILD, duration=0:00:01.021, duration_ms=1021, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:41:46], mode=BUILD, duration=0:00:11.186, duration_ms=11186, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:50:50], mode=BUILD, duration=0:00:00.419, duration_ms=419, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:50:58], mode=BUILD, duration=0:00:07.714, duration_ms=7714, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 15:59:28], mode=BUILD, duration=0:00:00.520, duration_ms=520, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:00:30], mode=BUILD, duration=0:00:00.906, duration_ms=906, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:00:39], mode=BUILD, duration=0:00:07.780, duration_ms=7780, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:05:26], mode=BUILD, duration=0:00:00.905, duration_ms=905, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:05:34], mode=BUILD, duration=0:00:07.711, duration_ms=7711, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:10:53], mode=BUILD, duration=0:00:00.969, duration_ms=969, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:11:01], mode=BUILD, duration=0:00:07.757, duration_ms=7757, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:12:58], mode=PLATFORM_GENERATION, duration=0:00:07.111, duration_ms=7111, data={name=csd_platform}
+timestamp=[2023-04-13 16:12:58], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 16:12:58], mode=BUILD, duration=0:00:00.199, duration_ms=199, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 16:13:18], mode=PLATFORM_GENERATION, duration=0:00:19.608, duration_ms=19608, data={name=csd_platform}
+timestamp=[2023-04-13 16:13:21], mode=BUILD, duration=0:00:02.342, duration_ms=2342, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:13:30], mode=BUILD, duration=0:00:08.474, duration_ms=8474, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:13:31], mode=BUILD, duration=0:00:00.453, duration_ms=453, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:13:39], mode=BUILD, duration=0:00:07.745, duration_ms=7745, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:21:40], mode=BUILD, duration=0:00:00.973, duration_ms=973, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:21:48], mode=BUILD, duration=0:00:08.093, duration_ms=8093, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:23:18], mode=BUILD, duration=0:00:00.973, duration_ms=973, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:23:26], mode=BUILD, duration=0:00:07.831, duration_ms=7831, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:34:07], mode=BUILD, duration=0:00:00.525, duration_ms=525, data={name=privatetimer, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:36:13], mode=BUILD, duration=0:00:01.090, duration_ms=1090, data={name=privatetimer, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:36:21], mode=BUILD, duration=0:00:07.695, duration_ms=7695, data={name=privatetimer_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:36:32], mode=BUILD, duration=0:00:00.389, duration_ms=389, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:36:41], mode=BUILD, duration=0:00:07.955, duration_ms=7955, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:45:54], mode=PLATFORM_GENERATION, duration=0:00:06.105, duration_ms=6105, data={name=csd_platform}
+timestamp=[2023-04-13 16:45:54], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 16:45:54], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 16:46:24], mode=PLATFORM_GENERATION, duration=0:00:18.404, duration_ms=18404, data={name=csd_platform}
+timestamp=[2023-04-13 16:46:27], mode=BUILD, duration=0:00:02.333, duration_ms=2333, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:46:35], mode=BUILD, duration=0:00:07.989, duration_ms=7989, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:50:25], mode=PLATFORM_GENERATION, duration=0:00:06.086, duration_ms=6086, data={name=csd_platform}
+timestamp=[2023-04-13 16:50:25], mode=BUILD, duration=0:00:00.192, duration_ms=192, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 16:50:26], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 16:50:47], mode=PLATFORM_GENERATION, duration=0:00:18.585, duration_ms=18585, data={name=csd_platform}
+timestamp=[2023-04-13 16:50:49], mode=BUILD, duration=0:00:02.353, duration_ms=2353, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:50:58], mode=BUILD, duration=0:00:07.975, duration_ms=7975, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:51:40], mode=PLATFORM_GENERATION, duration=0:00:05.853, duration_ms=5853, data={name=csd_platform}
+timestamp=[2023-04-13 16:51:40], mode=BUILD, duration=0:00:00.209, duration_ms=209, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 16:51:41], mode=BUILD, duration=0:00:00.196, duration_ms=196, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 16:51:59], mode=PLATFORM_GENERATION, duration=0:00:18.132, duration_ms=18132, data={name=csd_platform}
+timestamp=[2023-04-13 16:52:02], mode=BUILD, duration=0:00:02.327, duration_ms=2327, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:52:10], mode=BUILD, duration=0:00:08.081, duration_ms=8081, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:54:02], mode=BUILD, duration=0:00:00.968, duration_ms=968, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 16:54:11], mode=BUILD, duration=0:00:07.822, duration_ms=7822, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:02:13], mode=PLATFORM_GENERATION, duration=0:00:05.976, duration_ms=5976, data={name=csd_platform}
+timestamp=[2023-04-13 17:02:13], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 17:02:13], mode=BUILD, duration=0:00:00.197, duration_ms=197, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 17:02:34], mode=PLATFORM_GENERATION, duration=0:00:18.277, duration_ms=18277, data={name=csd_platform}
+timestamp=[2023-04-13 17:02:37], mode=BUILD, duration=0:00:02.519, duration_ms=2519, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:02:45], mode=BUILD, duration=0:00:08.092, duration_ms=8092, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:03:14], mode=BUILD, duration=0:00:01.725, duration_ms=1725, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:03:24], mode=BUILD, duration=0:00:00.770, duration_ms=770, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:36:02], mode=BUILD, duration=0:00:00.968, duration_ms=968, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:40:13], mode=PLATFORM_GENERATION, duration=0:00:06.088, duration_ms=6088, data={name=csd_platform}
+timestamp=[2023-04-13 17:40:14], mode=BUILD, duration=0:00:00.204, duration_ms=204, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 17:40:14], mode=BUILD, duration=0:00:00.278, duration_ms=278, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 17:40:32], mode=PLATFORM_GENERATION, duration=0:00:18.087, duration_ms=18087, data={name=csd_platform}
+timestamp=[2023-04-13 17:40:35], mode=BUILD, duration=0:00:02.344, duration_ms=2344, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:40:43], mode=BUILD, duration=0:00:07.952, duration_ms=7952, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:42:02], mode=PLATFORM_GENERATION, duration=0:00:06.145, duration_ms=6145, data={name=csd_platform}
+timestamp=[2023-04-13 17:42:02], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 17:42:02], mode=BUILD, duration=0:00:00.277, duration_ms=277, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-13 17:42:36], mode=PLATFORM_GENERATION, duration=0:00:17.763, duration_ms=17763, data={name=csd_platform}
+timestamp=[2023-04-13 17:42:39], mode=BUILD, duration=0:00:02.399, duration_ms=2399, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-13 17:42:47], mode=BUILD, duration=0:00:07.968, duration_ms=7968, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:07:03], mode=PLATFORM_GENERATION, duration=0:00:06.188, duration_ms=6188, data={name=csd_platform}
+timestamp=[2023-04-14 11:07:04], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 11:07:04], mode=BUILD, duration=0:00:00.218, duration_ms=218, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 11:07:24], mode=PLATFORM_GENERATION, duration=0:00:18.259, duration_ms=18259, data={name=csd_platform}
+timestamp=[2023-04-14 11:07:26], mode=BUILD, duration=0:00:02.086, duration_ms=2086, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:07:35], mode=BUILD, duration=0:00:07.863, duration_ms=7863, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:25:25], mode=PLATFORM_GENERATION, duration=0:00:06.239, duration_ms=6239, data={name=csd_platform}
+timestamp=[2023-04-14 11:25:25], mode=BUILD, duration=0:00:00.210, duration_ms=210, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 11:25:25], mode=BUILD, duration=0:00:00.204, duration_ms=204, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 11:25:49], mode=PLATFORM_GENERATION, duration=0:00:18.354, duration_ms=18354, data={name=csd_platform}
+timestamp=[2023-04-14 11:25:52], mode=BUILD, duration=0:00:02.446, duration_ms=2446, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:26:01], mode=BUILD, duration=0:00:08.128, duration_ms=8128, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:32:32], mode=BUILD, duration=0:00:00.960, duration_ms=960, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:32:40], mode=BUILD, duration=0:00:07.787, duration_ms=7787, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:49:46], mode=PLATFORM_GENERATION, duration=0:00:06.078, duration_ms=6078, data={name=csd_platform}
+timestamp=[2023-04-14 11:49:46], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 11:49:46], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 11:50:16], mode=PLATFORM_GENERATION, duration=0:00:18.603, duration_ms=18603, data={name=csd_platform}
+timestamp=[2023-04-14 11:50:17], mode=BUILD, duration=0:00:00.577, duration_ms=577, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:52:01], mode=BUILD, duration=0:00:02.051, duration_ms=2051, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:52:09], mode=BUILD, duration=0:00:07.897, duration_ms=7897, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:57:36], mode=BUILD, duration=0:00:00.976, duration_ms=976, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 11:57:44], mode=BUILD, duration=0:00:07.857, duration_ms=7857, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 13:08:34], mode=BUILD, duration=0:00:01.911, duration_ms=1911, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 13:08:46], mode=BUILD, duration=0:00:11.944, duration_ms=11944, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 14:03:41], mode=BUILD, duration=0:00:01.972, duration_ms=1972, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 14:03:53], mode=BUILD, duration=0:00:11.711, duration_ms=11711, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 14:04:01], mode=PLATFORM_GENERATION, duration=0:00:07.167, duration_ms=7167, data={name=csd_platform}
+timestamp=[2023-04-14 14:04:01], mode=BUILD, duration=0:00:00.194, duration_ms=194, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 14:04:01], mode=BUILD, duration=0:00:00.247, duration_ms=247, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 14:04:32], mode=PLATFORM_GENERATION, duration=0:00:20.419, duration_ms=20419, data={name=csd_platform}
+timestamp=[2023-04-14 14:04:34], mode=BUILD, duration=0:00:02.202, duration_ms=2202, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 14:04:42], mode=BUILD, duration=0:00:07.805, duration_ms=7805, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 14:06:17], mode=WORKBENCH_START, duration=0:00:11.093, duration_ms=11093, data={}
+timestamp=[2023-04-14 14:06:18], mode=WORKBENCH_UI_INIT, duration=0:00:00.977, duration_ms=977, data={editors_count=6, platform_editors_count=1, projects_count=20, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,assign7,assign7_system,assign8,assign8_system,csd_lab,csd_lab_system,csd_platform,interrupt_sgi,interrupt_sgi_system,mini_project,mini_project_system,privatetimer,privatetimer_system,sw_intr,sw_intr_system,test,test_system}
+timestamp=[2023-04-14 14:06:18], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.055, duration_ms=55, data={}
+timestamp=[2023-04-14 14:06:42], mode=BUILD, duration=0:00:00.664, duration_ms=664, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 14:06:51], mode=BUILD, duration=0:00:08.120, duration_ms=8120, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 15:55:59], mode=PLATFORM_GENERATION, duration=0:00:09.488, duration_ms=9488, data={name=csd_platform}
+timestamp=[2023-04-14 15:55:59], mode=BUILD, duration=0:00:00.279, duration_ms=279, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 15:55:59], mode=BUILD, duration=0:00:00.199, duration_ms=199, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 15:56:23], mode=PLATFORM_GENERATION, duration=0:00:20.838, duration_ms=20838, data={name=csd_platform}
+timestamp=[2023-04-14 15:56:26], mode=BUILD, duration=0:00:02.863, duration_ms=2863, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 15:56:35], mode=BUILD, duration=0:00:08.701, duration_ms=8701, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 15:58:10], mode=BUILD, duration=0:00:01.042, duration_ms=1042, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 15:58:18], mode=BUILD, duration=0:00:07.657, duration_ms=7657, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 16:00:38], mode=BUILD, duration=0:00:00.413, duration_ms=413, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 16:00:46], mode=BUILD, duration=0:00:07.826, duration_ms=7826, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 16:04:09], mode=PLATFORM_GENERATION, duration=0:00:06.166, duration_ms=6166, data={name=csd_platform}
+timestamp=[2023-04-14 16:04:09], mode=BUILD, duration=0:00:00.195, duration_ms=195, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 16:04:09], mode=BUILD, duration=0:00:00.213, duration_ms=213, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 16:04:37], mode=PLATFORM_GENERATION, duration=0:00:18.825, duration_ms=18825, data={name=csd_platform}
+timestamp=[2023-04-14 16:04:39], mode=BUILD, duration=0:00:02.645, duration_ms=2645, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 16:04:48], mode=BUILD, duration=0:00:08.077, duration_ms=8077, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 16:19:35], mode=PLATFORM_GENERATION, duration=0:00:06.044, duration_ms=6044, data={name=csd_platform}
+timestamp=[2023-04-14 16:19:35], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 16:19:36], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 16:20:21], mode=PLATFORM_GENERATION, duration=0:00:18.452, duration_ms=18452, data={name=csd_platform}
+timestamp=[2023-04-14 16:20:22], mode=BUILD, duration=0:00:00.577, duration_ms=577, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 16:20:33], mode=BUILD, duration=0:00:02.046, duration_ms=2046, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 16:20:41], mode=BUILD, duration=0:00:07.754, duration_ms=7754, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 16:58:40], mode=PLATFORM_GENERATION, duration=0:00:06.082, duration_ms=6082, data={name=csd_platform}
+timestamp=[2023-04-14 16:58:40], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 16:58:41], mode=BUILD, duration=0:00:00.221, duration_ms=221, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 16:59:01], mode=PLATFORM_GENERATION, duration=0:00:18.920, duration_ms=18920, data={name=csd_platform}
+timestamp=[2023-04-14 16:59:02], mode=BUILD, duration=0:00:00.577, duration_ms=577, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:04:31], mode=BUILD, duration=0:00:02.103, duration_ms=2103, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:04:40], mode=BUILD, duration=0:00:07.901, duration_ms=7901, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:09:11], mode=PLATFORM_GENERATION, duration=0:00:06.110, duration_ms=6110, data={name=csd_platform}
+timestamp=[2023-04-14 17:09:11], mode=BUILD, duration=0:00:00.219, duration_ms=219, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:09:12], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:09:31], mode=PLATFORM_GENERATION, duration=0:00:18.490, duration_ms=18490, data={name=csd_platform}
+timestamp=[2023-04-14 17:09:34], mode=BUILD, duration=0:00:02.664, duration_ms=2664, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:09:43], mode=BUILD, duration=0:00:07.985, duration_ms=7985, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:12:38], mode=PLATFORM_GENERATION, duration=0:00:06.039, duration_ms=6039, data={name=csd_platform}
+timestamp=[2023-04-14 17:12:39], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:12:39], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:13:09], mode=PLATFORM_GENERATION, duration=0:00:17.981, duration_ms=17981, data={name=csd_platform}
+timestamp=[2023-04-14 17:13:12], mode=BUILD, duration=0:00:02.283, duration_ms=2283, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:13:20], mode=BUILD, duration=0:00:08.032, duration_ms=8032, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:19:01], mode=PLATFORM_GENERATION, duration=0:00:06.138, duration_ms=6138, data={name=csd_platform}
+timestamp=[2023-04-14 17:19:02], mode=BUILD, duration=0:00:00.186, duration_ms=186, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:19:02], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:19:57], mode=PLATFORM_GENERATION, duration=0:00:17.985, duration_ms=17985, data={name=csd_platform}
+timestamp=[2023-04-14 17:19:59], mode=BUILD, duration=0:00:02.273, duration_ms=2273, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:20:08], mode=BUILD, duration=0:00:08.097, duration_ms=8097, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:21:53], mode=PLATFORM_GENERATION, duration=0:00:06.068, duration_ms=6068, data={name=csd_platform}
+timestamp=[2023-04-14 17:21:53], mode=BUILD, duration=0:00:00.224, duration_ms=224, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:21:54], mode=BUILD, duration=0:00:00.215, duration_ms=215, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:22:18], mode=PLATFORM_GENERATION, duration=0:00:18.668, duration_ms=18668, data={name=csd_platform}
+timestamp=[2023-04-14 17:22:21], mode=BUILD, duration=0:00:02.376, duration_ms=2376, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:22:29], mode=BUILD, duration=0:00:07.885, duration_ms=7885, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:32:16], mode=PLATFORM_GENERATION, duration=0:00:06.079, duration_ms=6079, data={name=csd_platform}
+timestamp=[2023-04-14 17:32:16], mode=BUILD, duration=0:00:00.194, duration_ms=194, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:32:16], mode=BUILD, duration=0:00:00.198, duration_ms=198, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-14 17:32:39], mode=PLATFORM_GENERATION, duration=0:00:18.487, duration_ms=18487, data={name=csd_platform}
+timestamp=[2023-04-14 17:32:41], mode=BUILD, duration=0:00:02.269, duration_ms=2269, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:32:49], mode=BUILD, duration=0:00:08.021, duration_ms=8021, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:38:08], mode=BUILD, duration=0:00:00.973, duration_ms=973, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-14 17:38:16], mode=BUILD, duration=0:00:07.747, duration_ms=7747, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:13:06], mode=PLATFORM_GENERATION, duration=0:00:10.601, duration_ms=10601, data={name=csd_platform}
+timestamp=[2023-04-17 13:13:06], mode=BUILD, duration=0:00:00.268, duration_ms=268, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 13:13:07], mode=BUILD, duration=0:00:00.214, duration_ms=214, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 13:13:31], mode=PLATFORM_GENERATION, duration=0:00:21.813, duration_ms=21813, data={name=csd_platform}
+timestamp=[2023-04-17 13:13:34], mode=BUILD, duration=0:00:02.722, duration_ms=2722, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:13:43], mode=BUILD, duration=0:00:08.660, duration_ms=8660, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:18:29], mode=WORKBENCH_START, duration=0:00:11.457, duration_ms=11457, data={}
+timestamp=[2023-04-17 13:18:30], mode=WORKBENCH_UI_INIT, duration=0:00:01.039, duration_ms=1039, data={editors_count=7, platform_editors_count=0, projects_count=20, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,assign7,assign7_system,assign8,assign8_system,csd_lab,csd_lab_system,csd_platform,interrupt_sgi,interrupt_sgi_system,mini_project,mini_project_system,privatetimer,privatetimer_system,sw_intr,sw_intr_system,test,test_system}
+timestamp=[2023-04-17 13:18:30], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.071, duration_ms=71, data={}
+timestamp=[2023-04-17 13:23:08], mode=BUILD, duration=0:00:00.637, duration_ms=637, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:23:17], mode=BUILD, duration=0:00:08.444, duration_ms=8444, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:33:56], mode=WORKBENCH_START, duration=0:00:12.221, duration_ms=12221, data={}
+timestamp=[2023-04-17 13:33:57], mode=WORKBENCH_UI_INIT, duration=0:00:01.482, duration_ms=1482, data={editors_count=7, platform_editors_count=0, projects_count=20, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,assign7,assign7_system,assign8,assign8_system,csd_lab,csd_lab_system,csd_platform,interrupt_sgi,interrupt_sgi_system,mini_project,mini_project_system,privatetimer,privatetimer_system,sw_intr,sw_intr_system,test,test_system}
+timestamp=[2023-04-17 13:33:58], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.137, duration_ms=137, data={}
+timestamp=[2023-04-17 13:36:19], mode=PLATFORM_GENERATION, duration=0:00:09.793, duration_ms=9793, data={name=csd_platform}
+timestamp=[2023-04-17 13:36:20], mode=BUILD, duration=0:00:00.259, duration_ms=259, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 13:36:20], mode=BUILD, duration=0:00:00.210, duration_ms=210, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 13:36:40], mode=PLATFORM_GENERATION, duration=0:00:19.690, duration_ms=19690, data={name=csd_platform}
+timestamp=[2023-04-17 13:36:47], mode=BUILD, duration=0:00:03.818, duration_ms=3818, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:36:56], mode=BUILD, duration=0:00:08.099, duration_ms=8099, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:57:25], mode=PLATFORM_GENERATION, duration=0:00:06.794, duration_ms=6794, data={name=csd_platform}
+timestamp=[2023-04-17 13:57:25], mode=BUILD, duration=0:00:00.193, duration_ms=193, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 13:57:25], mode=BUILD, duration=0:00:00.189, duration_ms=189, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 13:57:45], mode=PLATFORM_GENERATION, duration=0:00:16.912, duration_ms=16912, data={name=csd_platform}
+timestamp=[2023-04-17 13:57:48], mode=BUILD, duration=0:00:02.999, duration_ms=2999, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:57:57], mode=BUILD, duration=0:00:08.421, duration_ms=8421, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:58:27], mode=BUILD, duration=0:00:00.906, duration_ms=906, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 13:58:35], mode=BUILD, duration=0:00:07.617, duration_ms=7617, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:06:06], mode=BUILD, duration=0:00:00.914, duration_ms=914, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:06:14], mode=BUILD, duration=0:00:07.921, duration_ms=7921, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:07:35], mode=BUILD, duration=0:00:00.913, duration_ms=913, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:07:43], mode=BUILD, duration=0:00:07.780, duration_ms=7780, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:13:56], mode=BUILD, duration=0:00:00.973, duration_ms=973, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:14:04], mode=BUILD, duration=0:00:07.858, duration_ms=7858, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:36:05], mode=BUILD, duration=0:00:00.982, duration_ms=982, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:36:14], mode=BUILD, duration=0:00:08.101, duration_ms=8101, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:58:50], mode=PLATFORM_GENERATION, duration=0:00:05.877, duration_ms=5877, data={name=csd_platform}
+timestamp=[2023-04-17 14:58:50], mode=BUILD, duration=0:00:00.195, duration_ms=195, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 14:58:51], mode=BUILD, duration=0:00:00.214, duration_ms=214, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 14:59:10], mode=PLATFORM_GENERATION, duration=0:00:16.998, duration_ms=16998, data={name=csd_platform}
+timestamp=[2023-04-17 14:59:12], mode=BUILD, duration=0:00:02.152, duration_ms=2152, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 14:59:20], mode=BUILD, duration=0:00:07.919, duration_ms=7919, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:15:20], mode=BUILD, duration=0:00:00.970, duration_ms=970, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:15:28], mode=BUILD, duration=0:00:07.724, duration_ms=7724, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:21:41], mode=PLATFORM_GENERATION, duration=0:00:06.023, duration_ms=6023, data={name=csd_platform}
+timestamp=[2023-04-17 15:21:41], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 15:21:42], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 15:22:06], mode=PLATFORM_GENERATION, duration=0:00:17.324, duration_ms=17324, data={name=csd_platform}
+timestamp=[2023-04-17 15:22:09], mode=BUILD, duration=0:00:02.097, duration_ms=2097, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:22:17], mode=BUILD, duration=0:00:08.045, duration_ms=8045, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:28:26], mode=BUILD, duration=0:00:00.975, duration_ms=975, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:28:34], mode=BUILD, duration=0:00:07.658, duration_ms=7658, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:29:25], mode=BUILD, duration=0:00:00.964, duration_ms=964, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:29:34], mode=BUILD, duration=0:00:07.677, duration_ms=7677, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:30:59], mode=BUILD, duration=0:00:00.961, duration_ms=961, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:31:07], mode=BUILD, duration=0:00:07.779, duration_ms=7779, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:35:57], mode=PLATFORM_GENERATION, duration=0:00:05.922, duration_ms=5922, data={name=csd_platform}
+timestamp=[2023-04-17 15:35:57], mode=BUILD, duration=0:00:00.190, duration_ms=190, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 15:35:57], mode=BUILD, duration=0:00:00.216, duration_ms=216, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 15:36:20], mode=PLATFORM_GENERATION, duration=0:00:16.926, duration_ms=16926, data={name=csd_platform}
+timestamp=[2023-04-17 15:36:22], mode=BUILD, duration=0:00:02.354, duration_ms=2354, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:36:30], mode=BUILD, duration=0:00:07.983, duration_ms=7983, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:41:36], mode=PLATFORM_GENERATION, duration=0:00:05.725, duration_ms=5725, data={name=csd_platform}
+timestamp=[2023-04-17 15:41:36], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 15:41:36], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 15:42:04], mode=PLATFORM_GENERATION, duration=0:00:16.415, duration_ms=16415, data={name=csd_platform}
+timestamp=[2023-04-17 15:42:06], mode=BUILD, duration=0:00:02.098, duration_ms=2098, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:42:15], mode=BUILD, duration=0:00:07.816, duration_ms=7816, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:54:07], mode=PLATFORM_GENERATION, duration=0:00:05.922, duration_ms=5922, data={name=csd_platform}
+timestamp=[2023-04-17 15:54:07], mode=BUILD, duration=0:00:00.213, duration_ms=213, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 15:54:07], mode=BUILD, duration=0:00:00.197, duration_ms=197, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 15:54:28], mode=PLATFORM_GENERATION, duration=0:00:17.582, duration_ms=17582, data={name=csd_platform}
+timestamp=[2023-04-17 15:54:30], mode=BUILD, duration=0:00:02.098, duration_ms=2098, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 15:54:38], mode=BUILD, duration=0:00:08.005, duration_ms=8005, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:18:02], mode=PLATFORM_GENERATION, duration=0:00:05.876, duration_ms=5876, data={name=csd_platform}
+timestamp=[2023-04-17 16:18:02], mode=BUILD, duration=0:00:00.193, duration_ms=193, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 16:18:02], mode=BUILD, duration=0:00:00.202, duration_ms=202, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 16:18:26], mode=PLATFORM_GENERATION, duration=0:00:16.473, duration_ms=16473, data={name=csd_platform}
+timestamp=[2023-04-17 16:18:26], mode=BUILD, duration=0:00:00.515, duration_ms=515, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:18:35], mode=BUILD, duration=0:00:00.512, duration_ms=512, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:18:53], mode=BUILD, duration=0:00:02.040, duration_ms=2040, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:19:01], mode=BUILD, duration=0:00:07.711, duration_ms=7711, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:20:43], mode=BUILD, duration=0:00:00.901, duration_ms=901, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:20:52], mode=BUILD, duration=0:00:07.725, duration_ms=7725, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:24:33], mode=BUILD, duration=0:00:00.962, duration_ms=962, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:24:41], mode=BUILD, duration=0:00:07.643, duration_ms=7643, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:27:32], mode=PLATFORM_GENERATION, duration=0:00:05.720, duration_ms=5720, data={name=csd_platform}
+timestamp=[2023-04-17 16:27:32], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 16:27:32], mode=BUILD, duration=0:00:00.204, duration_ms=204, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 16:27:50], mode=PLATFORM_GENERATION, duration=0:00:16.763, duration_ms=16763, data={name=csd_platform}
+timestamp=[2023-04-17 16:27:53], mode=BUILD, duration=0:00:02.332, duration_ms=2332, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:28:01], mode=BUILD, duration=0:00:07.854, duration_ms=7854, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:30:34], mode=PLATFORM_GENERATION, duration=0:00:05.745, duration_ms=5745, data={name=csd_platform}
+timestamp=[2023-04-17 16:30:34], mode=BUILD, duration=0:00:00.189, duration_ms=189, data={name=mini_project, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 16:30:34], mode=BUILD, duration=0:00:00.203, duration_ms=203, data={name=mini_project_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-17 16:30:59], mode=PLATFORM_GENERATION, duration=0:00:19.362, duration_ms=19362, data={name=csd_platform}
+timestamp=[2023-04-17 16:31:02], mode=BUILD, duration=0:00:02.971, duration_ms=2971, data={name=mini_project, configuration=Debug, clean_build=false}
+timestamp=[2023-04-17 16:31:11], mode=BUILD, duration=0:00:08.189, duration_ms=8189, data={name=mini_project_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-18 15:48:55], mode=WORKBENCH_START, duration=0:00:13.235, duration_ms=13235, data={}
+timestamp=[2023-04-18 15:48:57], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.183, duration_ms=183, data={}
+timestamp=[2023-04-18 15:48:57], mode=WORKBENCH_UI_INIT, duration=0:00:01.744, duration_ms=1744, data={editors_count=6, platform_editors_count=0, projects_count=20, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,assign7,assign7_system,assign8,assign8_system,csd_lab,csd_lab_system,csd_platform,interrupt_sgi,interrupt_sgi_system,mini_project,mini_project_system,privatetimer,privatetimer_system,sw_intr,sw_intr_system,test,test_system}
+timestamp=[2023-04-18 15:49:45], mode=APP_CREATION, duration=0:00:09.087, duration_ms=9087, data={name=mmu, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-18 16:11:46], mode=BUILD, duration=0:00:02.836, duration_ms=2836, data={name=mmu, configuration=Debug, clean_build=false}
+timestamp=[2023-04-18 16:11:54], mode=BUILD, duration=0:00:08.322, duration_ms=8322, data={name=mmu_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-18 16:30:29], mode=APP_CREATION, duration=0:00:10.255, duration_ms=10255, data={name=assign9, project_type=sdk, os=standalone, processor=cortex-a9, runtime=C/C++, platform=csd_platform, application_type=application}
+timestamp=[2023-04-18 17:47:59], mode=BUILD, duration=0:00:00.795, duration_ms=795, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-18 17:50:53], mode=BUILD, duration=0:00:00.480, duration_ms=480, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-18 17:55:01], mode=BUILD, duration=0:00:00.521, duration_ms=521, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-18 17:55:21], mode=BUILD, duration=0:00:01.482, duration_ms=1482, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-18 17:55:30], mode=BUILD, duration=0:00:08.196, duration_ms=8196, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 15:24:12], mode=WORKBENCH_START, duration=0:00:14.396, duration_ms=14396, data={}
+timestamp=[2023-04-19 15:24:13], mode=WORKBENCH_UI_INIT, duration=0:00:01.202, duration_ms=1202, data={editors_count=3, platform_editors_count=0, projects_count=24, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,assign7,assign7_system,assign8,assign8_system,assign9,assign9_system,csd_lab,csd_lab_system,csd_platform,interrupt_sgi,interrupt_sgi_system,mini_project,mini_project_system,mmu,mmu_system,privatetimer,privatetimer_system,sw_intr,sw_intr_system,test,test_system}
+timestamp=[2023-04-19 15:24:14], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.169, duration_ms=169, data={}
+timestamp=[2023-04-19 15:35:03], mode=PLATFORM_GENERATION, duration=0:00:10.230, duration_ms=10230, data={name=csd_platform}
+timestamp=[2023-04-19 15:35:04], mode=BUILD, duration=0:00:00.313, duration_ms=313, data={name=assign9, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 15:35:04], mode=BUILD, duration=0:00:00.199, duration_ms=199, data={name=assign9_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 15:35:28], mode=PLATFORM_GENERATION, duration=0:00:21.177, duration_ms=21177, data={name=csd_platform}
+timestamp=[2023-04-19 15:35:29], mode=BUILD, duration=0:00:01.404, duration_ms=1404, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 15:35:39], mode=BUILD, duration=0:00:09.475, duration_ms=9475, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 15:38:54], mode=PLATFORM_GENERATION, duration=0:00:05.944, duration_ms=5944, data={name=csd_platform}
+timestamp=[2023-04-19 15:38:55], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=mmu, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 15:38:55], mode=BUILD, duration=0:00:00.221, duration_ms=221, data={name=mmu_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 15:39:24], mode=PLATFORM_GENERATION, duration=0:00:17.573, duration_ms=17573, data={name=csd_platform}
+timestamp=[2023-04-19 15:39:26], mode=BUILD, duration=0:00:01.340, duration_ms=1340, data={name=mmu, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 15:39:35], mode=BUILD, duration=0:00:08.577, duration_ms=8577, data={name=mmu_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 15:53:14], mode=PLATFORM_GENERATION, duration=0:00:05.919, duration_ms=5919, data={name=csd_platform}
+timestamp=[2023-04-19 15:53:15], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=assign9, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 15:53:15], mode=BUILD, duration=0:00:00.201, duration_ms=201, data={name=assign9_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 15:54:08], mode=PLATFORM_GENERATION, duration=0:00:17.149, duration_ms=17149, data={name=csd_platform}
+timestamp=[2023-04-19 15:54:09], mode=BUILD, duration=0:00:01.263, duration_ms=1263, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 15:54:17], mode=BUILD, duration=0:00:07.847, duration_ms=7847, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:04:09], mode=PLATFORM_GENERATION, duration=0:00:05.911, duration_ms=5911, data={name=csd_platform}
+timestamp=[2023-04-19 16:04:10], mode=BUILD, duration=0:00:00.195, duration_ms=195, data={name=assign9, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:04:10], mode=BUILD, duration=0:00:00.197, duration_ms=197, data={name=assign9_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:05:13], mode=PLATFORM_GENERATION, duration=0:00:17.294, duration_ms=17294, data={name=csd_platform}
+timestamp=[2023-04-19 16:05:14], mode=BUILD, duration=0:00:01.329, duration_ms=1329, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:05:23], mode=BUILD, duration=0:00:07.876, duration_ms=7876, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:15:26], mode=PLATFORM_GENERATION, duration=0:00:06.127, duration_ms=6127, data={name=csd_platform}
+timestamp=[2023-04-19 16:15:27], mode=BUILD, duration=0:00:00.204, duration_ms=204, data={name=assign9, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:15:27], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=assign9_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:16:06], mode=PLATFORM_GENERATION, duration=0:00:16.769, duration_ms=16769, data={name=csd_platform}
+timestamp=[2023-04-19 16:16:07], mode=BUILD, duration=0:00:01.333, duration_ms=1333, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:16:15], mode=BUILD, duration=0:00:07.897, duration_ms=7897, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:22:19], mode=PLATFORM_GENERATION, duration=0:00:05.878, duration_ms=5878, data={name=csd_platform}
+timestamp=[2023-04-19 16:22:19], mode=BUILD, duration=0:00:00.211, duration_ms=211, data={name=assign9, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:22:19], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=assign9_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:22:55], mode=PLATFORM_GENERATION, duration=0:00:16.968, duration_ms=16968, data={name=csd_platform}
+timestamp=[2023-04-19 16:22:56], mode=BUILD, duration=0:00:01.273, duration_ms=1273, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:23:04], mode=BUILD, duration=0:00:07.793, duration_ms=7793, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:24:59], mode=PLATFORM_GENERATION, duration=0:00:05.866, duration_ms=5866, data={name=csd_platform}
+timestamp=[2023-04-19 16:24:59], mode=BUILD, duration=0:00:00.191, duration_ms=191, data={name=assign9, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:24:59], mode=BUILD, duration=0:00:00.193, duration_ms=193, data={name=assign9_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:25:28], mode=PLATFORM_GENERATION, duration=0:00:17.217, duration_ms=17217, data={name=csd_platform}
+timestamp=[2023-04-19 16:25:29], mode=BUILD, duration=0:00:01.262, duration_ms=1262, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:25:37], mode=BUILD, duration=0:00:07.862, duration_ms=7862, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:37:09], mode=BUILD, duration=0:00:00.842, duration_ms=842, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:37:17], mode=BUILD, duration=0:00:07.536, duration_ms=7536, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:47:00], mode=PLATFORM_GENERATION, duration=0:00:06.122, duration_ms=6122, data={name=csd_platform}
+timestamp=[2023-04-19 16:47:00], mode=BUILD, duration=0:00:00.205, duration_ms=205, data={name=assign9, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:47:01], mode=BUILD, duration=0:00:00.247, duration_ms=247, data={name=assign9_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:47:22], mode=PLATFORM_GENERATION, duration=0:00:18.178, duration_ms=18178, data={name=csd_platform}
+timestamp=[2023-04-19 16:47:24], mode=BUILD, duration=0:00:01.739, duration_ms=1739, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:47:32], mode=BUILD, duration=0:00:07.905, duration_ms=7905, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:51:00], mode=PLATFORM_GENERATION, duration=0:00:06.053, duration_ms=6053, data={name=csd_platform}
+timestamp=[2023-04-19 16:51:01], mode=BUILD, duration=0:00:00.206, duration_ms=206, data={name=assign9, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:51:01], mode=BUILD, duration=0:00:00.222, duration_ms=222, data={name=assign9_system, configuration=Debug, clean_build=true}
+timestamp=[2023-04-19 16:51:21], mode=PLATFORM_GENERATION, duration=0:00:16.850, duration_ms=16850, data={name=csd_platform}
+timestamp=[2023-04-19 16:51:23], mode=BUILD, duration=0:00:01.553, duration_ms=1553, data={name=assign9, configuration=Debug, clean_build=false}
+timestamp=[2023-04-19 16:51:31], mode=BUILD, duration=0:00:07.994, duration_ms=7994, data={name=assign9_system, configuration=Debug, clean_build=false}
+timestamp=[2024-06-07 13:30:51], mode=WORKBENCH_START, duration=0:00:04.141, duration_ms=4141, data={}
+timestamp=[2024-06-07 13:30:52], mode=WORKBENCH_UI_INIT, duration=0:00:00.558, duration_ms=558, data={editors_count=6, platform_editors_count=0, projects_count=24, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,assign7,assign7_system,assign8,assign8_system,assign9,assign9_system,csd_lab,csd_lab_system,csd_platform,interrupt_sgi,interrupt_sgi_system,mini_project,mini_project_system,mmu,mmu_system,privatetimer,privatetimer_system,sw_intr,sw_intr_system,test,test_system}
+timestamp=[2024-06-07 13:30:52], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.018, duration_ms=18, data={}
+timestamp=[2024-06-07 13:31:24], mode=PLATFORM_GENERATION, duration=0:00:03.655, duration_ms=3655, data={name=csd_platform}
+timestamp=[2024-06-07 13:31:24], mode=BUILD, duration=0:00:00.114, duration_ms=114, data={name=mmu, configuration=Debug, clean_build=true}
+timestamp=[2024-06-07 13:31:24], mode=BUILD, duration=0:00:00.094, duration_ms=94, data={name=mmu_system, configuration=Debug, clean_build=true}
+timestamp=[2024-06-07 13:31:32], mode=PLATFORM_GENERATION, duration=0:00:05.755, duration_ms=5755, data={name=csd_platform}
+timestamp=[2024-06-07 13:31:34], mode=BUILD, duration=0:00:00.983, duration_ms=983, data={name=mmu, configuration=Debug, clean_build=false}
+timestamp=[2024-06-07 13:31:37], mode=BUILD, duration=0:00:03.261, duration_ms=3261, data={name=mmu_system, configuration=Debug, clean_build=false}
+timestamp=[2024-06-19 17:40:50], mode=WORKBENCH_START, duration=0:00:05.093, duration_ms=5093, data={}
+timestamp=[2024-06-19 17:40:51], mode=WORKBENCH_UI_INIT, duration=0:00:00.614, duration_ms=614, data={editors_count=6, platform_editors_count=0, projects_count=24, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,assign5,assign5_system,assign7,assign7_system,assign8,assign8_system,assign9,assign9_system,csd_lab,csd_lab_system,csd_platform,interrupt_sgi,interrupt_sgi_system,mini_project,mini_project_system,mmu,mmu_system,privatetimer,privatetimer_system,sw_intr,sw_intr_system,test,test_system}
+timestamp=[2024-06-19 17:40:51], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.059, duration_ms=59, data={}

@@ -1,0 +1,27 @@
+#include "csd_zynq_peripherals.h"
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+unsigned volatile char * gpio_sw = (unsigned char *) 0x41210000;
+#extern void enable_caches();
+#extern void disable_caches();
+int csd_main() {
+ int count;
+ unsigned char sw_state;
+ while (1) {
+ sw_state = *gpio_sw & 0x1; // Read switch 0 state
+ if (sw_state) {
+ enable_caches(); // Enable caches if switch is on
+ } else {
+ disable_caches(); // Disable caches if switch is off
+ }
+ // Blink LED with roughly 1-second intervals when caches are disabled
+ for (count = 0; count < 0x400000; count++);
+ *gpio_led = 0x3;
+ for (count = 0; count < 0x400000; count++);
+ *gpio_led = 0xC;
+ for (count = 0; count < 0x400000; count++);
+ *gpio_led = 0x30;
+ for (count = 0; count < 0x400000; count++);
+ *gpio_led = 0xC0;
+ }
+ return 0;
+}

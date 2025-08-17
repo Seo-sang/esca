@@ -1,0 +1,21 @@
+#include "xil_exception.h"
+int time = 0;
+Xil_ExceptionHandler Watch_IRQ_handler(void *Data)
+{
+ unsigned int * GICC_IAR = (unsigned int *) 0xF8F0010C;
+ unsigned int * GICC_EOIR = (unsigned int *) 0xF8F00110;
+ unsigned int interrupt_id;
+ interrupt_id = *GICC_IAR;
+ if(interrupt_id==29){
+ time++;
+ if(time>=86400)
+ time-=86400;
+ print_time(time);
+ }
+ *GICC_EOIR = interrupt_id;
+}
+void Watch_register_exception_handler()
+{
+ Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_IRQ_INT,
+ Watch_IRQ_handler, NULL);
+}

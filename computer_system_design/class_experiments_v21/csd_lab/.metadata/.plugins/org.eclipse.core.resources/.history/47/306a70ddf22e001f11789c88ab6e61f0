@@ -1,0 +1,29 @@
+.globl csd_snd_MMUTable
+.section .csd_snd_mmu_tbl, "a"
+
+csd_snd_MMUTable:
+	.set 	SND_BASE, 0x400000
+	.word	SND_BASE + 0x576
+	.set	SND_BASE, SND_BASE + 0x1000
+	.word 	SND_BASE + 0x576
+	.set 	SND_BASE, SND_BASE + 0x1000
+	.word	SND_BASE + 0x576
+
+/*
+csd_snd_MMUTable:
+	.set 	SND_BASE, 0x400000
+	.word	SND_BASE + 0x576
+	.word 	SND_BASE + 0x576
+	.set 	SND_BASE, SND_BASE + 0x2000
+	.word	SND_BASE + 0x576
+*/
+
+.globl csd_fst_MMUTable
+.section .csd_fst_mmu_tbl, "a"
+
+csd_fst_MMUTable:
+	.set 	FST_BASE, 0
+	.word 	FST_BASE + 0x15de6
+	.set 	FST_BASE, FST_BASE + 0x100000
+	.word 	FST_BASE + 0x15de6
+	.word 	csd_snd_MMUTable + 0x1e1

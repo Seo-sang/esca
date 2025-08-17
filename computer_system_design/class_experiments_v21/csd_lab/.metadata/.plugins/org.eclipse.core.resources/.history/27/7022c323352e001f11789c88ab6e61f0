@@ -1,0 +1,484 @@
+
+.macro UART_debug
+	stmfd sp!, {r0-r12} // r0~r12 레지스터 값 저장
+	add r7, r13, #52 // 변하기 이전의 sp값 저장
+	mov r8, r14 // lr 값 저장
+	sub r9, r15, #0x14 // 매크로 실행 이전의 pc 값 저장
+	mrs r10, cpsr // cpsr 값 로드
+
+	bl print_line // ---------
+	bl print_resister // r0~r15 출력
+	bl print_cpsr // cpsr 출력
+	bl print_line // ----------
+
+	mov r14, r8 // lr 값 복원
+	msr cpsr, r10 // cpsr 값 복원
+	ldmfd sp!, {r0-r12} // r0~r12 값 복원
+	// sp값은 ldm으로 복원됨
+	// pc값은 복원하면 안됨; 복원할 경우 루프가 발생
+.endm
+
+
+
+uart_print:
+	// 문자 하나를 출력 : r2
+	ldr r3, =0xE000102C // =uart_Channel_sts_reg0
+TX_loop:
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r4, [r3]		// read Channel Status Register
+	and	r4, r4, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r4, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	TX_loop			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+	ldr  r4, =0xE0001030 // =uart_TX_RX_FIFO0
+	strb r2, [r4]	// fill the TxFIFO with r2
+	mov pc, lr		// return to the caller
+
+
+
+convert_to_ascii:
+	mov r12, lr
+	mov r2, #0x30 // = '0'
+	bl uart_print
+	mov r2, #0x78 // = 'x'
+	bl uart_print
+	mov r5, #0 // 인덱스
+	mov r6, #0xF
+loop_convert:
+	and r2, r6, r0, lsr #28  // r0의 맨 첫 글자를 r2에 저장
+	cmp r2, #10
+	bge letter // r2가 10보다 크면 문자로 출력
+	add r2, r2, #0x30 // = '0' + r2
+	b done_convert
+letter:
+	sub r2, r2, #10
+	add r2, r2, #0x41 // = 'A' + r2
+done_convert:
+	bl uart_print
+	add r5, r5, #1 // 인덱스 증가
+	mov r0, r0, lsl #4 // r0의 다음 글자에 대해 루프
+	cmp r5, #4 // 4번째 숫자 출력 후 _ 출력
+	bne skip_hypen
+	mov r2, #0x5F // = '_'
+	bl uart_print
+skip_hypen:
+	cmp r5, #8
+	bne loop_convert // r5가 8이 아니면 루프
+	mov lr, r12
+	mov pc, lr
+
+
+
+print_line:
+	mov r11, lr
+	mov r1, #5
+	mov r2, #0x2D // = '-'
+loop_line:
+	bl uart_print
+	sub r1, r1, #1
+	cmp r1, #0
+	bne loop_line
+	mov r2, #0x0D // = CR
+	bl uart_print
+	mov r2, #0x0A // = LF
+	bl uart_print
+	mov lr, r11
+	mov pc, lr
+
+
+
+print_resister:
+	mov r11, lr
+	mov r0, #0
+	mov r1, #0 // 인덱스
+loop_register:
+	ldr r0, [sp, r1] // 레지스터 값 로드
+	mov r2, #0x72 // = 'r'
+	bl uart_print
+	mov r2, r1, lsr #2 // 인덱스 숫자 출력
+	cmp r2, #10 // 인덱스가 두자리 수일 경우
+	blt single_num
+	mov r2, #0x31 // = '1'
+	bl uart_print
+	mov r2, r1, lsr #2
+	sub r2, r2, #10 // 인덱스의 1의 자리
+single_num:
+	add r2, r2, #0x30 // = '0' + r2
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x3D // = '='
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	bl convert_to_ascii // 레지스터의 값 출력
+	cmp r1, #12 // r3 출력 후
+	cmpne r1, #28 // r7 출력 후
+	cmpne r1, #44 // r11 출력 후
+	beq new_line // 줄 바꿈
+	mov r2, #0x2C // = ','
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	b skip_new_line
+new_line:
+	mov r2, #0x0D // = CR
+	bl uart_print
+	mov r2, #0x0A // = LF
+	bl uart_print
+skip_new_line:
+	add r1, r1, #4 // r1 = 인덱스 * 4
+	cmp r1, #52 // r1이 r0~r12까지 루프 완료하면 탈출
+	bne loop_register
+	mov r0, r7 // r0에 저장된 r13값 복사
+	mov r2, #0x72 // = 'r'
+	bl uart_print
+	mov r2, #0x31 // = '1'
+	bl uart_print
+	mov r2, #0x33 // = '3'
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x3D // = '='
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	bl convert_to_ascii // 레지스터의 값 출력
+	mov r2, #0x2C // = ','
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r0, r8 // r0에 저장된 r14값 복사
+	mov r2, #0x72 // = 'r'
+	bl uart_print
+	mov r2, #0x31 // = '1'
+	bl uart_print
+	mov r2, #0x34 // = '4'
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x3D // = '='
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	bl convert_to_ascii // 레지스터의 값 출력
+	mov r2, #0x2C // = ','
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r0, r9 // r0에 저장된 r15값 복사
+	mov r2, #0x72 // = 'r'
+	bl uart_print
+	mov r2, #0x31 // = '1'
+	bl uart_print
+	mov r2, #0x35 // = '5'
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x3D // = '='
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	bl convert_to_ascii // 레지스터의 값 출력
+	mov r2, #0x0D // = CR
+	bl uart_print
+	mov r2, #0x0A // = LF
+	bl uart_print
+	mov lr, r11
+	mov pc, lr
+
+
+
+print_cpsr:
+	mov r11, lr
+	mov r0, r10 // r0에 저장된 cpsr값 복사
+	mov r2, #0x63 // = 'c'
+	bl uart_print
+	mov r2, #0x70 // = 'p'
+	bl uart_print
+	mov r2, #0x73 // = 's'
+	bl uart_print
+	mov r2, #0x72 // = 'r'
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x3D // = '='
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	and r1, r0, #0x80000000 // cpsr[31] = N
+	mov r1, r1, lsr #31
+	mov r2, #0x6E // = 'n'
+	cmp r1, #0
+	beq skip_capital_n
+	sub r2, r2, #32 // r1 = 1이면 대문자로 변경
+skip_capital_n:
+	bl uart_print
+	and r1, r0, #0x40000000 // cpsr[30] = Z
+	mov r1, r1, lsr #30
+	mov r2, #0x7A // = 'z'
+	cmp r1, #0
+	beq skip_capital_z
+	sub r2, r2, #32 // r1 = 1이면 대문자로 변경
+skip_capital_z:
+	bl uart_print
+	and r1, r0, #0x20000000 // cpsr[29] = C
+	mov r1, r1, lsr #29
+	mov r2, #0x63 // = 'c'
+	cmp r1, #0
+	beq skip_capital_c
+	sub r2, r2, #32 // r1 = 1이면 대문자로 변경
+skip_capital_c:
+	bl uart_print
+	and r1, r0, #0x10000000 // cpsr[28] = V
+	mov r1, r1, lsr #28
+	mov r2, #0x76 // = 'v'
+	cmp r1, #0
+	beq skip_capital_v
+	sub r2, r2, #32 // r1 = 1이면 대문자로 변경
+skip_capital_v:
+	bl uart_print
+	mov r2, #0x2C // = ','
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	and r1, r0, #0x00000080 // cpsr[7] = I
+	mov r1, r1, lsr #7
+	mov r2, #0x69 // = 'i'
+	cmp r1, #0
+	beq skip_capital_i
+	sub r2, r2, #32 // r1 = 1이면 대문자로 변경
+skip_capital_i:
+	bl uart_print
+	and r1, r0, #0x00000040 // cpsr[6] = F
+	mov r1, r1, lsr #6
+	mov r2, #0x66 // = 'f'
+	cmp r1, #0
+	beq skip_capital_f
+	sub r2, r2, #32 // r1 = 1이면 대문자로 변경
+skip_capital_f:
+	bl uart_print
+	mov r2, #0x2C // = ','
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	and r1, r0, #0x01000000 // cpsr[24] = J
+	mov r1, r1, lsr #24
+	and r3, r0, #0x00000020 // cpsr[5] = T
+	mov r3, r3, lsr #5
+	cmp r1, #0
+	bne j_true
+	cmp r3, #0
+	bne t_true
+	mov r2, #0x41 // = 'A'
+	bl uart_print
+	mov r2, #0x52 // = 'R'
+	bl uart_print
+	mov r2, #0x4D // = 'M'
+	bl uart_print
+	b jt_done
+t_true:
+	mov r2, #0x54 // = 'T'
+	bl uart_print
+	mov r2, #0x68 // = 'h'
+	bl uart_print
+	mov r2, #0x75 // = 'u'
+	bl uart_print
+	mov r2, #0x6D // = 'm'
+	bl uart_print
+	mov r2, #0x62 // = 'b'
+	bl uart_print
+	b jt_done
+j_true:
+	cmp r3, #0
+	bne jt_true
+	mov r2, #0x4A // = 'J'
+	bl uart_print
+	mov r2, #0x61 // = 'a'
+	bl uart_print
+	mov r2, #0x7A // = 'z'
+	bl uart_print
+	mov r2, #0x65 // = 'e'
+	bl uart_print
+	mov r2, #0x6C // = 'l'
+	bl uart_print
+	mov r2, #0x6C // = 'l'
+	bl uart_print
+	mov r2, #0x65 // = 'e'
+	bl uart_print
+	b jt_done
+jt_true:
+	mov r2, #0x54 // = 'T'
+	bl uart_print
+	mov r2, #0x68 // = 'h'
+	bl uart_print
+	mov r2, #0x75 // = 'u'
+	bl uart_print
+	mov r2, #0x6D // = 'm'
+	bl uart_print
+	mov r2, #0x62 // = 'b'
+	bl uart_print
+	mov r2, #0x45 // = 'E'
+	bl uart_print
+	mov r2, #0x45 // = 'E'
+	bl uart_print
+	b jt_done
+jt_done:
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x6D // = 'm'
+	bl uart_print
+	mov r2, #0x6F // = 'o'
+	bl uart_print
+	mov r2, #0x64 // = 'd'
+	bl uart_print
+	mov r2, #0x65 // = 'e'
+	bl uart_print
+	mov r2, #0x2C // = ','
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x63 // = 'c'
+	bl uart_print
+	mov r2, #0x75 // = 'u'
+	bl uart_print
+	mov r2, #0x72 // = 'r'
+	bl uart_print
+	mov r2, #0x72 // = 'r'
+	bl uart_print
+	mov r2, #0x65 // = 'e'
+	bl uart_print
+	mov r2, #0x6E // = 'n'
+	bl uart_print
+	mov r2, #0x74 // = 't'
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x6D // = 'm'
+	bl uart_print
+	mov r2, #0x6F // = 'o'
+	bl uart_print
+	mov r2, #0x64 // = 'd'
+	bl uart_print
+	mov r2, #0x65 // = 'e'
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x3D // = '='
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	and r1, r0, #0x0000001F // cpsr[4:0] = M
+	cmp r1, #16 // 10000
+	beq mode_usr
+	cmp r1, #17 // 10001
+	beq mode_fiq
+	cmp r1, #18 // 10010
+	beq mode_irq
+	cmp r1, #19 // 10011
+	beq mode_scv
+	cmp r1, #22 // 10110
+	beq mode_mon
+	cmp r1, #23 // 10111
+	beq mode_abt
+	cmp r1, #26 // 11010
+	beq mode_hyp
+	cmp r1, #27 // 11011
+	beq mode_und
+	cmp r1, #31 // 11111
+	beq mode_sys
+	b mode_done
+mode_usr:
+	mov r2, #0x55 // = 'U'
+	bl uart_print
+	mov r2, #0x53 // = 'S'
+	bl uart_print
+	mov r2, #0x52 // = 'R'
+	bl uart_print
+	b mode_done
+mode_fiq:
+	mov r2, #0x46 // = 'F'
+	bl uart_print
+	mov r2, #0x49 // = 'I'
+	bl uart_print
+	mov r2, #0x51 // = 'Q'
+	bl uart_print
+	b mode_done
+mode_irq:
+	mov r2, #0x49 // = 'I'
+	bl uart_print
+	mov r2, #0x52 // = 'R'
+	bl uart_print
+	mov r2, #0x51 // = 'Q'
+	bl uart_print
+	b mode_done
+mode_scv:
+	mov r2, #0x53 // = 'S'
+	bl uart_print
+	mov r2, #0x43 // = 'C'
+	bl uart_print
+	mov r2, #0x56 // = 'V'
+	bl uart_print
+	b mode_done
+mode_mon:
+	mov r2, #0x4D // = 'M'
+	bl uart_print
+	mov r2, #0x4F // = 'O'
+	bl uart_print
+	mov r2, #0x4E // = 'N'
+	bl uart_print
+	b mode_done
+mode_abt:
+	mov r2, #0x41 // = 'A'
+	bl uart_print
+	mov r2, #0x42 // = 'B'
+	bl uart_print
+	mov r2, #0x54 // = 'T'
+	bl uart_print
+	b mode_done
+mode_hyp:
+	mov r2, #0x48 // = 'H'
+	bl uart_print
+	mov r2, #0x59 // = 'Y'
+	bl uart_print
+	mov r2, #0x50 // = 'P'
+	bl uart_print
+	b mode_done
+mode_und:
+	mov r2, #0x55 // = 'U'
+	bl uart_print
+	mov r2, #0x4E // = 'N'
+	bl uart_print
+	mov r2, #0x44 // = 'D'
+	bl uart_print
+	b mode_done
+mode_sys:
+	mov r2, #0x53 // = 'S'
+	bl uart_print
+	mov r2, #0x59 // = 'Y'
+	bl uart_print
+	mov r2, #0x53 // = 'S'
+	bl uart_print
+	b mode_done
+mode_done:
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x28 // = '('
+	bl uart_print
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x3D // = '='
+	bl uart_print
+	bl convert_to_ascii // CPSR의 값 출력
+	mov r2, #0x20 // = ' '
+	bl uart_print
+	mov r2, #0x29 // = ')'
+	bl uart_print
+	mov r2, #0x0D // = CR
+	bl uart_print
+	mov r2, #0x0A // = LF
+	bl uart_print
+	mov lr, r11
+	mov pc, lr
+
+

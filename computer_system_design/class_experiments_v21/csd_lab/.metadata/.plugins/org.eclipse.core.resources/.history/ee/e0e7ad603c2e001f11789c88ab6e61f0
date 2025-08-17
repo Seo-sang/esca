@@ -1,0 +1,168 @@
+#define zero 0x30
+#define upper_a 0x57
+
+.macro UART_debug print_name, print_value, print_flag, print_IFT, print_cpsr_value, print_string, check_empty, done
+	stm r13, {r0-r15} // store reg value
+	mrs r6, cpsr
+	str r6, [r13, #64] // store cpsr value
+
+	ldr	r0, =uart_Channel_sts_reg0
+	ldr r4, =uart_TX_RX_FIFO0
+	ldr r3, =string
+
+	bl \print_string // print line
+
+	mov r6, #0
+	\print_name:
+		bl \print_string // print reg name
+
+		mov r7, #3
+		\print_value: // print reg value
+			bl \check_empty
+			ldrb r5, [r13, r7]
+			mov r9, #0x0F
+
+			print_byte #4
+			print_byte #0
+			print_under_bar r7, #2
+
+			subs r7, r7, #1
+			bge \print_value
+
+		print_comma
+
+		add r13, #4
+		add r6, r6, #1
+		cmp r6, #16
+		blt \print_name
+
+	bl \print_string // print cpsr
+
+	ldr r7, [r13] // r7 <- cpsr
+	mov r6, #0x80000000
+	\print_flag:
+		bl \check_empty
+		tst r7, r6 // if flag == 0
+		lsr r6, #1
+		ldrb r5, [r3], #1
+		addeq r5, #32 // to lowercase
+		strb r5, [r4]
+		cmp  r6, #0x10000000
+		bge  \print_flag
+	print_comma
+
+	lsr r6, #20
+	\print_IFT:
+		bl \check_empty
+		tst r7, r6
+		lsr r6, #1
+		ldrb r5, [r3], #1
+		beq  \print_IFT // bit = 0 -> no print
+		strb r5, [r4]
+		cmp  r5, #0x00
+		bne  \print_IFT
+	print_comma
+
+	tst r7, #0x00000020 // if T == 1
+	addne r3, #9 // Thumb2 mode
+	bl \print_string // print ARM || Thumb2 mode
+	tst r7, #0x00000020
+	addeq r3, #12
+	print_comma
+
+	bl \print_string // print current mode
+
+	// get_mode_detail:
+	and r6, r7, #0x1F // default <- usr
+	cmp r6, #0x11 // if fiq
+	addeq r3, r3, #4
+	cmp r6, #0x12 // if irq
+	addeq r3, r3, #8
+	cmp r6, #0x13 // if svc
+	addeq r3, r3, #12
+	cmp r6, #0x16 // if mon
+	addeq r3, r3, #16
+	cmp r6, #0x17 // if abt
+	addeq r3, r3, #20
+	cmp r6, #0x1A // if hyp
+	addeq r3, r3, #24
+	cmp r6, #0x1B // if und
+	addeq r3, r3, #28
+	cmp r6, #0x1F // if sys
+	addeq r3, r3, #32
+
+	bl \print_string // print mode detail
+
+	bl \print_string // print (= 0x
+
+	mov r6, #28
+	mov r9, #0x0F
+	\print_cpsr_value:
+		lsr r5, r7, r6
+		and r8, r9, r5
+		cmp r8, #10
+		addlt r8, r8, #zero
+		addge r8, r8, #upper_a
+		strb r8, [r4]
+		print_under_bar r6, #16
+		subs r6, r6, #4
+		bge \print_cpsr_value
+
+	bl \print_string // print line
+
+	b  \done
+
+	\print_string:
+		ldr r2, [r0]
+		and	r2, r2, #0x8
+		cmp	r2, #0x8
+		bne	\print_string
+
+		ldrb r5, [r3], #1
+		strb r5, [r4]
+		cmp  r5, #0x00
+		moveq  pc, lr
+		b	\print_string
+
+	\check_empty:
+		ldr r2, [r0]
+		and	r2, r2, #0x8
+		cmp	r2, #0x8
+		bne	\check_empty
+		mov  pc, lr
+
+
+	\done:
+		ldr r13, =stack
+		ldr r14, [r13, #56]
+		ldr r6, [r13, #64]
+		msr cpsr, r6
+		ldm r13, {r0-r12}
+.ltorg
+
+.endm
+
+.macro print_comma
+	mov r5, #0x2C
+	strb r5, [r4]
+	mov r5, #0x20
+	strb r5, [r4]
+.endm
+
+.macro print_byte constant
+	and r8, r9, r5, lsr \constant
+	cmp r8, #10
+	addlt r8, r8, #zero
+	addge r8, r8, #upper_a
+	strb r8, [r4]
+.endm
+
+.macro print_under_bar reg, constant
+	cmp \reg, \constant
+	moveq r8, #0x5F
+	movne r8, #0x0
+	strb r8, [r4]
+.endm
+
+
+

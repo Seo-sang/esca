@@ -1,0 +1,20 @@
+
+.globl  csd_MMUTable_lv2
+.section .csd_mmu_tbl_lv2,"a"
+
+//  2nd level page table
+csd_MMUTable_lv2:
+/*
+ .word 0x400002
+ .word 0x401002
+ .word 0x402002
+*/
+ .word 0x400002
+ .word 0x402002
+ .word 0x400002
+
+ .rept (0x100 - 3)
+ .word 0x402002
+ .endr
+
+ .end

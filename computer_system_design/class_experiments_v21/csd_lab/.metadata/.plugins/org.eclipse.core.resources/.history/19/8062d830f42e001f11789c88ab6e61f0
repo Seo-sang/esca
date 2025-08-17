@@ -1,0 +1,67 @@
+.global main
+main:
+	// Disable MMU, if enabled
+	mrc	p15, 0, r0, c1, c0, 0
+	bic	r0, r0, #(1 << 0)		// Clear SCTLR'M -> MMU disable
+	mcr	p15, 0, r0, c1, c0, 0
+
+	// Invalidate caches and TLBs
+	mov	r0, #0
+	mcr	p15, 0, r0, c8, c7, 0	// Invalidate TLBs
+	mcr	p15, 0, r0, c7, c5, 0	// Invalidate icache
+	mcr	p15, 0, r0, c7, c5, 6	// Invalidate branch predictor array
+
+	@-----------------------------------------
+	@ Memory initialization with flat mapping
+	@-----------------------------------------
+	// r0: location to store
+	// r2: integer to store
+	ldr r0, =0x400000			// Start location of 12KB
+	ldr r1, =0x403000			// Upper bound location of 12KB
+	ldr r2, =#-1024				// Integer to store in start location
+init_loop:						// Loop for memory initialization
+	cmp r2, #0					// Compare location to store with 0
+	addeq r2, r2, #1			// 0 should be skipped
+	cmp r0, r1					// Compare location to store with upper bound location
+	strlo r2, [r0]				// r0 < r1 -> store integer
+	addlo r0, r0, #4			// r0 < r1 -> update location to store
+	addlo r2, r2, #1			// r0 < r1 -> update integer to store
+	blo init_loop				// r0 < r1 -> loop
+
+	@-----------------------------------------
+	@ Page table setup
+	@-----------------------------------------
+	ldr r0, =page_table2_L1		// Page Table #1 (page_table1_L1) or #2 (page_table2_L1)
+	orr	r0, r0, #0x5b			// Outer-cacheable, WB
+	mcr	15, 0, r0, c2, c0, 0	// Set TTBR0
+
+	// Clear TTBCR'PD0 -> HW-based page table walk using TTBR0
+	mrc p15, 0, r2, c2, c0, 2
+	bic r2, r2, #(1 << 4)
+	mcr p15, 0, r2, c2, c0, 2
+
+	// Enable MMU
+	mrc	p15, 0, r0, c1, c0, 0
+	bic r0, r0, #(1 << 12)  	// Clear SCTLR'I -> I$ disable
+	bic r0, r0, #(1 << 2)   	// Clear SCTLR'C -> $ disable
+	orr r0, r0, #(1 << 0)   	// Set SCTLR'M -> MMU enable
+	mcr	p15, 0, r0, c1, c0, 0
+	dsb					        // Allow MMU to start up
+	isb					        // Flush prefetch buffer
+
+	@-----------------------------------------
+	@ Addition
+	@-----------------------------------------
+	// r0: location to read
+	// r2: sum (addition result)
+	ldr r0, =0x200000			// Start location of 12KB
+	ldr r1, =0x203000			// Upper bound location of 12KB
+	mov r2, #0					// Sum (addition result)
+add_loop:						// Loop for addition
+	cmp r0, r1					// Compare location to read with upper bound location
+	ldrlo r3, [r0]				// r0 < r1 -> read
+	addlo r2, r2, r3			// r0 < r1 -> add
+	addlo r0, r0, #4			// r0 < r1 -> update location to read
+	blo add_loop				// r0 < r1 -> loop
+
+	nop							// Stop here and observe addition result

@@ -1,0 +1,12 @@
+
+State Machine - |assign7|select_display:sd|set_alarm:sa|CS
+Name CS.s0 CS.s2 CS.s1 
+CS.s0 0 0 0 
+CS.s1 1 0 1 
+CS.s2 1 1 0 
+
+State Machine - |assign7|select_display:sd|set_time:st|CS
+Name CS.s0 CS.s2 CS.s1 
+CS.s0 0 0 0 
+CS.s1 1 0 1 
+CS.s2 1 1 0 

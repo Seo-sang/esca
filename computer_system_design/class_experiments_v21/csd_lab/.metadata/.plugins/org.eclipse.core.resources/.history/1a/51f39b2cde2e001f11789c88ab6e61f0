@@ -1,0 +1,16 @@
+.macro MY_MACRO
+	stm sp, {r0 - r14}
+	mov r0, r15					//PC + 8 --> CALCULATE
+	sub r0, #12
+	str r0, [sp, #60]			//check
+	mrs r0, cpsr
+	add r1, sp, #64
+	stm r1, {r0}
+
+	bl 	Uart_debugging			//r5 = stack + 64
+
+	ldr r0,	[r5]
+	msr cpsr, r0
+	sub r5, #64
+	ldm r5, {r0 - r14}
+.endm

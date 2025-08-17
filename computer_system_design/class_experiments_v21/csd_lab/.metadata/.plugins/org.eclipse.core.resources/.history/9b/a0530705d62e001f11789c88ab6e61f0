@@ -1,0 +1,28 @@
+extern void enable_cache();
+extern void disable_cache();
+
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+unsigned volatile char *switches_ptr = (unsigned char *) 0x41210000;
+
+int csd_main()
+{
+	int count;
+	unsigned char switches_status;
+
+	while (1) {
+		switches_status = *switches_ptr;	// read switch values
+		if (switches_status & 0x01) {
+			enable_cache();
+		} else {
+			disable_cache();
+		}
+
+		for (count=0; count < 0x400000; count++) ;
+		*gpio_led = 0xC3;
+
+		for (count=0; count < 0x400000; count++) ;
+		*gpio_led = 0x3C;
+
+	}
+	return 0;
+}

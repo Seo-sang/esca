@@ -1,0 +1,98 @@
+// ------------------------------------------
+//  Author: Prof. Taeweon Suh
+//          Computer Science & Engineering
+//          College of Informatics, Korea Univ.
+//  Date:   May 06, 2020
+// ------------------------------------------
+
+#include "os_init.s"
+
+.extern kernal.c
+.extern interrupt.c
+.align 5
+
+csd_vector_table:
+	b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b csd_IRQ_ISR
+	b .
+
+.global main
+main:
+
+// ---------------------------
+// System Initializations
+// ---------------------------
+
+	// Disable interrupt: CPSR'I = 1
+	cpsID i
+
+	cps #0x12	   	       // IRQ mode
+	ldr	r13,=irq_stack_top // Stack pointer setup for IRQ mode
+
+	cps #0x13		          // supervisor mode
+	ldr	r13,=svc_stack_top // Stack pointer setup for SVC mode
+
+	cps #0x11		          // FIQ mode
+	ldr	r13,=fiq_stack_top // Stack pointer setup for FIQ mode
+
+	cps #0x1F	             // SYS mode
+
+	// Set VBAR (Vector Base Address Register) to my vector table
+	ldr     r0, =csd_vector_table
+	mcr     p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+	// Enable interrupt: CPSR'I = 0
+	cpsIE i
+
+	os_init     // GIC, Timer, UART Initialization
+
+	bl kernal_init
+
+forever:
+	ldr r0, =task_stack
+	ldr r0, =task_stack_top
+	ldr r0, =irq_stack_top
+	ldr r0, =fiq_stack_top
+	b forever
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - Begin
+// ----------------------------
+
+csd_IRQ_ISR:
+	// Capture lr to memory
+	push {r0}
+	ldr	r0, =lr_capture
+	str lr, [r0]
+	pop {r0}
+
+	bl kernal_handle_interrupt
+
+// ----------------------------
+// Interrupt Service Routines (ISRs) - End
+// ----------------------------
+
+.data
+.align 4
+.global task_stack
+.global task_stack_top
+
+irq_stack:     .space 1024
+irq_stack_top:
+fiq_stack:     .space 1024
+fiq_stack_top:
+svc_stack:     .space 1024
+svc_stack_top:
+task_stack:     .space 0x1000
+task_stack_top:
+
+.global lr_capture
+
+lr_capture:	.word

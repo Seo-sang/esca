@@ -1,0 +1,10 @@
+11:27:47 **** Incremental Build of configuration Release for project assignment_system ****
+make all 
+Generating bif file for the system project
+generate_system_bif.bat 63439 C:/sanghyeon/computer_system_design/class_experiments_v21/csd_lab/assign/export/assign/assign.xpfm standalone_domain C:/sanghyeon/computer_system_design/class_experiments_v21/csd_lab/assignment_system/Release/system.bif
+sdcard_gen --xpfm C:/sanghyeon/computer_system_design/class_experiments_v21/csd_lab/assign/export/assign/assign.xpfm --sys_config assign --bif C:/sanghyeon/computer_system_design/class_experiments_v21/csd_lab/assignment_system/Release/system.bif --bitstream C:/sanghyeon/computer_system_design/class_experiments_v21/csd_lab/assignment/_ide/bitstream/SoC_wrapper.bit --elf C:/sanghyeon/computer_system_design/class_experiments_v21/csd_lab/assignment/Release/assignment.elf,ps7_cortexa9_0
+ELF does not exist: C:/sanghyeon/computer_system_design/class_experiments_v21/csd_lab/assignment/Release/assignment.elf
+make: *** [makefile:39: package] Error 1
+
+11:27:49 Build Finished (took 1s.600ms)
+

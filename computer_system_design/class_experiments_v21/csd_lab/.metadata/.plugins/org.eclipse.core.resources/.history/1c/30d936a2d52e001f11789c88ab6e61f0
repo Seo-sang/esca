@@ -1,0 +1,8 @@
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+int csd_main()
+{
+ int count;
+ for (count=0; count < 0x400000; count++) ;
+ *gpio_led = 0xFF - *gpio_led;
+ return 0;
+}

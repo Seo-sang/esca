@@ -1,0 +1,82 @@
+#include "xil_exception.h"
+#define UART_BASE 0xE0001000
+#define HOUR_INDEX_BASE 0
+#define MINUTE_INDEX_BASE 3
+#define SECOND_INDEX_BASE 6
+#define ZERO_ASCII 48
+
+int hour = 0;
+int minute = 0;
+int second = 0;
+
+char time_str[8] = {'0', '0', ':', '0', '0', ':', '0', '0'};
+
+Xil_ExceptionHandler IRQ_handler(void *Data)
+{
+	unsigned int * GICC_IAR  = (unsigned int *) 0xF8F0010C;
+	unsigned int * GICC_EOIR = (unsigned int *) 0xF8F00110;
+
+	unsigned char * UART_FIFO = UART_BASE + 0x00000030;
+	unsigned int * UART_STATUS = UART_BASE + 0x0000002C;
+
+	unsigned int * PRIVATE_STATUS = 0xF8F0060C;
+
+	unsigned int who_requested;
+
+	// Check out who requested the interrupt
+	// by reading Acknowledge Register in GICC
+	who_requested = *GICC_IAR ;
+
+	// Increment 'second' variable by 1
+	// Perform necessary carry-over
+	second++;
+	if (second >= 60)
+	{
+		minute++;
+		second -= 60;
+	}
+	if (minute >= 60)
+	{
+		hour++;
+		minute -= 60;
+	}
+	if (hour >= 24)
+	{
+		hour = 0;
+		minute = 0;
+		second = 0;
+	}
+
+	// update display string
+	time_str[HOUR_INDEX_BASE] = ZERO_ASCII + (hour / 10);
+	time_str[HOUR_INDEX_BASE + 1] = ZERO_ASCII + (hour % 10);
+	time_str[MINUTE_INDEX_BASE] = ZERO_ASCII + (minute / 10);
+	time_str[MINUTE_INDEX_BASE + 1] = ZERO_ASCII + (minute % 10);
+	time_str[SECOND_INDEX_BASE] = ZERO_ASCII + (second / 10);
+	time_str[SECOND_INDEX_BASE + 1] = ZERO_ASCII + (second % 10);
+
+	while ((*UART_STATUS & 8) == 0) {}
+	*UART_FIFO = '\r';
+
+	// display the characters in time_str through UART
+	for(int i = 0; i < 8; i++)
+	{
+		// Wait until TX_RX_FIFO is empty
+		while ((*UART_STATUS & 8) == 0) {}
+		*UART_FIFO = time_str[i];
+	}
+
+	// Clear sticky bit in private timer interrupt status register
+	*PRIVATE_STATUS = 1;
+
+	// Inform GICC that the IRQ service has been completed
+	*GICC_EOIR = who_requested;
+}
+
+void register_exception_handler()
+{
+
+	Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_IRQ_INT,
+			IRQ_handler, NULL);
+
+}

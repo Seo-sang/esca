@@ -1,0 +1,90 @@
+#include "uart_regs.h"
+#include "uart_init.s"
+
+.macro Debug
+      stmfa r13, {r0-r15} // 레지스터 값 보존
+      mrs r0, cpsr // cpsr 값 레지스터에 저장
+      str r0, [sp,#68] // cpsr 값 담은 레지스터 스택에 push
+      UART_init     // UART Initialization
+      ldr r0, =uart_TX_RX_FIFO0 // uart fifo의 주소를 r0에
+      mov r5, #17 // 출력할 레지스터의 개수
+      mov r6, #8 // 레지스터 값은 8자이므로
+      mov r7, #9 // 레지스터 값 한 글자씩 출력할 때 그 값이 9 이하인지 확인하기 위한 상수
+      ldr r10, =string_array // 레지스터 값이 몇 번 레지스터 값인지 알려줄 문자열들의 주소
+      mov r9, #8 // 그 문자열은 모두 8글자로 이뤄짐. 문자열 출력할 때 사용할 상수
+
+	//regPrint
+   	  mov r4, pc; // r4는 regPrint의 주소 저장
+      ldrb r8, [r10], #1 // 문자열의 주소에서 한 byte 꺼내서 r8에 저장, r10은 1 증가
+      strb r8, [r0] // 꺼내온 byte를 fifo에 로드하여 teraterm에 출력
+      subs r9,#1 // 남은 문자열의 문자 개수 1 감소
+      movne pc, r4 // 남았으면 regPrint로 복귀
+      subs r5,#1 // 출력할 레지스터 개수 1 감소
+      moveq pc, r12 // 출력할 레지스터 값이 남지 않았으면 nzcvPrint로
+      ldr r1, [r13, #4]! // r1에 레지스터 값 하나 pop하여 저장
+      mov r6, #8 // 레지스터 값은 8자이므로
+   //wordPrint
+   	  mov r11, pc // r11에 wordPrint의 주소 저장
+      mov r2, #0xF0000000 // 레지스터 값 하나씩 출력하려면 and하여 한 글자씩 뽑아내야 함. and할 상수
+      and r3, r1, r2 // r3에 남아있는 레지스터 값의 글자 중 가장 앞에 있는 것 저장
+      lsr r3, #28 // r3 값 출력하기 위해 오른쪽으로 28비트 쉬프트
+      cmp r3,r7 // 출력할 값을 9와 비교
+      addls r3, #48 // 만약 9 이하였으면 r3에 48만큼 더함 (아스키코드_숫자)
+      addhi r3, #55 // 만약 9 초과였으면 r3에 55만큼 더함 (아스키코드_문자)
+      str r3, [r0] // 아스키코드로 변환한 값을 fifo에 저장하여 출력
+      lsl r1, #4 // 다음 레지스터 값의 글자를 출력하기 위해 레지스터 값을 담은 r1을 왼쪽으로 쉬프트
+      subs r6, #1 // 남은 레지스터 값의 글자수 1 감소
+      moveq r9, #8 // 만약 남은 레지스터 값의 글자수가 없다면 regPrint 단계에서 사용하는 남은 문자열의 문자 개수를 다시 8로
+      moveq pc, r4 // 만약 남은 레지스터 값의 글자수가 없다면 다시 regPrint 단계로
+      mov r12, pc // nzcvPrint의 주소를 r12에 저장
+      movne pc, r11 // 만약 남은 레지스터 값의 글자수가 있다면 다시 wordPrint 단계로(남은 레지스터 값의 글자들 출력하러)
+	// nzcvPrint
+      ldr r1, [r13, #4]! // 스택에서 다음 값인 cpsr 값 꺼내서 r1에 저장(spsr인 셈)
+      msr cpsr_f, r1 // 그 값을 현재 cpsr로
+      movpl r2, #110 // n이 set되지 않아있으면
+      strpl r2, [r0] // n출력
+      movmi r2, #78  // n이 set되어있으면
+      strmi r2, [r0] //	N출력
+      movne r2, #122 // z가 set돼있지 않으면
+      strne r2 , [r0] //z출력
+      moveq r2, #90 //z가 set돼있으면
+      streq r2 , [r0] //Z출력
+      movlo r2, #99 //c가 set돼있지 않으면
+      strlo r2, [r0] //c출력
+      movhs r2, #67 //c가 set돼있으면
+      strhs r2, [r0] //C출력
+      movvc r2, #118 //v가 set돼있지 않으면
+      strvc r2, [r0] //v출력
+      movvs r2, #86 //v가 set돼있으면
+      strvs r2, [r0] //V출력
+      mov r2, #10 // 개행(\n)의 아스키코드 로드
+      str r2, [r0] // 줄바꿈
+      mov r2, #13 // carriage return(\r)의 아스키코드 로드
+      str r2, [r0] // carriage return
+
+      sub r13, #8 // r15는 복원하면 안 되고 자동으로 복원됨
+      ldr r14, [r13] // lr(return address) 복원
+      sub r13, #8 //stack pointer는 코드 완성 후 자동으로 복구되고 현재 값을 pop해야하므로 건들지 않아야 함
+      ldmfa r13!, {r0-r12} // 나머지 레지스터 복구
+.endm
+
+.section .rodata
+string_array:
+.ascii " r0   = "
+.ascii " r1   = "
+.ascii " r2   = "
+.ascii " r3   = "
+.ascii " r4   = "
+.ascii " r5   = "
+.ascii " r6   = "
+.ascii " r7   = "
+.ascii " r8   = "
+.ascii " r9   = "
+.ascii " r10  = "
+.ascii " r11  = "
+.ascii " r12  = "
+.ascii " r13  = "
+.ascii " r14  = "
+.ascii " r15  = "
+.ascii " cpsr = "
+

@@ -1,0 +1,374 @@
+#include "uart_regs.h"
+#include "uart_init.s"
+#include "csd_zynq_peripherals.h"
+
+#define	TIMER_INITIAL	333000
+
+.align 5
+
+csd_vector_table:
+    b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b csd_IRQ_ISR
+	b .
+
+.global main
+
+main:
+
+    cpsID i     // disable interrupt
+
+    cps #0x12   // IRQ mode
+    ldr r13, =irq_stack_top     // stack setup for irq mode
+
+    cps #0x13   // change to supervisor mode
+
+    // Set VBAR (Vector Base Address Register) to my vector table
+    ldr	r0, =csd_vector_table
+    mcr	p15, 0, r0, c12, c0, 0
+    dsb
+    isb
+
+    cpsIE i			// enable interrupt
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - Begin
+// ---------------------------
+
+	// CPU Interface ID Register
+	ldr r0, =GICC_IIDR
+	ldr r3, [r0]
+
+	// CPU Controller Type Register
+	ldr r0, =GICD_TYPER
+	ldr r3, [r0]
+
+	// CPU Binary Pointer Register
+	ldr r0, =GICC_BPR
+	ldr r3, [r0]
+
+	// Distributor Control Register
+	ldr r0, =GICD_CTLR
+	ldr r1, [r0]
+	mov r2, #1       // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	 // Interrupt Set-Enable Register 0
+	ldr r0, =GICD_ISENABLER0
+	ldr r1, [r0]
+	mov r2, #1 << 29   // Enable #29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// According to specifications,
+	// Cortex-A9 supports 5-bit version of priority format [7:3] in secure world
+	// ( 0 -> 8 -> 16 -> 24...)
+
+	// Interrupt Priority Register #7
+	ldr r0, =GICD_PRIOR7
+	ldr r1, [r0]
+	mov r2, #0x10 << 8    // Priority 16 for ID# 29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// CPU Interface Control Register
+	ldr r0, =GICC_CTLR
+	ldr r1, [r0]
+	mov r2, #1        // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+ 	// CPU Interface Interrupt Priority Mask Register
+	ldr r0, =GICC_PMR
+	ldr r1, [r0]
+	mov r2, #0xFF     // Lowest
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - End
+// ---------------------------
+
+// ---------------------------
+// Private Timer setup - Begin
+// ---------------------------
+
+ 	// Private Timer Load Register
+	ldr r0, =PRIVATE_LOAD
+ 	ldr r1, =TIMER_INITIAL
+ 	str r1, [r0]
+
+ 	// Private Timer Control Register
+  	ldr r0, =PRIVATE_CONTROL
+ 	mov r1, #10 << 8   // Prescalar
+ 	orr r1, r1, #7     // IRQ Enable, Auto-Reload, Timer Enable
+ 	str r1, [r0]
+
+// ----------------------------
+// Private Timer setup - End
+// ----------------------------
+
+// ---------------------------
+// UART Configuration - Begin
+// ---------------------------
+	UART_init     // UART Initialization
+	ldr r11, =uart_TX_RX_FIFO0
+	ldr r12, =uart_Channel_sts_reg0
+
+TX_loop:
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r0, [r12]		// read Channel Status Register
+	and	r0, r0, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r0, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	TX_loop			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+// ----------------------------
+// UART Configuration - End
+// ----------------------------
+
+// ----------------------------
+// TCB setup for each user program - Begin
+// ----------------------------
+
+	// cpsr in user mode
+    mrs r2, cpsr        // load cpsr
+    bic r2, r2, #0x1F   // clear mode bits
+    orr r2, r2, #0x10   // set user mode
+
+    // Task1 TCB setup
+    ldr r0, =task1_pointer  // load task1 stack pointer
+    add r0, r0, #52         // move to sp
+    ldr r1, =task1_stack_top    // load task1_stack addr
+    str r1, [r0]            // task1 TCB stack setup
+
+    ldr r0, =task1_TCB      // load task1 TCB addr
+    str r2, [r0], #4        // save SPSR and move to lr
+    ldr r1, =task1_c        // load task1_c addr
+    str r1, [r0]            // set lr return to task1_c
+
+    // Task2 TCB setup
+    ldr r0, =task2_pointer  // load task2 stack pointer
+    add r0, r0, #52         // move to sp
+    ldr r1, =task2_stack_top    // load task1_stack addr
+    str r1, [r0]            // task1 TCB stack setup
+
+    ldr r0, =task2_TCB      // load task2 TCB addr
+    str r2, [r0], #4        // save SPSR and move to lr
+    ldr r1, =task2_c        // load task2_c addr
+    add r1, r1, #4			// next inst
+    str r1, [r0]            // set lr return to task2_c
+
+    // Task3 TCB setup
+    ldr r0, =task3_pointer  // load task3 stack pointer
+    add r0, r0, #52         // move to sp
+    ldr r1, =task3_stack_top    // load task3_stack addr
+    str r1, [r0]            // task3 TCB stack setup
+
+    ldr r0, =task3_TCB      // load task3 TCB addr
+    str r2, [r0], #4        // save SPSR and move to lr
+    ldr r1, =task3_c        // load task3_c addr
+    add r1, r1, #4			// next inst
+    str r1, [r0]            // set lr return to task3_c
+
+// ----------------------------
+// TCB setup for each user program - End
+// ----------------------------
+
+	cps  #0x10   // Change to User Mode
+
+	b task1_c
+
+csd_IRQ_ISR:
+
+    ldr sp, =irq_stack_top      // set sp as IRQ stack
+    stmfd sp!, {r0-r14}^        // save r0-r14 in IRQ stack
+
+    ldr r1, =round_robin_flag   // load round_robin_flag addr
+    ldr r2, [r1]                // load round_robin_flag
+
+    cmp r2, #0					// if flag = 0
+	beq from_task1_to_task2		// branch to from_task1_to_task2
+
+	cmp r2, #1					// if flag = 1
+	beq from_task2_to_task3		// branch to from_task2_to_task3
+
+	cmp r2, #2					// if flag = 2
+	beq from_task3_to_task1		// branch to from_task3_to_task1
+
+from_task1_to_task2:
+
+    // save current task state in task1 TCB
+    ldr r9, =task1_TCB          // load task1_TCB addr
+    mrs r10, spsr				// save cpsr in r10
+    mov r11, lr					// save lr in r11
+    str r10, [r9], #4           // save spsr in task1 TCB and move pointer to lr
+    str r11, [r9]               // save lr in task1 TCB
+    ldmfd sp!, {r0-r11}         // get r0-r11 from IRQ stack
+    mov r12, sp                 // save sp_IRQ in r12
+    ldr sp, =task1_pointer      // sp = task1_pointer
+    stmea sp, {r0-r11}          // save r0-r11 in task1 TCB
+    mov sp, r12                 // restore sp_IRQ
+    ldmfd sp!, {r0-r2}          // get r12-r14 from IRQ stack to r0-r2
+    ldr r10, =task1_pointer     // load task1 pointer addr
+    add r10, r10, #48           // move to r12 in task1 TCB
+    mov sp, r10                 // move sp to r12 in task1 TCB
+    stmea sp, {r0-r2}           // save r12-r14 in task1 TCB
+
+    // update round_robin_flag
+    ldr r0, =round_robin_flag   // load round_robin_flag addr
+    mov r1, #1
+    str r1, [r0]                // update round_robin_flag to 1
+
+    // Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r3, [r0]
+    // Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+    // End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r3, [r0]
+
+    // load task2 TCB
+    ldr r9, =task2_TCB          // load task2 TCB addr
+    ldr r10, [r9]               // load spsr
+    msr spsr, r10               // update spsr
+    add r9, r9, #4              // move to lr
+    ldr lr, [r9]                // load lr
+    ldr sp, =task2_pointer      // load task2 pointer to sp
+    ldmfd sp, {r0-r14}^         // load regs
+
+    subs pc, lr, #4             // branch to task2.c
+
+from_task2_to_task3:
+
+    // save current task state in task2 TCB
+    ldr r9, =task2_TCB          // load task2_TCB addr
+    mrs r10, spsr				// save cpsr in r10
+    mov r11, lr					// save lr in r11
+    str r10, [r9], #4           // save spsr in task2 TCB and move pointer to lr
+    str r11, [r9]               // save lr in task2 TCB
+    ldmfd sp!, {r0-r11}         // get r0-r11 from IRQ stack
+    mov r12, sp                 // save sp_IRQ in r12
+    ldr sp, =task2_pointer      // sp = task2_pointer
+    stmea sp, {r0-r11}          // save r0-r11 in task2 TCB
+    mov sp, r12                 // restore sp_IRQ
+    ldmfd sp!, {r0-r2}          // get r12-r14 from IRQ stack to r0-r2
+    ldr r10, =task2_pointer     // load task2 pointer addr
+    add r10, r10, #48           // move to r12 in task2 TCB
+    mov sp, r10                 // move sp to r12 in task2 TCB
+    stmea sp, {r0-r2}           // save r12-r14 in task2 TCB
+
+    // update round_robin_flag
+    ldr r0, =round_robin_flag   // load round_robin_flag addr
+    mov r1, #2
+    str r1, [r0]                // update round_robin_flag to 2
+
+    // Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r3, [r0]
+    // Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+    // End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r3, [r0]
+
+	// load task3 TCB
+    ldr r9, =task3_TCB          // load task3 TCB addr
+    ldr r10, [r9]               // load spsr
+    msr spsr, r10               // update spsr
+    add r9, r9, #4              // move to lr
+    ldr lr, [r9]                // load lr
+    ldr sp, =task3_pointer      // load task3 pointer to sp
+    ldmfd sp, {r0-r14}^         // load regs
+
+    subs pc, lr, #4             // branch to task3.c
+
+from_task3_to_task1:
+
+    // save current task state in task3 TCB
+    ldr r9, =task3_TCB          // load task3_TCB addr
+    mrs r10, spsr				// save cpsr in r10
+    mov r11, lr					// save lr in r11
+    str r10, [r9], #4           // save spsr in task3 TCB and move pointer to lr
+    str r11, [r9]               // save lr in task3 TCB
+    ldmfd sp!, {r0-r11}         // get r0-r11 from IRQ stack
+    mov r12, sp                 // save sp_IRQ in r12
+    ldr sp, =task3_pointer      // sp = task3 pointer
+    stmea sp, {r0-r11}          // save r0-r11 in task3 TCB
+    mov sp, r12                 // restore sp_IRQ
+    ldmfd sp!, {r0-r2}          // get r12-r14 from IRQ stack to r0-r2
+    ldr r10, =task3_pointer     // load task3 pointer addr
+    add r10, r10, #48           // move to r12 in task3 TCB
+    mov sp, r10                 // move sp to r12 in task3 TCB
+    stmea sp, {r0-r2}           // save r12-r14 in task3 TCB
+
+    // update round_robin_flag
+    ldr r0, =round_robin_flag   // load round_robin_flag addr
+    mov r1, #0
+    str r1, [r0]                // update round_robin_flag to 0
+
+    // Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r3, [r0]
+    // Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+    // End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r3, [r0]
+
+	// load task1 TCB
+    ldr r9, =task1_TCB          // load task1 TCB addr
+    ldr r10, [r9]               // load spsr
+    msr spsr, r10               // update spsr
+    add r9, r9, #4              // move to lr
+    ldr lr, [r9]                // load lr
+    ldr sp, =task1_pointer      // load task1 pointer to sp
+    ldmfd sp, {r0-r14}^         // load regs
+
+    subs pc, lr, #4             // branch to task1.c
+
+.data
+.align 4
+
+irq_stack:      .space 1024
+irq_stack_top:
+
+task1_stack:    .space 1024
+task1_stack_top:
+task2_stack:    .space 1024
+task2_stack_top:
+task3_stack:    .space 1024
+task3_stack_top:
+
+task1_TCB:
+    .word 0,0,0,0,0,0
+task2_TCB:
+    .word 0,0,0,0,0,0
+task3_TCB:
+    .word 0,0,0,0,0,0
+
+round_robin_flag:
+    .word 0
+
+task1_pointer:
+    .word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+task2_pointer:
+    .word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+task3_pointer:
+    .word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

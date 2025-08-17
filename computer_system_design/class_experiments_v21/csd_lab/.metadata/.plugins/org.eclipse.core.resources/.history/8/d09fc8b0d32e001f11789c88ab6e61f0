@@ -1,0 +1,26 @@
+#include <unistd.h>
+#include <stdbool.h>
+unsigned volatile char * gpio_led = (unsigned char *) 0x41200000;
+int csd_main()
+{
+ unsigned int* activeSwitch;
+ activeSwitch = (unsigned int*)0x41210000;
+ bool activate;
+ //Check if switch 0 is active.
+ int count;
+ if (*gpio_led == 0xFF) {
+ activate = false;
+ }
+ else {
+ activate = true;
+ }
+ if (activate == true) {
+ for (count=0; count < 0x400000; count++) ;
+ *gpio_led = 0xFF;
+ }
+ else {
+ for (count=0; count < 0x400000; count++) ;
+ *gpio_led = 0x0;
+ }
+ return 0;
+}

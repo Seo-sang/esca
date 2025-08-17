@@ -1,0 +1,454 @@
+#include "uart_regs.h"
+#define lf 0x0A
+#define cr 0x0D
+
+//.section .text
+//.global UART_degbug
+.macro UART_debug
+	stmfd sp, {r0-r15}
+	sub sp, sp, #64
+	mrs r0, cpsr
+	stmfd sp!, {r0}
+	ldr	r0, =uart_Channel_sts_reg0
+	mov r1, #0
+
+
+reg_loop_\@:
+	add r1, r1, #4
+	ldr r5, [sp, r1] //load rx
+	sub r1, r1, #4
+
+	cmp r1, #60
+	subeq r5, r5, #8
+
+	ldr  r4, =uart_TX_RX_FIFO0
+	mov r3, #0x72 // r3 = "r"
+	bl print_r3_to_r4_\@
+
+	cmp r1, #0x28
+	bge bigger_10_\@
+	mov r3, r1, lsr#2 // r3 = x
+	add r3, r3, #'0' // convert to ascii code
+	bl print_r3_to_r4_\@
+	b smaller_10_\@
+bigger_10_\@:
+	mov r3, #0x1
+	add r3, r3, #'0'
+	bl print_r3_to_r4_\@
+	mov r3, r1, lsr#2
+	sub r3, r3, #0xA
+	add r3, r3, #'0'
+	bl print_r3_to_r4_\@
+smaller_10_\@:
+	mov r3, #' '
+	bl print_r3_to_r4_\@
+
+	mov r3, #'='
+	bl print_r3_to_r4_\@
+
+	mov r3, #'0'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'x'
+	bl print_r3_to_r4_\@
+
+	mov r6, #0x1C
+reg_print_\@:
+	mov r3, r5
+	lsr r3, r3, r6
+	mov r2, #0x0F
+	and r3, r3, r2
+	cmp r3, #0xA
+	addge r3, r3, #'a'
+	subge r3, r3, #0XA
+	addlt r3, r3, #'0'
+	bl print_r3_to_r4_\@
+
+	cmp r6, #0x10
+	moveq r3, #'_' // r3 = '_'
+	bleq print_r3_to_r4_\@
+
+	cmp r6, #0x0
+	subne r6, r6, #4
+	bne reg_print_\@
+
+
+	mov r2, #0x3
+	and r2, r2, r1, lsr#2
+	cmp r2, #0x3
+	beq enter_\@
+
+	mov r3, #','
+	bl print_r3_to_r4_\@
+
+	mov r3, #' '
+	bl print_r3_to_r4_\@
+
+	b no_enter_\@
+
+enter_\@:
+	mov r3, #cr
+	bl print_r3_to_r4_\@
+
+	mov r3, #lf
+	bl print_r3_to_r4_\@
+
+no_enter_\@:
+	cmp  r1, #0x3C
+	addne r1, r1, #4
+	bne  reg_loop_\@
+
+	//print cpsr and mode
+	mov r3, #'c' //r3 = 'c'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'p' //r3 = 'p'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'s' //r3 = 's'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'r' //r3 = 'r'
+	bl print_r3_to_r4_\@
+
+	mov r3, #' '//r3 = ' '
+	bl print_r3_to_r4_\@
+
+	mov r3, #'=' //r3 = '='
+	bl print_r3_to_r4_\@
+
+	mov r3, #' ' //r3 = ' '
+	bl print_r3_to_r4_\@
+
+
+	ldr r6, [sp] // r3 = cpsr
+	mov r7, r6, lsr#28
+	mov r3, #'N' //r6 = 'N'
+	ands r5, r7, #0x8
+	addeq r3, r3, #0x20
+	bl print_r3_to_r4_\@
+
+	mov r3, #'Z' //r6 = 'Z'
+	ands r5, r7, #0x4
+	addeq r3, r3, #0x20
+	bl print_r3_to_r4_\@
+
+	mov r3, #'C' //r6 = 'C'
+	ands r5, r7, #0x2
+	addeq r3, r3, #0x20
+	bl print_r3_to_r4_\@
+
+	mov r3, #'V' //r6 = 'V'
+	ands r5, r7, #0x1
+	addeq r3, r3, #0x20
+	bl print_r3_to_r4_\@
+
+	mov r3, #' '
+	bl print_r3_to_r4_\@
+
+
+	mov r2, #1
+	lsl r2, r2, #24
+	orr r2, r2, #0x20
+	ands r2, r6, r2
+	beq arm_\@
+
+	bne other_\@
+
+arm_\@:
+	mov r3, #'A'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'R'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'M'
+	bl print_r3_to_r4_\@
+
+	mov r3, #' '
+	bl print_r3_to_r4_\@
+
+	mov r3, #'m'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'o'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'d'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'e'
+	bl print_r3_to_r4_\@
+
+	mov r3, #','
+	bl print_r3_to_r4_\@
+
+	mov r3, #'c'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'u'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'r'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'r'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'e'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'n'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'t'
+	bl print_r3_to_r4_\@
+
+	mov r3, #' '
+	bl print_r3_to_r4_\@
+
+	mov r3, #'m'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'o'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'d'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'e'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'='
+	bl print_r3_to_r4_\@
+
+
+	mov r3, r6 //r3 = cpsr
+	and r3, r3 , #0x1F
+	cmp r3, #0x10
+	beq usr_\@
+
+	cmp r3, #0x11
+	beq fiq_\@
+
+	cmp r3, #0x12
+	beq irq_\@
+
+	cmp r3, #0x13
+	beq svc_\@
+
+	cmp r3, #0x16
+	beq mon_\@
+
+	cmp r3, #0x17
+	beq abt_\@
+
+	cmp r3, #0x1A
+	beq hyp_\@
+
+	cmp r3, #0x1B
+	beq und_\@
+
+	cmp r3, #0x1F
+	beq sys_\@
+
+usr_\@:
+	mov r3, #'u'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'s'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'r'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+fiq_\@:
+	mov r3, #'f'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'i'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'q'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+irq_\@:
+	mov r3, #'i'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'r'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'q'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+svc_\@:
+	mov r3, #'s'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'v'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'c'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+mon_\@:
+	mov r3, #'m'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'o'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'n'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+abt_\@:
+	mov r3, #'a'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'b'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'t'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+hyp_\@:
+	mov r3, #'h'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'y'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'p'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+und_\@:
+	mov r3, #'u'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'n'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'d'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+sys_\@:
+	mov r3, #'s'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'y'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'s'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+print_cpsr_\@:
+	mov r3, #'('
+
+	bl print_r3_to_r4_\@
+
+	mov r3, #'='
+	bl print_r3_to_r4_\@
+
+	mov r3, #'0'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'x'
+	bl print_r3_to_r4_\@
+
+
+	mov r5, r6
+	mov r6, #0x1C
+cpsr_print_\@:
+	mov r3, r5
+	lsr r3, r3, r6
+	mov r2, #0x0F
+	and r3, r3, r2
+	cmp r3, #0xA
+	addge r3, r3, #'a'
+	subge r3, r3, #0xA
+	addlt r3, r3, #'0'
+	bl print_r3_to_r4_\@
+
+	cmp r6, #0x10
+	moveq r3, #'_'
+	bleq print_r3_to_r4_\@
+
+	cmp r6, #0x0
+	subne r6, r6, #4
+	bne cpsr_print_\@
+
+
+	mov r3, #')'
+	bl print_r3_to_r4_\@
+
+	mov r3, #lf
+	bl print_r3_to_r4_\@
+
+	mov r3, #cr
+	bl print_r3_to_r4_\@
+
+	b finish_\@
+other_\@:
+	mov r3, #'n'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'o'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'t'
+	bl print_r3_to_r4_\@
+
+	mov r3, #' '
+	bl print_r3_to_r4_\@
+
+	mov r3, #'a'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'r'
+	bl print_r3_to_r4_\@
+
+	mov r3, #'m'
+	bl print_r3_to_r4_\@
+
+	b print_cpsr_\@
+
+
+print_r3_to_r4_\@:
+	ldr r2, [r0]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	print_r3_to_r4_\@
+
+	strb r3, [r4]
+	mov pc, lr
+
+finish_\@:
+	ldmfd sp!, {r0}
+	msr cpsr, r0
+	ldmfd sp!, {r0-r12}
+	add sp, sp, #4
+	ldmfd sp!, {r14}
+	add sp, sp, #4
+	b end_\@
+	.ltorg
+end_\@:
+.endm

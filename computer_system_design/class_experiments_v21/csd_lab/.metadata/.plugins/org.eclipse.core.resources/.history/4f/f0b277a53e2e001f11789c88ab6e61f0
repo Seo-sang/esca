@@ -1,0 +1,501 @@
+#include "uart_regs.h"
+
+.macro debug_macro
+
+debug:
+	stmfd sp!, {r0-r12}
+	add r0, sp, #52	// r13		13*4
+	mov r1, lr		// r14
+	sub r2, pc, #24	// r15		8+4+4+4+4
+	mrs r3, cpsr	// cpsr
+	ldr r4, =backup_reg	// back up
+	mov r5, #0	// reg num
+
+	ldr r12, =uart_Channel_sts_reg0
+	ldr r11, =uart_TX_RX_FIFO0
+	ldr r10, =line	// r10: str 출력
+
+	bl print_str	// ----
+
+	bl loop_reg		// r0~r15
+
+	ldr r10, =str_cpsr	//nzcv
+	bl print_str
+	bl print_cpsr
+
+	bl print_if		//if
+
+	bl print_mode1	//arm
+
+	bl print_mode2	//sys
+
+	bl print_full_cpsr	// cpsr
+
+	ldr r10, =new_line	// ----
+	bl print_str
+
+	ldr r10, =line
+	bl print_str
+
+
+	//restore
+	msr cpsr_all, r3
+	ldr r14, =backup_reg
+	ldmia r14!, {r0-r12}
+	ldr r14, [r14]
+
+	b end
+
+print_str:
+	push {lr}
+	ldrb r9, [r10], #1	// r9: char 출력
+	bl tx_loop
+	cmp r9, #0
+	bne print_str
+
+	pop {lr}
+	mov pc, lr
+
+tx_loop:
+	ldr r8, [r12]
+	and r8, r8, #0x08
+	cmp r8, #0x08
+	bne tx_loop
+
+	strb r9, [r11]
+
+	mov pc, lr
+
+loop_reg:
+	ldmfd sp!, {r6}
+	str r6, [r4], #4	// r6: 저장된 레지스터, r4: 레지스터 백업
+	push {r4}
+
+	//r0~r12
+	push {lr}
+	bl print_reg
+	pop {lr}
+
+	add r5, r5, #1
+	cmp r5, #13
+	popne {r4}
+	bne loop_reg
+
+	//r13
+	push {lr}
+	mov r6, r0
+	bl print_reg
+	add r5, r5, #1
+	pop {lr}
+
+	//r14
+	pop {r4}
+	str r1, [r4]
+
+	push {lr}
+	mov r6, r1
+	bl print_reg
+	add r5, r5, #1
+	pop {lr}
+
+	//r15
+	push {lr}
+	mov r6, r2
+	bl print_reg
+	add r5, r5, #1
+	pop {lr}
+
+	mov pc, lr
+
+print_reg:
+	push {lr}
+
+	ldr r9, =0x72	// "r"
+	bl tx_loop
+
+	mov r8, r5
+	cmp r5, #10
+	ldrge r9, =0x31
+	blge tx_loop
+	subge r8, r5, #10
+
+	add r9, r8, #48	// reg_num
+	bl tx_loop
+
+
+	// " = 0x"
+	ldr r10, =str1
+	bl print_str
+
+	// reg 32-bit
+	ldr r10, =0xF0000000
+	and r9, r10, r6
+	mov r9, r9, lsr #28
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x0F000000
+	and r9, r10, r6
+	mov r9, r9, lsr #24
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x00F00000
+	and r9, r10, r6
+	mov r9, r9, lsr #20
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x000F0000
+	and r9, r10, r6
+	mov r9, r9, lsr #16
+	bl translate
+	bl tx_loop
+
+	mov r9, #0x5F
+	bl tx_loop
+
+	ldr r10, =0x0000F000
+	and r9, r10, r6
+	mov r9, r9, lsr #12
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x00000F00
+	and r9, r10, r6
+	mov r9, r9, lsr #8
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x000000F0
+	and r9, r10, r6
+	mov r9, r9, lsr #4
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x0000000F
+	and r9, r10, r6
+	bl translate
+	bl tx_loop
+
+	cmp r5, #3
+	cmpne r5, #7
+	cmpne r5, #11
+	cmpne r5, #15
+
+	ldreq r10, =new_line
+	ldrne r10, =comma
+	bl print_str
+
+	pop {lr}
+	mov pc, lr
+
+translate:
+	cmp r9, #10
+	addlt r9, r9, #48
+	addge r9, r9, #87
+
+	mov pc, lr
+
+print_cpsr:
+	push {lr}
+	ldr r5, =0xF0000000
+	and r6, r5, r3
+
+	push {lr}
+	mov r7, r6, lsr #31
+	cmp r7, #1
+	ldreq r9, =0x4e
+	ldrne r9, =0x6e
+	bl tx_loop
+	pop {lr}
+
+	push {lr}
+	mov r7, r6, lsr #30
+	and r7, r7, #1
+	cmp r7, #1
+	ldreq r9, =0x5a
+	ldrne r9, =0x7a
+	bl tx_loop
+	pop {lr}
+
+	push {lr}
+	mov r7, r6, lsr #29
+	and r7, r7, #1
+	cmp r7, #1
+	ldreq r9, =0x43
+	ldrne r9, =0x63
+	bl tx_loop
+	pop {lr}
+
+	push {lr}
+	mov r7, r6, lsr #28
+	and r7, r7, #1
+	cmp r7, #1
+	ldreq r9, =0x56
+	ldrne r9, =0x76
+	bl tx_loop
+	pop {lr}
+
+	ldr r10, =comma
+	bl print_str
+
+	pop {lr}
+	mov pc, lr
+
+print_if:
+	push {lr}
+	ldr r5, =0xC0
+	and r6, r5, r3
+
+	push {lr}
+	mov r7, r6, lsr #7
+	cmp r7, #1
+	ldreq r9, =0x49
+	ldrne r9, =0x6e
+	bl tx_loop
+	pop {lr}
+
+	push {lr}
+	mov r7, r6, lsr #6
+	and r7, r7, #1
+	cmp r7, #1
+	ldreq r9, =0x46
+	ldrne r9, =0x66
+	bl tx_loop
+
+	ldr r10, =comma
+	bl print_str
+
+	pop {lr}
+	mov pc, lr
+
+print_mode1:
+	push {lr}
+	ldr r5, =0x01000020
+	and r6, r5, r3
+
+	cmp r6, #0
+	ldreq r10, =arm
+
+	cmp r6, #0x20
+	ldreq r10, =thumb
+
+	cmp r6, #0x01000000
+	ldreq r10, =jazelle
+
+	cmp r6, r5
+	ldreq r10, =thumbee
+
+	bl print_str
+	ldr r10, =str3
+	bl print_str
+
+	pop {lr}
+	mov pc, lr
+
+print_mode2:
+	push {lr}
+
+	ldr r5, =0x01000020
+	and r6, r3, #0x1F
+
+	cmp r6, #0x10
+	ldreq r10, =user
+
+	cmp r6, #0x11
+	ldreq r10, =fiq
+
+	cmp r6, #0x12
+	ldreq r10, =irq
+
+	cmp r6, #0x13
+	ldreq r10, =svc
+
+	cmp r6, #0x16
+	ldreq r10, =monitor
+
+	cmp r6, #0x17
+	ldreq r10, =abort
+
+	cmp r6, #0x1A
+	ldreq r10, =hyp
+
+	cmp r6, #0x1B
+	ldreq r10, =undefined
+
+	cmp r6, #0x1F
+	ldreq r10, =system
+
+	bl print_str
+	ldr r10, =str4
+	bl print_str
+
+	pop {lr}
+	mov pc, lr
+
+print_full_cpsr:
+	push {lr}
+
+	// reg 32-bit
+	ldr r10, =0xF0000000
+	and r9, r10, r3
+	mov r9, r9, lsr #28
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x0F000000
+	and r9, r10, r3
+	mov r9, r9, lsr #24
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x00F00000
+	and r9, r10, r3
+	mov r9, r9, lsr #20
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x000F0000
+	and r9, r10, r3
+	mov r9, r9, lsr #16
+	bl translate
+	bl tx_loop
+
+	mov r9, #0x5F
+	bl tx_loop
+
+	ldr r10, =0x0000F000
+	and r9, r10, r3
+	mov r9, r9, lsr #12
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x00000F00
+	and r9, r10, r3
+	mov r9, r9, lsr #8
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x000000F0
+	and r9, r10, r3
+	mov r9, r9, lsr #4
+	bl translate
+	bl tx_loop
+
+	ldr r10, =0x0000000F
+	and r9, r10, r3
+	bl translate
+	bl tx_loop
+
+	mov r9, #0x29
+	bl tx_loop
+
+	pop {lr}
+	mov pc, lr
+
+end:
+	nop
+
+
+.data
+.align 4
+
+backup_reg:
+	.space 64, 0x0
+
+line:
+	.ascii "-----------------------------------------------------------------------------------------------------"
+	.byte 0x0D
+	.byte 0x0A
+	.byte 0x00
+
+str_cpsr:
+	.ascii "cpsr = "
+	.byte 0x00
+
+new_line:
+	.byte 0x0D
+	.byte 0x0A
+	.byte 0x00
+
+comma:
+	.byte 0x2C
+	.byte 0x20
+	.byte 0x00
+
+str1:
+	.byte 0x20
+	.byte 0x3D
+	.byte 0x20
+	.byte 0x30
+	.byte 0x78
+	.byte 0x00
+
+str2:
+	.byte 0x2C
+	.byte 0x20
+	.byte 0x00
+
+str3:
+	.ascii " mode, current mode = "
+	.byte 0x00
+
+str4:
+	.ascii " (=0x"
+	.byte 0x00
+
+arm:
+	.ascii "ARM"
+	.byte 0x00
+
+thumb:
+	.ascii "Thumb"
+	.byte 0x00
+
+jazelle:
+	.ascii "Jazelle"
+	.byte 0x00
+
+thumbee:
+	.ascii "Thumbee"
+	.byte 0x00
+
+user:
+	.ascii "USR"
+	.byte 0x00
+
+fiq:
+	.ascii "FIQ"
+	.byte 0x00
+
+irq:
+	.ascii "IRQ"
+	.byte 0x00
+
+svc:
+	.ascii "SVC"
+	.byte 0x00
+
+monitor:
+	.ascii "MON"
+	.byte 0x00
+
+abort:
+	.ascii "ABT"
+	.byte 0x00
+
+hyp:
+	.ascii "HYP"
+	.byte 0x00
+
+undefined:
+	.ascii "UND"
+	.byte 0x00
+
+system:
+	.ascii "SYS"
+	.byte 0x00
+
+
+.endm

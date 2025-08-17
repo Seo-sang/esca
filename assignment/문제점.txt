@@ -1,0 +1,4 @@
+next_time 완성
+
+set_time, set_alarm에서 clock이 1 -> 0일때 result가 전달되도록 변경 필요
+CS마다 result, alarm 어떻게 할것인지 output 진리표 만들기(305번줄)

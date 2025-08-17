@@ -1,0 +1,353 @@
+#include "uart_regs.h"
+#include "uart_init.s"
+#include "csd_zynq_peripherals.h"
+
+#define	TIMER_INITIAL	11100
+//333mhz가 1초, 333khz 가 1ms이므로 를 11100 * 30 클럭으로 카운트
+
+.align 5
+
+csd_vector_table:
+	b .
+	b .
+	b .
+	b .
+	b .
+	b .
+	b csd_IRQ_ISR
+	b .
+
+.global main
+main:
+
+	// Disable interrupt: CPSR'I = 1
+	cpsID i
+
+
+	cps #0x13		          // supervisor mode로 설정.
+	ldr	r13,=svc_stack_top // Stack pointer setup for SVC mode
+
+	// Set VBAR (Vector Base Address Register) to my vector table
+	ldr     r0, =csd_vector_table
+	mcr     p15, 0, r0, c12, c0, 0
+	dsb
+	isb
+
+	// Enable interrupt: CPSR'I = 0
+	cpsIE i
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - Begin
+// ---------------------------
+
+	// CPU Interface ID Register
+	ldr r0, =GICC_IIDR
+	ldr r3, [r0]
+
+	// CPU Controller Type Register
+	ldr r0, =GICD_TYPER
+	ldr r3, [r0]
+
+	// CPU Binary Pointer Register
+	ldr r0, =GICC_BPR
+	ldr r3, [r0]
+
+	// Distributor Control Register
+	ldr r0, =GICD_CTLR
+	ldr r1, [r0]
+	mov r2, #1       // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	 // Interrupt Set-Enable Register 0
+	ldr r0, =GICD_ISENABLER0
+	ldr r1, [r0]
+	mov r2, #1 << 29   // Enable #29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// According to specifications,
+	// Cortex-A9 supports 5-bit version of priority format [7:3] in secure world
+	// ( 0 -> 8 -> 16 -> 24...)
+
+	// Interrupt Priority Register #7
+	ldr r0, =GICD_PRIOR7
+	ldr r1, [r0]
+	mov r2, #0x10 << 8    // Priority 16 for ID# 29 (Private Timer)
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+	// CPU Interface Control Register
+	ldr r0, =GICC_CTLR
+	ldr r1, [r0]
+	mov r2, #1        // Enable
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+ 	// CPU Interface Interrupt Priority Mask Register
+	ldr r0, =GICC_PMR
+	ldr r1, [r0]
+	mov r2, #0xFF     // Lowest
+	orr r1, r1, r2
+	str r1, [r0]
+	ldr r3, [r0]
+
+// ---------------------------
+// Generic Interrupt Controller (GIC) setup - End
+// ---------------------------
+
+
+// ---------------------------
+// Private Timer setup - Begin
+// ---------------------------
+
+ 	// Private Timer Load Register
+	ldr r0, =PRIVATE_LOAD
+ 	ldr r1, =TIMER_INITIAL
+ 	str r1, [r0]
+
+ 	// Private Timer Control Register
+  	ldr r0, =PRIVATE_CONTROL
+ 	mov r1, #29 << 8  	// Prescalar
+ 	orr r1, r1, #7 		// IRQ Enable, Auto-Reload, Timer Enable
+ 	str r1, [r0]
+
+// ----------------------------
+// Private Timer setup - End
+// ----------------------------
+
+	UART_init //UART 초기화
+
+// TCB Setup
+
+	ldr r0,=task1_Pointer 	// task1 TCB 설정
+	add r0, r0, #52
+	ldr	r1,=task1_stack_top //4 * 13, R13까지만 스택에 취급, 스택의 탑은 r0 가르키도록
+	str r1, [r0]
+
+	ldr r2,=task1_TCB
+
+	mov r5, #0x10	//cpsr 유저모드로 초기화 위한 값
+	str r5, [r2]
+
+	add r2, r2, #4
+	ldr r3,=task1_c
+	str r3, [r2]	// task1 링크 레지스터 값을 task1_c 코드의 위치로 설정
+
+
+	ldr r0,=task2_Pointer	// task2 TCB 설정
+	add r0, r0, #52
+	ldr	r1,=task2_stack_top
+	str r1, [r0]
+
+	ldr r2,=task2_TCB
+	str r5, [r2]
+
+	add r2, r2, #4
+	ldr r3,=task2_c
+	add r3, r3, #4
+	str r3, [r2]
+
+	ldr r0,=task3_Pointer	// task3 TCB 설정
+	add r0, r0, #52
+	ldr	r1,=task3_stack_top
+	str r1, [r0]
+
+	ldr r2,=task3_TCB
+	str r5, [r2]
+
+	add r2, r2, #4
+	ldr r3,=task3_c
+	add r3, r3, #4
+	str r3, [r2]
+
+	cps  #0x10   // Change to User Mode
+	b task1_c
+
+
+ csd_IRQ_ISR:
+ 	ldr sp,=irq_stack_top	//실행 중이던  task 데이터 저장을 위해 irq 스택에 데이터 저장
+	stmfd sp!, {r0-lr}^	//user mode 레지스터 irq 스택에 저장
+	mrs r10, spsr	// r10 에 spsr 저장
+	mov r11, lr	// r11에 lr 저장
+
+ 	ldr r1, =current_task
+	ldr r2, [r1]	// current task가 실행해야할 task 번호-1. task1로 분기되는건 task1 이 종료됬을 때.
+
+	cmp r2, #0 //1번 태스크가 종료되었으므로 1번 태스크의 정보를 저장하고 2번 태스크를 실행시켜야 함.
+	beq task1
+
+	cmp r2, #1
+	beq task2
+
+	cmp r2, #2
+	beq task3
+
+
+task1:
+	ldr r9,=task1_TCB //TCB에 spsr과 lr 정보 저장
+	str r10, [r9]
+	add r9, r9, #4
+	str r11, [r9]
+
+	ldmfd sp!, {r0-r11}	// irq스택(task1 reg)으로 부터 데이터를 꺼냄
+	mov r12, sp	// irq스택 포인터를 저장
+	ldr sp,=task1_Pointer	// 1번 태스크 포인터를 스택포인터에 저장
+	stmea sp, {r0-r11}	// 바뀐 스택포인터에 11번레지스터까지 저장
+	mov sp, r12	// 원래 스택포인터를  불러옴
+	ldmfd sp!, {r0-r2}	// irq스택으로부터 r12, sp, lr 값을 읽음
+	ldr r10,=task1_Pointer
+	add r10, r10, #48	// 10번 레지스터가 1번 태스크 tcb를 가리킴
+	mov sp, r10
+	stmea sp, {r0-r2}	// 0부터 2번레지스터를 스택에 저장
+
+	ldr r1, =current_task
+	mov r2, #1
+	str r2, [r1]
+
+	// Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r3, [r0]
+
+	// Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+
+ 	// End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r3, [r0]
+
+	ldr r9,=task2_TCB //다음 Task2 실행을 위해 데이터 복원
+	ldr r10, [r9]
+	msr spsr, r10 //spsr 설정
+	add r9, r9, #4
+	ldr lr, [r9] //task2의 lr 복원
+	ldr sp,=task2_Pointer //task2의 레지스터 복원을 위한 sp값 설정
+	ldmfd sp, {r0-lr}^ //task2의 user mode 레지스터 복원
+	subs pc, lr, #4	// task2 실행하던 지점부터 실행
+
+
+task2:
+	ldr r9,=task2_TCB
+	str r10, [r9]
+	add r9, r9, #4
+	str r11, [r9]
+
+	ldmfd sp!, {r0-r11}
+	mov r12, sp
+	ldr sp,=task2_Pointer
+	stmea sp, {r0-r11}
+	mov sp, r12
+	ldmfd sp!, {r0-r2}
+	ldr r10,=task2_Pointer
+	add r10, r10, #48
+	mov sp, r10
+	stmea sp, {r0-r2}
+
+	ldr r1, =current_task
+	mov r2, #2
+	str r2, [r1]
+
+	// Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r3, [r0]
+
+	// Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+
+ 	// End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r3, [r0]
+
+	ldr r9,=task3_TCB
+	ldr r10, [r9]
+	msr spsr, r10
+	add r9, r9, #4
+	ldr lr, [r9]
+	ldr sp,=task3_Pointer
+	ldmfd sp, {r0-lr}^
+	subs pc, lr, #4 			// task3 실행
+
+task3:
+	ldr r9,=task3_TCB
+	str r10, [r9]
+	add r9, r9, #4
+	str r11, [r9]
+
+	ldmfd sp!, {r0-r11}
+	mov r12, sp
+	ldr sp,=task3_Pointer
+	stmea sp, {r0-r11}
+	mov sp, r12
+	ldmfd sp!, {r0-r2}
+	ldr r10,=task3_Pointer
+	add r10, r10, #48
+	mov sp, r10
+	stmea sp, {r0-r2}
+
+	ldr r1, =current_task
+	mov r2, #0
+	str r2, [r1]
+
+	// Interrupt Ack
+  	ldr r0, =GICC_IAR
+	ldr r3, [r0]
+
+	// Clear Interrupt Status bit
+  	ldr r0, =PRIVATE_STATUS
+  	mov r1, #1
+	str r1, [r0]
+
+ 	// End-of-Interrupt
+  	ldr r0, =GICC_EOIR
+	str r3, [r0]
+
+	ldr r9,=task1_TCB
+	ldr r10, [r9]
+	msr spsr, r10
+	add r9, r9, #4
+	ldr lr, [r9]
+	ldr sp,=task1_Pointer
+	ldmfd sp, {r0-lr}^
+	subs pc, lr, #4 			// task1 실행
+
+
+.data
+.align 4
+
+irq_stack:     .space 1024
+irq_stack_top:
+fiq_stack:     .space 1024
+fiq_stack_top:
+svc_stack:     .space 1024
+svc_stack_top:
+
+task1_stack:     .space 1024
+task1_stack_top:
+task2_stack:     .space 1024
+task2_stack_top:
+task3_stack:     .space 1024
+task3_stack_top:
+
+task1_TCB:
+	.word 0,0
+task1_Pointer:
+	.word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+task2_TCB:
+	.word 0,0
+task2_Pointer:
+	.word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+task3_TCB:
+	.word 0,0
+task3_Pointer:
+	.word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+current_task:
+	.word 0

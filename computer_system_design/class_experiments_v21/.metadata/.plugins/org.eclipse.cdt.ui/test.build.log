@@ -1,0 +1,40 @@
+17:31:48 **** Build of configuration Debug for project test ****
+make all 
+C:/Xilinx/Vitis/2021.1/gnuwin/bin/make --no-print-directory pre-build
+a9-linaro-pre-build-step
+' '
+C:/Xilinx/Vitis/2021.1/gnuwin/bin/make --no-print-directory main-build
+'Building file: ../src/platform.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/platform.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/Users/esca/Desktop/computer_system_design/class_experiments_v21/csd_platform/export/csd_platform/sw/csd_platform/standalone_domain/bspinclude/include -MMD -MP -MF"src/platform.d" -MT"src/platform.o" -o "src/platform.o" "../src/platform.c"
+'Finished building: ../src/platform.c'
+' '
+'Building file: ../src/uart_echo.S'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/uart_echo.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/Users/esca/Desktop/computer_system_design/class_experiments_v21/csd_platform/export/csd_platform/sw/csd_platform/standalone_domain/bspinclude/include -MMD -MP -MF"src/uart_echo.d" -MT"src/uart_echo.o" -o "src/uart_echo.o" "../src/uart_echo.S"
+'Finished building: ../src/uart_echo.S'
+' '
+'Building file: ../src/uart_init.s'
+'Invoking: ARM v7 gcc assembler'
+arm-none-eabi-gcc -c  -o"src/uart_init.o" "../src/uart_init.s"
+'Finished building: ../src/uart_init.s'
+' '
+'Building file: ../src/uart_main.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/uart_main.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/Users/esca/Desktop/computer_system_design/class_experiments_v21/csd_platform/export/csd_platform/sw/csd_platform/standalone_domain/bspinclude/include -MMD -MP -MF"src/uart_main.d" -MT"src/uart_main.o" -o "src/uart_main.o" "../src/uart_main.c"
+'Finished building: ../src/uart_main.c'
+' '
+'Building target: test.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LC:/Users/esca/Desktop/computer_system_design/class_experiments_v21/csd_platform/export/csd_platform/sw/csd_platform/standalone_domain/bsplib/lib -o "test.elf"  ./src/platform.o ./src/uart_echo.o ./src/uart_init.o ./src/uart_main.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+'Finished building target: test.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size test.elf  |tee "test.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  19388	   1352	  22568	  43308	   a92c	test.elf
+'Finished building: test.elf.size'
+' '
+
+17:31:50 Build Finished (took 1s.561ms)
+

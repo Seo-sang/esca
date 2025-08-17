@@ -1,0 +1,262 @@
+|assign5
+SW[0] => won[0].IN1
+SW[1] => won[1].IN1
+SW[2] => won[2].IN1
+SW[3] => coffee.IN1
+SW[4] => change.IN1
+SW[5] => ~NO_FANOUT~
+SW[6] => ~NO_FANOUT~
+SW[7] => ~NO_FANOUT~
+SW[8] => ~NO_FANOUT~
+SW[9] => reset.IN7
+CLOCK_50 => clk.IN7
+HEX3_D[0] << display_logic:hex3.out
+HEX3_D[1] << display_logic:hex3.out
+HEX3_D[2] << display_logic:hex3.out
+HEX3_D[3] << display_logic:hex3.out
+HEX3_D[4] << display_logic:hex3.out
+HEX3_D[5] << display_logic:hex3.out
+HEX3_D[6] << display_logic:hex3.out
+HEX1_D[0] << display_logic:hex1.out
+HEX1_D[1] << display_logic:hex1.out
+HEX1_D[2] << display_logic:hex1.out
+HEX1_D[3] << display_logic:hex1.out
+HEX1_D[4] << display_logic:hex1.out
+HEX1_D[5] << display_logic:hex1.out
+HEX1_D[6] << display_logic:hex1.out
+HEX0_D[0] << display_logic:hex0.out
+HEX0_D[1] << display_logic:hex0.out
+HEX0_D[2] << display_logic:hex0.out
+HEX0_D[3] << display_logic:hex0.out
+HEX0_D[4] << display_logic:hex0.out
+HEX0_D[5] << display_logic:hex0.out
+HEX0_D[6] << display_logic:hex0.out
+
+
+|assign5|one_pulse:op_won1
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+clk => CS[0].CLK
+clk => CS[1].CLK
+IN => Mux0.IN2
+IN => Mux0.IN3
+IN => CS.DATAB
+OUT <= OUT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|one_pulse:op_won5
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+clk => CS[0].CLK
+clk => CS[1].CLK
+IN => Mux0.IN2
+IN => Mux0.IN3
+IN => CS.DATAB
+OUT <= OUT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|one_pulse:op_won10
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+clk => CS[0].CLK
+clk => CS[1].CLK
+IN => Mux0.IN2
+IN => Mux0.IN3
+IN => CS.DATAB
+OUT <= OUT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|one_pulse:op_coffee
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+clk => CS[0].CLK
+clk => CS[1].CLK
+IN => Mux0.IN2
+IN => Mux0.IN3
+IN => CS.DATAB
+OUT <= OUT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|one_pulse:op_change
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+clk => CS[0].CLK
+clk => CS[1].CLK
+IN => Mux0.IN2
+IN => Mux0.IN3
+IN => CS.DATAB
+OUT <= OUT.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|vending_logic:vl
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+clk => CS~1.DATAIN
+coffee => NCS2.s0.OUTPUTSELECT
+coffee => NCS2.s1.OUTPUTSELECT
+coffee => NCS2.s2.OUTPUTSELECT
+coffee => NCS2.s3.OUTPUTSELECT
+coffee => NCS2.s4.OUTPUTSELECT
+coffee => NCS2.s5.OUTPUTSELECT
+coffee => NCS2.s6.OUTPUTSELECT
+coffee => NCS2.s7.OUTPUTSELECT
+coffee => NCS2.s8.OUTPUTSELECT
+coffee => NCS2.s9.OUTPUTSELECT
+coffee => NCS2.s10.OUTPUTSELECT
+coffee => NCS2.s11.OUTPUTSELECT
+coffee => NCS2.s12.OUTPUTSELECT
+coffee => NCS2.s13.OUTPUTSELECT
+coffee => NCS2.s14.OUTPUTSELECT
+coffee => NCS2.s15.OUTPUTSELECT
+coffee => NCS2.s16.OUTPUTSELECT
+coffee => NCS2.s17.OUTPUTSELECT
+coffee => NCS2.s18.OUTPUTSELECT
+coffee => NCS2.s19.OUTPUTSELECT
+coffee => NCS2.s20.OUTPUTSELECT
+coffee => comb.IN1
+coffee => coffee_add.IN1
+coffee => comb.IN1
+change => NCS3.s0.OUTPUTSELECT
+change => NCS3.s1.OUTPUTSELECT
+change => NCS3.s2.OUTPUTSELECT
+change => NCS3.s3.OUTPUTSELECT
+change => NCS3.s4.OUTPUTSELECT
+change => NCS3.s5.OUTPUTSELECT
+change => NCS3.s6.OUTPUTSELECT
+change => NCS3.s7.OUTPUTSELECT
+change => NCS3.s8.OUTPUTSELECT
+change => NCS3.s9.OUTPUTSELECT
+change => NCS3.s10.OUTPUTSELECT
+change => NCS3.s11.OUTPUTSELECT
+change => NCS3.s12.OUTPUTSELECT
+change => NCS3.s13.OUTPUTSELECT
+change => NCS3.s14.OUTPUTSELECT
+change => NCS3.s15.OUTPUTSELECT
+change => NCS3.s16.OUTPUTSELECT
+change => NCS3.s17.OUTPUTSELECT
+change => NCS3.s18.OUTPUTSELECT
+change => NCS3.s19.OUTPUTSELECT
+change => NCS3.s20.OUTPUTSELECT
+WON[0] => Decoder0.IN2
+WON[0] => Equal0.IN5
+WON[0] => Equal1.IN5
+WON[1] => Decoder0.IN1
+WON[1] => Decoder1.IN1
+WON[1] => Equal0.IN4
+WON[1] => Equal1.IN4
+WON[2] => Decoder0.IN0
+WON[2] => Decoder1.IN0
+WON[2] => Equal0.IN3
+WON[2] => Equal1.IN3
+WON[2] => Selector19.IN15
+WON[2] => Selector19.IN16
+WON[2] => Selector19.IN17
+WON[2] => Selector19.IN18
+HEX1[0] <= WideOr37.DB_MAX_OUTPUT_PORT_TYPE
+HEX1[1] <= HEX1[1].DB_MAX_OUTPUT_PORT_TYPE
+HEX1[2] <= <GND>
+HEX1[3] <= <GND>
+HEX0[0] <= WideOr41.DB_MAX_OUTPUT_PORT_TYPE
+HEX0[1] <= WideOr40.DB_MAX_OUTPUT_PORT_TYPE
+HEX0[2] <= WideOr39.DB_MAX_OUTPUT_PORT_TYPE
+HEX0[3] <= WideOr38.DB_MAX_OUTPUT_PORT_TYPE
+coffee_add <= coffee_add$latch.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|dispense_coffee:dc
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+reset => CS.OUTPUTSELECT
+clk => CS~1.DATAIN
+coffee => Selector0.IN3
+coffee => Selector1.IN3
+coffee => Selector2.IN3
+coffee => Selector3.IN3
+coffee => Selector4.IN3
+coffee => Selector5.IN3
+coffee => Selector6.IN3
+coffee => Selector7.IN3
+coffee => Selector8.IN4
+coffee => Selector4.IN1
+coffee => Selector5.IN1
+coffee => Selector6.IN1
+coffee => Selector7.IN1
+coffee => Selector3.IN1
+coffee => Selector2.IN1
+coffee => Selector1.IN1
+coffee => Selector0.IN1
+coffee => CS.DATAB
+HEX3[0] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[1] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[2] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+HEX3[3] <= HEX3.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|display_logic:hex3
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|display_logic:hex1
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|assign5|display_logic:hex0
+in[0] => Decoder0.IN3
+in[1] => Decoder0.IN2
+in[2] => Decoder0.IN1
+in[3] => Decoder0.IN0
+out[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+

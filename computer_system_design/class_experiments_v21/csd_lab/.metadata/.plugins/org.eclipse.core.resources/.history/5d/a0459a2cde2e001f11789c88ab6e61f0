@@ -1,0 +1,451 @@
+
+.macro Debugger
+
+	push {r0-r12} // push registers
+	sub r0, pc, #12	// pc when macro called
+	push {r0}		// push pc
+	push {r14}		// push lr
+	add r0, sp, #60		// sp when macro called
+	push {r0}			// push sp
+	mrs r0, cpsr_all	// r0 = cpsr
+	push {r0}			// push cpsr value
+	// stack content : lowest <- cpsr, r13(sp), r14(lr), r15(pc), r0~r12 -> highest
+	mov r8, sp			// r8 = stack base
+
+	ldr	r10, =uart_Channel_sts_reg0	// r10 = UART status reg
+	ldr r11, =uart_TX_RX_FIFO0 		// r11 = UART TxFIFO
+
+	mov r2, #0	// r2 = reg number(start from r0)
+	mov r4, #16	// r4 = value to add to stack base (r8 + #20 -> address of r0)
+
+	// register usage
+	// r0 = data to send via UART, r1 = register value (loaded from stack), r2 = register number, r3 = shift amount, r4 = offset added to stack base(r8), r5 = used for loading big constant
+	// r8 = base of stack for debugging, r9 = empty checker, r10 = address of UART status reg, r11 = address of UART TxFIFO reg
+
+	b debug_reg_0to9_\@
+
+send_hex_\@: 	// send hex value
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r9, [r10]		// read Channel Status Register
+	and	r9, r9, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r9, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	send_hex_\@		// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+	mov r0, #0x30
+	strb r0, [r11]		// send "0"
+	mov r0, #0x78
+	strb r0, [r11]		// send "x"
+	mov r3, #28 		// r3 = shift amount
+send_hex_loop_\@:
+	// r1 = reg data
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r9, [r10]		// read Channel Status Register
+	and	r9, r9, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r9, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	send_hex_loop_\@		// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+	lsr r0, r1, r3
+	and r0, r0, #0x0000000F	// lower 4-bit left
+	cmp r0, #10
+	addlo r0, r0, #48	// ASCII of (0, 1, ... , 9)
+	addhs r0, r0, #87	// ASCII of (a, b, ...., f)
+	strb r0, [r11]		// send ascii number of hex value
+
+	sub r3, r3, #4
+	cmp r3, #12			// sent 4 hex?
+	moveq r0, #0x5f		// "_" in ascii
+	streqb r0, [r11] 	// send "_"
+	cmp r3, #-4			// sent 8 hex?
+	bne send_hex_loop_\@
+	mov pc, lr		// return to the caller
+
+send_ascii_\@:		// send ascii value
+	// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r9, [r10]		// read Channel Status Register
+	and	r9, r9, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r9, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	send_ascii_\@	// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+	strb r0, [r11]
+	mov  pc, lr			// return to the caller
+
+debug_reg_0to9_\@:		// send register data r0~r9
+	ldr r1, [r8, r4]	// r1 = register data
+
+	mov r0, #0x72
+	bl send_ascii_\@	// send "r"
+	mov r0, r2			// r2 = reg number
+	add r0, r0, #0x30
+	bl send_ascii_\@	// send reg number
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+	mov r0, #0x3d
+	bl send_ascii_\@  	// send "="
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+
+	bl send_hex_\@		// send hex value of the register
+
+	mov r0, #0x2c
+	bl send_ascii_\@	// send ","
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+
+	add r2, r2, #1
+	add r4, r4, #4			// update r4
+	cmp r2, #4				// r0~r3 sent?
+	moveq r0, #0xd 			// 0xd (13) is carriage return in ASCII
+	bleq send_ascii_\@		// send carriage return
+	moveq r0, #0xa 			// 0xa (10) is linefeed in ASCII
+	bleq send_ascii_\@		// send linefeed
+	cmp r2, #8				// r4~r7 sent?
+	moveq r0, #0xd 			// 0xd (13) is carriage return in ASCII
+	bleq send_ascii_\@		// send carriage return
+	moveq r0, #0xa 			// 0xa (10) is linefeed in ASCII
+	bleq send_ascii_\@		// send linefeed
+	cmp r2, #10				// r0~r9 sent?
+	bne debug_reg_0to9_\@		// send next register
+	beq debug_reg_10to15_\@		// send register(r10~r15)
+
+debug_reg_10to15_\@:
+	ldr r1, [r8, r4]	// r1 = register data
+
+	mov r0, #0x72
+	bl send_ascii_\@	// send "r"
+	mov r0, #0x31
+	bl send_ascii_\@	// send "1"
+	mov r0, r2			// r2 = reg number
+	sub r0, r0, #10		// unit digit of reg number
+	add r0, r0, #0x30
+	bl send_ascii_\@	// send unit digit of reg number
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+	mov r0, #0x3d
+	bl send_ascii_\@  	// send "="
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+
+	bl send_hex_\@		// send hex value of the register
+
+	mov r0, #0x2c
+	bl send_ascii_\@	// send ","
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+
+	add r2, r2, #1
+	add r4, r4, #4
+	cmp r4, #68					// if r12(address=r8+#64) sent,
+	moveq r4, #4				// update r4 for r13 (address=r8+#4)
+	cmp r2, #12					// r8~r11 sent?
+	moveq r0, #0xd 				// 0xd (13) is carriage return in ASCII
+	bleq send_ascii_\@			// send carriage return
+	moveq r0, #0xa 				// 0xa (10) is linefeed in ASCII
+	bleq send_ascii_\@			// send linefeed
+	cmp r2, #16					// r0~r15 sent?
+	bne debug_reg_10to15_\@		// send next register
+	moveq r0, #0xd 				// 0xd (13) is carriage return in ASCII
+	bleq send_ascii_\@			// send carriage return
+	moveq r0, #0xa 				// 0xa (10) is linefeed in ASCII
+	bleq send_ascii_\@			// send linefeed
+	moveq r4, #0				// update r4 for cpsr(address=r8+#0)
+	beq debug_cpsr_\@			// send cpsr
+
+	.LTORG
+
+debug_cpsr_\@: 		// send cpsr data
+	ldr r1, [r8]	// r1 = cpsr data
+
+	mov r0, #0x63
+	bl send_ascii_\@	// send "c"
+	mov r0, #0x70
+	bl send_ascii_\@	// send "p"
+	mov r0, #0x73
+	bl send_ascii_\@	// send "s"
+	mov r0, #0x72
+	bl send_ascii_\@	// send "r"
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+	mov r0, #0x3d
+	bl send_ascii_\@  	// send "="
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+	and r0, r10, #0x80000000
+	cmp r0, #0x800000000
+	moveq r0, #0x4e		// "N"
+	movne r0, #0x6e		// "n"
+	bl send_ascii_\@	// send "N" or "n"
+	and r0, r1, #0x40000000
+	cmp r0, #0x400000000
+	moveq r0, #0x5a		// "Z"
+	movne r0, #0x7a		// "z"
+	bl send_ascii_\@	// send "Z" or "z"
+	and r0, r1, #0x20000000
+	cmp r0, #0x200000000
+	moveq r0, #0x43		// "C"
+	movne r0, #0x63		// "c"
+	bl send_ascii_\@	// send "C" or "c"
+	and r0, r1, #0x10000000
+	cmp r0, #0x100000000
+	moveq r0, #0x56		// "V"
+	movne r0, #0x76		// "v"
+	bl send_ascii_\@	// send "V" or "v"
+	mov r0, #0x2c
+	bl send_ascii_\@	// send ","
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+
+	and r0, r1, #0x00000100
+	cmp r0, #0x00000100
+	moveq r0, #0x41
+	bleq send_ascii_\@	// send "A"
+	and r0, r1, #0x00000080
+	cmp r0, #0x00000080
+	moveq r0, #0x49
+	bleq send_ascii_\@	// send "I"
+	and r0, r1, #0x000040
+	cmp r0, #0x00000040
+	moveq r0, #0x46
+	bleq send_ascii_\@	// send "F"
+	mov r0, #0x2c
+	bl send_ascii_\@	// send ","
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+
+	bl send_isetstate_\@	// send isetstate
+
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+	mov r0, #0x6d
+	bl send_ascii_\@	// send "m"
+	mov r0, #0x6f
+	bl send_ascii_\@	// send "o"
+	mov r0, #0x64
+	bl send_ascii_\@	// send "d"
+	mov r0, #0x65
+	bl send_ascii_\@	// send "e"
+	mov r0, #0x2c
+	bl send_ascii_\@	// send ","
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+
+	mov r0, #0x63
+	bl send_ascii_\@	// send "c"
+	mov r0, #0x75
+	bl send_ascii_\@	// send "u"
+	mov r0, #0x72
+	bl send_ascii_\@	// send "r"
+	mov r0, #0x72
+	bl send_ascii_\@	// send "r"
+	mov r0, #0x65
+	bl send_ascii_\@	// send "e"
+	mov r0, #0x6e
+	bl send_ascii_\@	// send "n"
+	mov r0, #0x74
+	bl send_ascii_\@	// send "t"
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+	mov r0, #0x6d
+	bl send_ascii_\@	// send "m"
+	mov r0, #0x6f
+	bl send_ascii_\@	// send "o"
+	mov r0, #0x64
+	bl send_ascii_\@	// send "d"
+	mov r0, #0x65
+	bl send_ascii_\@	// send "e"
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+	mov r0, #0x3d
+	bl send_ascii_\@	// send "="
+	mov r0, #0x20
+	bl send_ascii_\@	// send " " (space)
+
+	bl send_pmode_\@	// send processor mode
+
+	mov r0, #0x28
+	bl send_ascii_\@	// send "("
+	mov r0, #0x3d
+	bl send_ascii_\@	// send "="
+
+	bl send_hex_\@		// send hex value of cpsr
+
+	mov r0, #0x29
+	bl send_ascii_\@	// send ")"
+	mov r0, #0xd 		// 0xd (13) is carriage return in ASCII
+	bl send_ascii_\@	// send carriage return
+	mov r0, #0xa 		// 0xa (10) is linefeed in ASCII
+	bl send_ascii_\@	// send linefeed
+	mov r0, #0xa 		// 0xa (10) is linefeed in ASCII
+	bl send_ascii_\@	// send linefeed
+
+	b end_macro_\@
+
+	.LTORG
+
+send_isetstate_\@:
+	push {lr}
+	ldr r5, =#0x01000020
+	and r0, r1, r5		// masking J, T bits
+	cmp r0, #0x00000000
+	beq send_isetstate_arm_\@
+	cmp r0, #0x00000020
+	beq send_isetstate_thumb_\@
+	cmp r0, #0x01000000
+	beq send_isetstate_jazelle_\@
+	cmp r0, r5
+	beq send_isetstate_thumbee_\@
+send_isetstate_arm_\@:
+	mov r0, #0x41
+	bl send_ascii_\@	// send "A"
+	mov r0, #0x52
+	bl send_ascii_\@	// send "R"
+	mov r0, #0x4d
+	bl send_ascii_\@	// send "M"
+	pop {pc}			// return to debug_cpsr_\@
+send_isetstate_thumb_\@:
+	mov r0, #0x54
+	bl send_ascii_\@	// send "T"
+	mov r0, #0x68
+	bl send_ascii_\@	// send "h"
+	mov r0, #0x75
+	bl send_ascii_\@	// send "u"
+	mov r0, #0x6d
+	bl send_ascii_\@	// send "m"
+	mov r0, #0x62
+	bl send_ascii_\@	// send "b"
+	pop {pc}			// return to debug_cpsr_\@
+send_isetstate_jazelle_\@:
+	mov r0, #0x4a
+	bl send_ascii_\@	// send "J"
+	mov r0, #0x61
+	bl send_ascii_\@	// send "a"
+	mov r0, #0x7a
+	bl send_ascii_\@	// send "z"
+	mov r0, #0x65
+	bl send_ascii_\@	// send "e"
+	mov r0, #0x6c
+	bl send_ascii_\@	// send "l"
+	mov r0, #0x6c
+	bl send_ascii_\@	// send "l"
+	mov r0, #0x65
+	bl send_ascii_\@	// send "e"
+	pop {pc}			// return to debug_cpsr_\@
+send_isetstate_thumbee_\@:
+	mov r0, #0x54
+	bl send_ascii_\@	// send "T"
+	mov r0, #0x68
+	bl send_ascii_\@	// send "h"
+	mov r0, #0x75
+	bl send_ascii_\@	// send "u"
+	mov r0, #0x6d
+	bl send_ascii_\@	// send "m"
+	mov r0, #0x62
+	bl send_ascii_\@	// send "b"
+	mov r0, #0x45
+	bl send_ascii_\@	// send "E"
+	mov r0, #0x45
+	bl send_ascii_\@	// send "E"
+	pop {pc}			// return to debug_cpsr_\@
+
+send_pmode_\@:
+	push {lr}
+	and r0, r1, #0x0000000F	// masking Mode bits[3:0]
+	cmp r0, #0b0000			// mode bits : 0000
+	beq send_pmode_usr_\@
+	cmp r0, #0b0001			// mode bits : 0001
+	beq send_pmode_fiq_\@
+	cmp r0, #0b0010			// mode bits : 0010
+	beq send_pmode_irq_\@
+	cmp r0, #0b0011			// mode bits : 0011
+	beq send_pmode_svc_\@
+	cmp r0, #0b0110			// mode bits : 0110
+	beq send_pmode_mon_\@
+	cmp r0, #0b0111			// mode bits : 0111
+	beq send_pmode_abt_\@
+	cmp r0, #0b1010			// mode bits : 1010
+	beq send_pmode_hyp_\@
+	cmp r0, #0b1011			// mode bits : 1011
+	beq send_pmode_und_\@
+	cmp r0, #0b1111			// mode bits : 1111
+	beq send_pmode_sys_\@
+send_pmode_usr_\@:
+	mov r0, #0x55
+	bl send_ascii_\@	// send "U"
+	mov r0, #0x53
+	bl send_ascii_\@	// send "S"
+	mov r0, #0x52
+	bl send_ascii_\@	// send "R"
+	pop {pc}			// return to debug_cpsr_\@
+send_pmode_fiq_\@:
+	mov r0, #0x46
+	bl send_ascii_\@	// send "F"
+	mov r0, #0x49
+	bl send_ascii_\@	// send "I"
+	mov r0, #0x51
+	bl send_ascii_\@	// send "Q"
+	pop {pc}			// return to debug_cpsr_\@
+send_pmode_irq_\@:
+	mov r0, #0x49
+	bl send_ascii_\@	// send "I"
+	mov r0, #0x52
+	bl send_ascii_\@	// send "R"
+	mov r0, #0x51
+	bl send_ascii_\@	// send "Q"
+	pop {pc}			// return to debug_cpsr_\@
+send_pmode_svc_\@:
+	mov r0, #0x53
+	bl send_ascii_\@	// send "S"
+	mov r0, #0x56
+	bl send_ascii_\@	// send "V"
+	mov r0, #0x43
+	bl send_ascii_\@	// send "C"
+	pop {pc}			// return to debug_cpsr_\@
+send_pmode_mon_\@:
+	mov r0, #0x4d
+	bl send_ascii_\@	// send "M"
+	mov r0, #0x4f
+	bl send_ascii_\@	// send "O"
+	mov r0, #0x4e
+	bl send_ascii_\@	// send "N"
+	pop {pc}			// return to debug_cpsr_\@
+send_pmode_abt_\@:
+	mov r0, #0x41
+	bl send_ascii_\@	// send "A"
+	mov r0, #0x42
+	bl send_ascii_\@	// send "B"
+	mov r0, #0x54
+	bl send_ascii_\@	// send "T"
+	pop {pc}			// return to debug_cpsr_\@
+send_pmode_hyp_\@:
+	mov r0, #0x48
+	bl send_ascii_\@	// send "H"
+	mov r0, #0x59
+	bl send_ascii_\@	// send "Y"
+	mov r0, #0x50
+	bl send_ascii_\@	// send "P"
+	pop {pc}			// return to debug_cpsr_\@
+send_pmode_und_\@:
+	mov r0, #0x55
+	bl send_ascii_\@	// send "U"
+	mov r0, #0x4e
+	bl send_ascii_\@	// send "N"
+	mov r0, #0x44
+	bl send_ascii_\@	// send "D"
+	pop {pc}			// return to debug_cpsr_\@
+send_pmode_sys_\@:
+	mov r0, #0x53
+	bl send_ascii_\@	// send "S"
+	mov r0, #0x59
+	bl send_ascii_\@	// send "Y"
+	mov r0, #0x53
+	bl send_ascii_\@	// send "S"
+	pop {pc}			// return to debug_cpsr_\@
+
+end_macro_\@:
+	pop {r0}			// pop cpsr
+	msr cpsr_all, r0	// restore cpsr
+	pop {r0}			// pop sp(don't need to modify, automatically restored after popping registers)
+	pop {r14} 			// pop and restore lr
+	pop {r0}			// pop pc(don't need to use)
+	pop {r0-r12}		// pop and restore registers
+
+.endm

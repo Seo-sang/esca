@@ -1,0 +1,348 @@
+#include "uart_regs.h"
+
+.macro UART_debugger
+	str r14, [r13, #60]				//bl 수행 전 lr 저장
+	bl UART_debug					//macro 본 내용으로 branch
+
+.endm
+
+
+UART_debug:
+
+	stmfa r13!, {r0 - r12}			//r0부터 사용하기 위해  ascending 사용
+	mrs r3, cpsr					//cpsr
+	sub r2, lr, #4
+	sub r0, r13, #52
+	ldr r1, [r13, #8]
+	stmfa r13!, {r0 - r3}			//r13-r15, cpsr 저장
+
+//	stmfa r13!, {r0-r15}
+//	mrs r7, CPSR
+//	stmfa r13!, {r7-r8}
+
+	ldr	r0, =uart_Channel_sts_reg0
+	ldr r4, =uart_TX_RX_FIFO0
+
+	ldr r1, =string					//구분선
+	bl TX_string					//구분선 출력
+	mov r7, #0						//register 번호 count용
+	sub r13, r13, #64
+
+reg_loop:
+	ldr r1, =string2				//'rn = 0x' load
+	mov r11, r1
+	add r11, r11, #1				//'n' 주소
+	ldr r6, [r11]					// r6에 'n' load (최초 0)
+	bl TX_string					//'rn = 0x' 출력
+
+	ldr r9, [r13], #4				//r9에 레지스터 load
+	mov r8, #8						//8번 반복 준비
+
+print_reg_loop:
+	mov r5, r9, LSR #28				//레지스터 앞 4자리만 남김
+	cmp r5, #9
+	addgt r5, r5, #0x37				//9보다 크면 알파벳 아스키 코드 출력
+	addle r5, r5, #0x30				//9이하면 숫자로
+	mov r3, r5
+	bl TX_single					//레지스터 word tx
+
+	lsl r9, r9, #4					//전송한 4자리 밀기
+	sub r8, r8, #1					//반복 카운트 --
+	cmp r8, #4
+	moveq r3, #0x5F					// '_'
+	bleq TX_single					// '_' 출력
+	cmp r8, #0						//register 다 돌았는지 체크
+	bne print_reg_loop				//다 못돌았으면 반복
+
+	and r10, r7, #3
+	cmp r10, #3						//4의 배수 번째인지 체크
+	movne r3, #0x2C					// ','
+	moveq r3, #0x0D					// 'CR'
+	bl TX_single
+
+	cmp r10, #3						//플래그 다시 체크
+	movne r3, #0x20					// ' '
+	moveq r3, #0x0A					// 'LF'
+	bl TX_single					//
+
+	cmp r7, #15
+	subeq r6, r6, #5
+	streq r6, [r11]
+	beq reg_cpsr
+
+	cmp r7, #9
+	add r6, r6, #1
+	strne r6, [r11]
+	add r7, r7, #1
+	subeq r6, r6, #10
+	streq r6, [r11]
+	blt reg_loop
+	bge reg_loop10
+
+
+reg_loop10:							//r10 이후 레지스터 출력
+	ldr r1, =string3
+	mov r11, r1
+	add r11, r11, #2
+	ldr r6, [r11]
+	bl TX_string
+
+	ldr r9, [r13], #4				//r9에 레지스터 load
+	mov r8, #8
+
+	b print_reg_loop
+
+reg_cpsr:
+	ldr r1, =string4
+	bl TX_string
+	ldr r9, [r13]					//cpsr register 값 load
+
+	mov r5, r9, LSR #31
+	cmp r5, #0
+	movne r3, #0x6E					//'n'
+	moveq r3, #0x4E					//'N'
+	bl TX_single
+
+	lsl r9, r9, #1
+
+	mov r5, r9, LSR #31
+	cmp r5, #0
+	movne r3, #0x7A 				//'z'
+	moveq r3, #0x5A					//'Z'
+	bl TX_single
+
+	lsl r9, r9, #1
+
+	mov r5, r9, LSR #31
+	cmp r5, #0
+	movne r3, #0x63					//'c'
+	moveq r3, #0x43					//'C'
+	bl TX_single
+
+	lsl r9, r9, #1
+
+	mov r5, r9, LSR #31
+	cmp r5, #0
+	movne r3, #0x76					//'v'
+	moveq r3, #0x56					//'V'
+	bl TX_single
+
+reg_mode:
+	ldr r1, =string5
+	bl TX_string
+
+	ldr r9, [r13]						//cpsr register 값 다시 load
+	mov r5, r9, LSR #23
+	and r5, r5, #2						// J bit
+	mov r8, r9, LSR #5
+	and r8, r8, #1						// T bit
+	add r5, r5, r8						// JT 합치기
+
+	cmp r5, #0
+	ldreq r1, =ARM
+
+	cmp r5, #1
+	ldreq r1, =Thumb
+
+	cmp r5, #2
+	ldreq r1, =Jazelle
+
+	cmp r5, #3
+	ldreq r1, =ThumbEE
+
+	bl TX_string
+
+reg_cur_mode:
+	ldr r1, =string6
+	bl TX_string
+
+	ldr r9, [r13]						//cpsr register 다시  load
+	and r5, r9, #0x1F					//모드 bit만 체크
+
+	cmp r5, #0x10
+	ldreq r1, =USR
+
+	cmp r5, #0x11
+	ldreq r1, =FIQ
+
+	cmp r5, #0x12
+	ldreq r1, =IRQ
+
+	cmp r5, #0x13
+	ldreq r1, =SVC
+
+	cmp r5, #0x16
+	ldreq r1, =MON
+
+	cmp r5, #0x17
+	ldreq r1, =ABT
+
+	cmp r5, #0x1A
+	ldreq r1, =HYP
+
+	cmp r5, #0x1B
+	ldreq r1, =UND
+
+	cmp r5, #0x1F
+	ldreq r1, =SYS
+
+	bl TX_string
+
+	ldr r1, =string7
+	bl TX_string
+
+	mov r8, #8
+
+reg_svc:
+	mov r5, r9, LSR #28
+	cmp r5, #9
+	addgt r5, r5, #0x37				//9보다 크면 알파벳 아스키 코드 출력
+	addle r5, r5, #0x30				//9이하면 숫자로
+	mov r3, r5
+	bl TX_single					//레지스터 word tx
+
+	lsl r9, r9, #4
+	sub r8, r8, #1
+	cmp r8, #4
+	moveq r3, #0x5F					// '_'
+	bleq TX_single					// '_' 출력
+	cmp r8, #0						//register 다 돌았는지 체크
+	bne reg_svc						//다 못돌았으면 반복
+
+
+	mov r3, #0x29					//')'
+	bl TX_single
+
+	mov r3, #0x0D					// 'CR'
+	bl TX_single
+	mov r3, #0x0A					// 'LF'
+	bl TX_single
+
+finish:
+	ldr r1, =string
+	bl TX_string
+
+	b ending
+
+TX_string:
+// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r2, [r0]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	TX_string			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+
+	ldrb r3, [r1], #1				// r1 access, r1 = r1 + 1
+	strb r3, [r4]					// fill the TxFIFO
+
+	cmp	r3, #0x00					// 비면 종료 (legacy)
+	bne	TX_string
+
+	mov  pc, lr						// return to the caller
+
+
+TX_single:
+// ---------  Check to see if the Tx FIFO is empty ------------------------------
+	ldr r2, [r0]		// read Channel Status Register
+	and	r2, r2, #0x8	// read Transmit Buffer Empty bit(bit[3])
+	cmp	r2, #0x8		// check if TxFIFO is empty and ready to receive new data
+	bne	TX_single			// if TxFIFO is NOT empty, keep checking until it is empty
+	//------------------------------------------------------------------------------
+
+	strb r3, [r4]					// fill the TxFIFO
+
+	mov pc, lr
+
+ending:
+	ldmfa r13!, {r0 - r3}
+	msr cpsr, r3
+	add r2, r2, #4
+	str r2, [r13, #12]
+	ldmfa r13!, {r0 - r12}
+	ldr lr, [r13, #60]
+	ldr pc, [r13, #64]
+
+.data
+string:
+	.ascii "-----------------------------------------------------------------------------------------------------"
+	.byte 0x0D				//carrige return
+	.byte 0x0A				//line feed (개행)
+	.byte 0x00				//종료
+
+string2:
+	.byte 0x72				// 'r'
+	.byte 0x30				// '0'
+	.ascii " = 0x"
+	.byte 0x00				//종료
+
+string3:
+	.byte 0x72				// 'r'
+	.byte 0x31				// '1'
+	.byte 0x30				// '0'
+	.ascii " = 0x"
+	.byte 0x00				//종료
+
+string4:
+	.ascii "cpsr = "
+	.byte 0x00				//종료
+
+string5:
+	.ascii ", IF, "
+	.byte 0x00				//종료
+
+string6:
+	.ascii ", current mode = "
+	.byte 0x00				//종료
+
+string7:
+	.ascii " ( =0x"
+	.byte 0x00				//종료
+
+Thumb:
+	.ascii "Thumb mode"
+	.byte 0x00
+ARM:
+	.ascii "ARM mode"
+	.byte 0x00
+Jazelle:
+	.ascii "Jazaelle mode"
+	.byte 0x00
+ThumbEE:
+	.ascii "ThumbEE mode"
+	.byte 0x00
+
+USR:
+	.ascii "USR"
+	.byte 0x00
+
+FIQ:
+	.ascii "FIQ"
+	.byte 0x00
+
+IRQ:
+	.ascii "IRQ"
+	.byte 0x00
+
+SVC:
+	.ascii "SVC"
+	.byte 0x00
+
+MON:
+	.ascii "MON"
+	.byte 0x00
+
+ABT:
+	.ascii "ABT"
+	.byte 0x00
+
+HYP:
+	.ascii "HYP"
+	.byte 0x00
+
+UND:
+	.ascii "UND"
+	.byte 0x00
+
+SYS:
+	.ascii "SYS"
+	.byte 0x00
